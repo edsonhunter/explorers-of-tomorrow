@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ArtifactCollection xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Artifacts>
+    <Artifact Id="0" Name="Femur" Type="Bone" Desc="Você sabia que um Tiranossauro pode correr 40km por hora?" />
+    <Artifact Id="1" Name="Cranio" Type="Bone" Desc="A potencia da mordida de um Tiranossauro é de 12.800lbs. A maior de todo o reino animal" />
+    <Artifact Id="2" Name="Pelvis" Type="Bone" Desc="Para sustentas o enorme corpo seus ossos precisavam ser bem fortes." />
+    <Artifact Id="3" Name="Cauda" Type="Bone" Desc="A cauda servia para equilibrio desse enorme animal." />
+    <Artifact Id="0" Name="Gema" Type="Relic" Desc="Essa pedra preciosa deve valer alguma coisa" />
+  </Artifacts>
+</ArtifactCollection>
