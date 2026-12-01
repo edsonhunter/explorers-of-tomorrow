@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,8 +12,7 @@ namespace ExplorersOfTomorrow.Presentation.Input
         [SerializeField]
         private Button _button = null;
 
-        public delegate void InteractionHandler();
-        public event InteractionHandler OnInteract;
+        public event Action OnInteract;
 
         private void Start()
         {

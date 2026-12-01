@@ -12,7 +12,7 @@ using UnityEngine;
 namespace ExplorersOfTomorrow.Presentation.Gameplay
 {
     /// <summary>
-    /// Thin scene coordinator connecting <see cref="BoardSessionService"/> with gameplay views and input.
+    /// Thin scene coordinator connecting <see cref="BoardSessionService"/> with gameplay views and <see cref="IGameInput"/>.
     /// </summary>
     public class GameplayCoordinator : MonoBehaviour
     {
@@ -43,12 +43,22 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
         private readonly BoardView _boardView = new BoardView();
         private GameCompositionRoot _root;
         private BoardSessionService _session;
-        private bool _isInputBlocked;
+        private IGameInput _gameInput;
 
         private void Start()
         {
             _root = GameCompositionRoot.Instance;
             _session = _root.BoardSession;
+
+            UnityGameInputAdapter adapter = GetComponent<UnityGameInputAdapter>();
+            if (adapter == null)
+            {
+                adapter = gameObject.AddComponent<UnityGameInputAdapter>();
+            }
+
+            adapter.Bind(_joystickController, _actionButtonController);
+            _gameInput = adapter;
+            _gameInput.IsEnabled = false;
 
             if (_rewardModalController != null)
             {
@@ -79,27 +89,17 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
             ConfigureCamera();
 
-            if (_joystickController != null)
-            {
-                _joystickController.OnMove += HandleMoveInput;
-            }
-
-            if (_actionButtonController != null)
-            {
-                _actionButtonController.OnInteract += HandleDigInput;
-            }
+            _gameInput.MoveRequested += HandleMoveRequested;
+            _gameInput.DigRequested += HandleDigRequested;
+            _gameInput.IsEnabled = true;
         }
 
         private void OnDestroy()
         {
-            if (_joystickController != null)
+            if (_gameInput != null)
             {
-                _joystickController.OnMove -= HandleMoveInput;
-            }
-
-            if (_actionButtonController != null)
-            {
-                _actionButtonController.OnInteract -= HandleDigInput;
+                _gameInput.MoveRequested -= HandleMoveRequested;
+                _gameInput.DigRequested -= HandleDigRequested;
             }
 
             if (_rewardModalController != null)
@@ -129,17 +129,15 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
         private void OnModalOpenStateChanged(bool isOpen)
         {
-            _isInputBlocked = isOpen;
+            if (_gameInput != null)
+            {
+                _gameInput.IsEnabled = !isOpen;
+            }
         }
 
-        private void HandleMoveInput()
+        private void HandleMoveRequested(GridDirection direction)
         {
-            if (_isInputBlocked || _session == null || !_session.HasActiveSession || _joystickController == null)
-            {
-                return;
-            }
-
-            if (!GridCoordConverter.TryGetDirection(_joystickController.Direction(), out GridDirection direction))
+            if (_session == null || !_session.HasActiveSession)
             {
                 return;
             }
@@ -161,9 +159,9 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             }
         }
 
-        private void HandleDigInput()
+        private void HandleDigRequested()
         {
-            if (_isInputBlocked || _session == null || !_session.HasActiveSession)
+            if (_session == null || !_session.HasActiveSession)
             {
                 return;
             }
