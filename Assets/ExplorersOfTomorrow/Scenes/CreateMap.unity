@@ -151,58 +151,6 @@ Transform:
   m_Father: {fileID: 875913194}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &713963582
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 713963584}
-  - component: {fileID: 713963583}
-  m_Layer: 0
-  m_Name: ObjectPool
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &713963583
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 713963582}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26b4be6317d52ad43baac73be97a57c4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  baseTile: {fileID: 3085628411517694418, guid: 90b892f4236a3b7458268348c4e57b14,
-    type: 3}
-  _tileNormal: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
-  _tileWall: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  _tilePrize: {fileID: 21300000, guid: 0cc50ac0fd497d64a9209124fc533315, type: 3}
-  _tileDig: {fileID: 4076533793238422527, guid: e307998afd2f8d746b9a5732c95d88a1,
-    type: 3}
-  playerControllerPrefab: {fileID: 8500105376365838241, guid: 714326e8641aa5b4d9ec45d58ec45eb5,
-    type: 3}
---- !u!4 &713963584
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 713963582}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &875913192
 GameObject:
   m_ObjectHideFlags: 0
@@ -234,9 +182,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mapSize: {x: 16, y: 16}
   _mapTransform: {fileID: 142174194}
-  _prefabManager: {fileID: 713963583}
-  _mapName: map0
-  palletSelection: 0
+  _mapName: map
+  _tilePrefab: {fileID: 3085628411517694418, guid: 90b892f4236a3b7458268348c4e57b14,
+    type: 3}
 --- !u!4 &875913194
 Transform:
   m_ObjectHideFlags: 0

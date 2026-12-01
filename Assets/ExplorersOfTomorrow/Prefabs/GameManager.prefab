@@ -1,54 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &6119839120291904024
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6119839120291904027}
-  - component: {fileID: 6119839120291904026}
-  m_Layer: 0
-  m_Name: ObjectPool
-  m_TagString: PrefabManager
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6119839120291904027
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6119839120291904024}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -13.776192, y: 6.437268, z: 0.33365422}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 6119839120488281445}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6119839120291904026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6119839120291904024}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26b4be6317d52ad43baac73be97a57c4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  baseTile: {fileID: 0}
-  _tileNormal: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
-  _tileWall: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  _tilePrize: {fileID: 21300000, guid: 0cc50ac0fd497d64a9209124fc533315, type: 3}
-  _tileDig: {fileID: 4076533793238422527, guid: e307998afd2f8d746b9a5732c95d88a1,
-    type: 3}
 --- !u!1 &6119839120488281443
 GameObject:
   m_ObjectHideFlags: 0
@@ -76,8 +27,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 13.776192, y: -6.437268, z: -0.33365422}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children:
-  - {fileID: 6119839120291904027}
+  m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
