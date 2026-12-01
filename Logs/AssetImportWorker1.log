@@ -1,24 +1,51 @@
-Using pre-set license
-Built from '2021.3/respin/2021.3.45f2-0da89fac8e' branch; Version is '2021.3.45f2 (88f88f591b2e) revision 8976527'; Using compiler version '192829333'; Build Type 'Release'
-OS: 'Windows 11  (10.0.26100) 64bit CoreSingleLanguage' Language: 'pt' Physical Memory: 16226 MB
-BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 1
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.3/staging' branch; Version is '6000.3.8f1 (1c7db571dde0) revision 1867189'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-T-Gamer" at "2026-12-01T17:15:32.0966528Z"
+OS: 'Windows 10  (10.0.19045) 64bit Core' Language: 'pt' Physical Memory: 32681 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-01T17:15:32Z
 
 COMMAND LINE ARGUMENTS:
-D:\Programas\Unity\Editor\2021.3.45f2\Editor\Unity.exe
+D:\Programas\Unity\6000.3.8f1\Editor\Unity.exe
 -adb2
 -batchMode
 -noUpm
 -name
 AssetImportWorker1
 -projectPath
-D:/Repos/Fanatee/Gamejam2020/jam_02_grupo_04/jam_02_grupo_04
+D:/Trabalho/Projetos/Unity/explorers-of-tomorrow
 -logFile
 Logs/AssetImportWorker1.log
 -srvPort
-61274
-Successfully changed project path to: D:/Repos/Fanatee/Gamejam2020/jam_02_grupo_04/jam_02_grupo_04
-D:/Repos/Fanatee/Gamejam2020/jam_02_grupo_04/jam_02_grupo_04
+61248
+-licensingIpc
+LicenseClient-T-Gamer
+-job-worker-count
+2
+-background-job-worker-count
+8
+-gc-helper-count
+1
+-name
+AssetImport
+Successfully changed project path to: D:/Trabalho/Projetos/Unity/explorers-of-tomorrow
+D:/Trabalho/Projetos/Unity/explorers-of-tomorrow
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
     "memorysetup-bucket-allocator-granularity=16"
     "memorysetup-bucket-allocator-bucket-count=8"
     "memorysetup-bucket-allocator-block-size=33554432"
@@ -39,138 +66,2118 @@ D:/Repos/Fanatee/Gamejam2020/jam_02_grupo_04/jam_02_grupo_04
     "memorysetup-job-temp-allocator-block-size=2097152"
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
-    "memorysetup-temp-allocator-size-background-worker=32768"
-    "memorysetup-temp-allocator-size-job-worker=262144"
-    "memorysetup-temp-allocator-size-preload-manager=33554432"
-    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
-    "memorysetup-temp-allocator-size-audio-worker=65536"
     "memorysetup-temp-allocator-size-cloud-worker=32768"
-    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
-    "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [10668] Host "[IP] 192.168.15.200 [Port] 0 [Flags] 2 [Guid] 816248837 [EditorId] 816248837 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-UFKSNPHU) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
+Player connection [11208]  Target information:
 
-Player connection [10668] Host "[IP] 192.168.15.200 [Port] 0 [Flags] 2 [Guid] 816248837 [EditorId] 816248837 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-UFKSNPHU) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [11208]  * "[IP] 192.168.15.8 [Port] 0 [Flags] 2 [Guid] 3489101082 [EditorId] 3489101082 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-U26BJ62) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-[Physics::Module] Initialized MultithreadedJobDispatcher with {0} workers.
-Refreshing native plugins compatible for Editor in 75.73 ms, found 3 plugins.
+Player connection [11208] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [11208] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 2
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 18.81 ms, found 3 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
-Initialize engine version: 2021.3.45f2 (88f88f591b2e)
-[Subsystems] Discovering subsystems at path D:/Programas/Unity/Editor/2021.3.45f2/Editor/Data/Resources/UnitySubsystems
-[Subsystems] Discovering subsystems at path D:/Repos/Fanatee/Gamejam2020/jam_02_grupo_04/jam_02_grupo_04/Assets
-GfxDevice: creating device client; threaded=0; jobified=0
+Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+[Subsystems] Discovering subsystems at path D:/Programas/Unity/6000.3.8f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/Trabalho/Projetos/Unity/explorers-of-tomorrow/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
 Direct3D:
     Version:  Direct3D 11.0 [level 11.1]
-    Renderer: NVIDIA GeForce GTX 1050 (ID=0x1c8d)
+    Renderer: NVIDIA GeForce RTX 2060 (ID=0x1f08)
     Vendor:   NVIDIA
-    VRAM:     4019 MB
-    Driver:   31.0.15.4633
+    VRAM:     5954 MB
+    Driver:   32.0.15.7283
 Initialize mono
-Mono path[0] = 'D:/Programas/Unity/Editor/2021.3.45f2/Editor/Data/Managed'
-Mono path[1] = 'D:/Programas/Unity/Editor/2021.3.45f2/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
-Mono config path = 'D:/Programas/Unity/Editor/2021.3.45f2/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56912
+Mono path[0] = 'D:/Programas/Unity/6000.3.8f1/Editor/Data/Managed'
+Mono path[1] = 'D:/Programas/Unity/6000.3.8f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/Programas/Unity/6000.3.8f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56024
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
-Register platform support module: D:/Programas/Unity/Editor/2021.3.45f2/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
-Register platform support module: D:/Programas/Unity/Editor/2021.3.45f2/Editor/Data/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.dll
-Register platform support module: D:/Programas/Unity/Editor/2021.3.45f2/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.004600 seconds.
-Native extension for WindowsStandalone target not found
+Register platform support module: D:/Programas/Unity/6000.3.8f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: D:/Programas/Unity/6000.3.8f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.17.4+4293ba1
+  Session Id:              2eee751d83c741cba05aadd94bf76728
+  Correlation Id:          9615af325bcd05dbb230052807bef98a
+  External correlation Id: 6324780365293640528
+  Machine Id:              JKTy0Vt+dRzORfYCK8ceBcsnmHY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-T-Gamer" (connect: 0.00s, validation: 0.00s, handshake: 2.42s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-T-Gamer-notifications" at "2026-12-01T17:15:34.5213417Z"
+[Licensing::Module] Licensing Background thread has ended after 2.43s
+[Licensing::Module] Licensing is initialized (took 0.78s).
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 146121-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Register platform support module: D:/Programas/Unity/6000.3.8f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: D:/Programas/Unity/6000.3.8f1/Editor/Data/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.dll
+Registered in 0.791826 seconds.
+- Loaded All Assemblies, in  1.737 seconds
 [usbmuxd] Start listen thread
 [usbmuxd] Listen thread started
 Native extension for iOS target not found
 Native extension for Android target not found
-Android Extension - Scanning For ADB Devices 389 ms
-Refreshing native plugins compatible for Editor in 69.66 ms, found 3 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Mono: successfully reloaded assembly
-- Completed reload, in  1.311 seconds
-Domain Reload Profiling:
-	ReloadAssembly (1312ms)
-		BeginReloadAssembly (173ms)
-			ExecutionOrderSort (0ms)
-			DisableScriptedObjects (0ms)
-			BackupInstance (0ms)
-			ReleaseScriptingObjects (0ms)
-			CreateAndSetChildDomain (1ms)
-		EndReloadAssembly (1016ms)
-			LoadAssemblies (174ms)
-			RebuildTransferFunctionScriptingTraits (0ms)
-			SetupTypeCache (164ms)
-			ReleaseScriptCaches (0ms)
-			RebuildScriptCaches (38ms)
-			SetupLoadedEditorAssemblies (764ms)
-				LogAssemblyErrors (0ms)
-				InitializePlatformSupportModulesInManaged (499ms)
-				SetLoadedEditorAssemblies (0ms)
-				RefreshPlugins (70ms)
-				BeforeProcessingInitializeOnLoad (2ms)
-				ProcessInitializeOnLoadAttributes (127ms)
-				ProcessInitializeOnLoadMethodAttributes (65ms)
-				AfterProcessingInitializeOnLoad (0ms)
-				EditorAssembliesLoaded (0ms)
-			ExecutionOrderSort2 (0ms)
-			AwakeInstancesAfterBackupRestoration (0ms)
-Platform modules already initialized, skipping
-Registering precompiled user dll's ...
-Registered in 0.009409 seconds.
-Begin MonoManager ReloadAssembly
+Android Extension - Scanning For ADB Devices 495 ms
 Native extension for WindowsStandalone target not found
-Native extension for iOS target not found
-Native extension for Android target not found
-Refreshing native plugins compatible for Editor in 76.37 ms, found 3 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Package Manager log level set to [2]
-[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Mono: successfully reloaded assembly
-- Completed reload, in  2.017 seconds
-Domain Reload Profiling:
-	ReloadAssembly (2018ms)
-		BeginReloadAssembly (201ms)
-			ExecutionOrderSort (0ms)
-			DisableScriptedObjects (8ms)
-			BackupInstance (0ms)
-			ReleaseScriptingObjects (0ms)
-			CreateAndSetChildDomain (23ms)
-		EndReloadAssembly (1687ms)
-			LoadAssemblies (189ms)
-			RebuildTransferFunctionScriptingTraits (0ms)
-			SetupTypeCache (334ms)
-			ReleaseScriptCaches (1ms)
-			RebuildScriptCaches (83ms)
-			SetupLoadedEditorAssemblies (1083ms)
-				LogAssemblyErrors (0ms)
-				InitializePlatformSupportModulesInManaged (29ms)
-				SetLoadedEditorAssemblies (0ms)
-				RefreshPlugins (76ms)
-				BeforeProcessingInitializeOnLoad (97ms)
-				ProcessInitializeOnLoadAttributes (771ms)
-				ProcessInitializeOnLoadMethodAttributes (107ms)
-				AfterProcessingInitializeOnLoad (3ms)
-				EditorAssembliesLoaded (0ms)
-			ExecutionOrderSort2 (0ms)
-			AwakeInstancesAfterBackupRestoration (11ms)
-Platform modules already initialized, skipping
+- Finished resetting the current domain, in  1.570 seconds
+Domain Reload Profiling: 3299ms
+	BeginReloadAssembly (344ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (77ms)
+	RebuildNativeTypeToScriptingClass (27ms)
+	initialDomainReloadingComplete (927ms)
+	LoadAllAssembliesAndSetupDomain (354ms)
+		LoadAssemblies (351ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (337ms)
+			TypeCache.Refresh (335ms)
+				TypeCache.ScanAssembly (311ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (1570ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1439ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (910ms)
+			SetLoadedEditorAssemblies (5ms)
+			BeforeProcessingInitializeOnLoad (171ms)
+			ProcessInitializeOnLoadAttributes (244ms)
+			ProcessInitializeOnLoadMethodAttributes (107ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
 ========================================================================
 Worker process is ready to serve import requests
-Launched and connected shader compiler UnityShaderCompiler.exe after 0.06 seconds
-Refreshing native plugins compatible for Editor in 0.75 ms, found 3 plugins.
+Import Worker Mode flag is 0x00
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+- Loaded All Assemblies, in  1.104 seconds
+Refreshing native plugins compatible for Editor in 1.31 ms, found 3 plugins.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.306 seconds
+Domain Reload Profiling: 2409ms
+	BeginReloadAssembly (272ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (9ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (51ms)
+	RebuildCommonClasses (51ms)
+	RebuildNativeTypeToScriptingClass (19ms)
+	initialDomainReloadingComplete (48ms)
+	LoadAllAssembliesAndSetupDomain (713ms)
+		LoadAssemblies (549ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (315ms)
+			TypeCache.Refresh (223ms)
+				TypeCache.ScanAssembly (200ms)
+			BuildScriptInfoCaches (75ms)
+			ResolveRequiredComponents (13ms)
+	FinalizeReload (1306ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1005ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (17ms)
+			SetLoadedEditorAssemblies (8ms)
+			BeforeProcessingInitializeOnLoad (346ms)
+			ProcessInitializeOnLoadAttributes (507ms)
+			ProcessInitializeOnLoadMethodAttributes (123ms)
+			AfterProcessingInitializeOnLoad (3ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (8ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.61 seconds
+Refreshing native plugins compatible for Editor in 1.50 ms, found 3 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
-Unloading 3657 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 38 unused Assets / (0.7 MB). Loaded Objects now: 4121.
-Memory consumption went from 167.1 MB to 166.4 MB.
-Total: 4.536500 ms (FindLiveObjects: 0.324100 ms CreateObjectMapping: 0.406300 ms MarkObjects: 3.315000 ms  DeleteObjects: 0.489900 ms)
+Unloading 16 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4894 unused Assets / (1.8 MB). Loaded Objects now: 5715.
+Memory consumption went from 132.3 MB to 130.4 MB.
+Total: 10.908200 ms (FindLiveObjects: 0.767300 ms CreateObjectMapping: 0.952700 ms MarkObjects: 7.320800 ms  DeleteObjects: 1.866100 ms)
 
-AssetImportParameters requested are different than current active one (requested -> active):
-  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
-  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
-  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
-  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
-  custom:CustomObjectIndexerAttribute: 6b0e35c9178b02a6363f3721b7b8e397 -> 
-  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
-  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
-  custom:SearchIndexIgnoredProperties: e643bd26f0fe6173181afceb89e7c659 -> 
-  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
-  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
-  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Import Request.
+  Time since last request: 80808.980496 seconds.
+  path: Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+  artifactKey: Guid(e3265ab4bf004d28a9537516768c1c75) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Fonts/LiberationSans.ttf using Guid(e3265ab4bf004d28a9537516768c1c75) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b1e0b9e65134c29054fd61fd260e0a03') in 0.5846784 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/Explores of Tomorrow/Prefabs/1_Props/Arvore_0.prefab
+  artifactKey: Guid(63ef6dfa9f7014b47b832435b8514fb0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Prefabs/1_Props/Arvore_0.prefab using Guid(63ef6dfa9f7014b47b832435b8514fb0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c429824fb2540972733602561208f328') in 0.1079366 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Utils/SimpleChangeScene.cs
+  artifactKey: Guid(2658ed947feae674d8c1c567bf48b032) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Utils/SimpleChangeScene.cs using Guid(2658ed947feae674d8c1c567bf48b032) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '74bb94c2951d0dad30766c107b885378') in 0.0125549 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Shaders/UniversalRenderPipeline/UniversalRenderPipelineAsset.asset
+  artifactKey: Guid(dd2f12976df491b45ae5a891c889d1e3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Shaders/UniversalRenderPipeline/UniversalRenderPipelineAsset.asset using Guid(dd2f12976df491b45ae5a891c889d1e3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '4c96bd6aa90f3fb4d0b27791fa460bbe') in 0.098188 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/grama_canto_direito_sup.png
+  artifactKey: Guid(f03417f4abfa28340874ff437d2c68b2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/grama_canto_direito_sup.png using Guid(f03417f4abfa28340874ff437d2c68b2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7243a7a68b9f94ec1b11afa593d2b52b') in 0.0629436 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc
+  artifactKey: Guid(3997e2241185407d80309a82f9148466) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc using Guid(3997e2241185407d80309a82f9148466) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bc3a474aceafa44f011278ac6962dcb2') in 0.0087113 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/BackButton.cs
+  artifactKey: Guid(a46d4d444d404d14ab5e751a929b202e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/BackButton.cs using Guid(a46d4d444d404d14ab5e751a929b202e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a3cfc117bb38412d59937faf1752eaf9') in 0.0101738 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/1_Props/pedra_grama.png
+  artifactKey: Guid(467dacd730b02a746bec6a743f95f945) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/1_Props/pedra_grama.png using Guid(467dacd730b02a746bec6a743f95f945) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ba73f3f1d23fc7f3f9eb32ff292a33f4') in 0.0196547 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/2_Collectables/osso.png
+  artifactKey: Guid(0cc50ac0fd497d64a9209124fc533315) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/2_Collectables/osso.png using Guid(0cc50ac0fd497d64a9209124fc533315) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '54d07b9933774d06ee81ff2277bc188b') in 0.0190787 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/1_Props/pedra_grama_2.png
+  artifactKey: Guid(d2b02b91b92cfd5468b2f0361bd7cebd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/1_Props/pedra_grama_2.png using Guid(d2b02b91b92cfd5468b2f0361bd7cebd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b81e2fd7c3dc899c117d9c9fd69bb2f7') in 0.0186978 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/pedra_borda_esquerda.png
+  artifactKey: Guid(f612dc469ed0b1542a9bdfb937f13d42) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/pedra_borda_esquerda.png using Guid(f612dc469ed0b1542a9bdfb937f13d42) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e8ccce0be4d859bd1dc3a069e3503e03') in 0.0190561 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/pedra_centro_borda_inf.png
+  artifactKey: Guid(e487045776420584dae34c5f23f1f514) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/pedra_centro_borda_inf.png using Guid(e487045776420584dae34c5f23f1f514) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '27252f321a00f58e7fbfb74b011ee0ff') in 0.0196214 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000135 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader
+  artifactKey: Guid(48bb5f55d8670e349b6e614913f9d910) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader using Guid(48bb5f55d8670e349b6e614913f9d910) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3eef60cad7ec410bca8cdd41474f0619') in 0.0161949 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/pedra_borda_direita.png
+  artifactKey: Guid(fbd9e3d4043dd7b4faa60d81c84ce2a6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/pedra_borda_direita.png using Guid(fbd9e3d4043dd7b4faa60d81c84ce2a6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b49818f0dc1db4b2880e0c77f0b3a4e3') in 0.018889 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Prefabs/1_Props/Arvore_1.prefab
+  artifactKey: Guid(529ef992e47e00e42976f542609c60cd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Prefabs/1_Props/Arvore_1.prefab using Guid(529ef992e47e00e42976f542609c60cd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ba3241d7cdb6016e25acad2ddd844795') in 0.0180764 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/grama_borda_esquerda.png
+  artifactKey: Guid(e9107141696ea364a859c7ff66b69efc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/grama_borda_esquerda.png using Guid(e9107141696ea364a859c7ff66b69efc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '94202f0b5714d353869905d3b1741652') in 0.0231915 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/5_Hud/box_claro.png
+  artifactKey: Guid(5b0a8cfb3fff8c44ca3c92c2e9e7a006) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/5_Hud/box_claro.png using Guid(5b0a8cfb3fff8c44ca3c92c2e9e7a006) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'cb09163b5426852d3b540384e8f0e4de') in 0.0195038 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/5_Hud/botaofechar.png
+  artifactKey: Guid(a6d1145a120b365428a39a8082ddc5fc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/5_Hud/botaofechar.png using Guid(a6d1145a120b365428a39a8082ddc5fc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'df25507e75df6eb6be2b252a2aa72052') in 0.0189541 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/4_Vfx/smoke_explosion.png
+  artifactKey: Guid(3bcc490d416117546816c9a9a22215fe) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/4_Vfx/smoke_explosion.png using Guid(3bcc490d416117546816c9a9a22215fe) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '760f795928a94559293b7cb2ec976a78') in 0.018901 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc
+  artifactKey: Guid(c334973cef89a9840b0b0c507e0377ab) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc using Guid(c334973cef89a9840b0b0c507e0377ab) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'afa9acc996dd9f1dbc265dc9741b1aa5') in 0.0100961 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/Prefabs/Tile.prefab
+  artifactKey: Guid(f9f3431c7b91f1f40a04d6737edd01a6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Prefabs/Tile.prefab using Guid(f9f3431c7b91f1f40a04d6737edd01a6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '059a29a9e08e646822b5a7ea6a82e592') in 0.0198982 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 20
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_6.png
+  artifactKey: Guid(dc2d332a50ee5764ea4c4e5ec4c1f16a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_6.png using Guid(dc2d332a50ee5764ea4c4e5ec4c1f16a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd5cd591dd9a6b13234c0aa0922430a5f') in 0.0188874 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/agua_0.png
+  artifactKey: Guid(7bb27271b54e91b42b0d0e7504c118f6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/agua_0.png using Guid(7bb27271b54e91b42b0d0e7504c118f6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0e6e44efb4dbbe3ef1bda864928c6adb') in 0.0188992 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/2_Collectables/gema.png
+  artifactKey: Guid(7f00e2857b1a4574cac187e471ea0fd5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/2_Collectables/gema.png using Guid(7f00e2857b1a4574cac187e471ea0fd5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7876d79050e069b8eeffbaa65b1e1fd5') in 0.0183655 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/1_Props/pedra_terreno_rochoso_2.png
+  artifactKey: Guid(e3a6a1dfa5314934a85856d3856dc7b6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/1_Props/pedra_terreno_rochoso_2.png using Guid(e3a6a1dfa5314934a85856d3856dc7b6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '75cabc1704cb7357703517955504e036') in 0.0228246 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_0.png
+  artifactKey: Guid(a817c8dedb9b5a046bd7842005afbc84) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_0.png using Guid(a817c8dedb9b5a046bd7842005afbc84) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '41be91e6ae3ef90d78c32f30003a6e03') in 0.0187137 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/5_Hud/modal.png
+  artifactKey: Guid(15c01b2e26801584da2271bf2ec744ca) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/5_Hud/modal.png using Guid(15c01b2e26801584da2271bf2ec744ca) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '889fa81fdacfc8379ae0aa163c67410f') in 0.0183928 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Plugins/Demigiant/DOTween/DOTween.XML
+  artifactKey: Guid(34192c5e0d14aee43a0e86cc4823268a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Plugins/Demigiant/DOTween/DOTween.XML using Guid(34192c5e0d14aee43a0e86cc4823268a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'dcfb57f694f9632d0dafd35c22148c0c') in 0.0092235 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/6_Home/arbusto_1.png
+  artifactKey: Guid(e4374930e1ec10142bfbf962e5558cfd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/6_Home/arbusto_1.png using Guid(e4374930e1ec10142bfbf962e5558cfd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5c5d1b19a1f73c6d0f44db807180f099') in 0.0210184 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/6_Home/cabana.png
+  artifactKey: Guid(9ab13798b1121c446b875ba68eb1f885) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/6_Home/cabana.png using Guid(9ab13798b1121c446b875ba68eb1f885) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '76079a4de68db21f78d3d84a9d3f7e29') in 0.0320546 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_4.png
+  artifactKey: Guid(835a97d89d4b8494ca31f0ff3264525b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_4.png using Guid(835a97d89d4b8494ca31f0ff3264525b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9ebf6f0b8380c030ce733e2c22b89cf9') in 0.0189766 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/1_Props/arvore_1.png
+  artifactKey: Guid(7b3a9a92d034d974e92edd736dd873f0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/1_Props/arvore_1.png using Guid(7b3a9a92d034d974e92edd736dd873f0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7a156703ca607031947775110f76ab65') in 0.0180717 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/Circle.png
+  artifactKey: Guid(ce9a0869d00f2b3479bd095d54893880) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/Circle.png using Guid(ce9a0869d00f2b3479bd095d54893880) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0882211de632de239dd289ddf80abc64') in 0.0225152 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/4_Vfx/smoke_puff.png
+  artifactKey: Guid(b3e0b83d1c14ddb4a9ab839a1f70b4dd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/4_Vfx/smoke_puff.png using Guid(b3e0b83d1c14ddb4a9ab839a1f70b4dd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '197e532230863f1f990dcf99ac251ee1') in 0.0191586 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000038 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/5_Hud/MovementHandleButton.png
+  artifactKey: Guid(3f0a628b3f643fd47b65e7b0d661662f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/5_Hud/MovementHandleButton.png using Guid(3f0a628b3f643fd47b65e7b0d661662f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e8e9fcaf0fa808a0488c9a256b83e218') in 0.0206122 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset
+  artifactKey: Guid(2e498d1c8094910479dc3e1b768306a4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset using Guid(2e498d1c8094910479dc3e1b768306a4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '16fc3d174521d901ff6b2429c9d6f31e') in 0.0342642 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 5
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/Prefabs/2_Gameplay/UI/Joystick.prefab
+  artifactKey: Guid(6ea0a0bf9aedfbf4c8fc0f3b522ff2b7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Prefabs/2_Gameplay/UI/Joystick.prefab using Guid(6ea0a0bf9aedfbf4c8fc0f3b522ff2b7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3a88da67d561c641fe6fd6d0c04f7a3d') in 0.0566432 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 42
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Controller/Board/ArtifactsController.cs
+  artifactKey: Guid(e98dcee7f21f42c49a3cac6a6cccacf7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Controller/Board/ArtifactsController.cs using Guid(e98dcee7f21f42c49a3cac6a6cccacf7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2f7b175a24e90c39ec7cfe1063fde1ed') in 0.0101766 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat
+  artifactKey: Guid(e73a58f6e2794ae7b1b7e50b7fb811b0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat using Guid(e73a58f6e2794ae7b1b7e50b7fb811b0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '91a283ccd48d710d69ecb954ba1bf109') in 0.0240663 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Controller/Board/BoardController.cs
+  artifactKey: Guid(2e7ec76f52a04a908d6a7c83f1a61658) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Controller/Board/BoardController.cs using Guid(2e7ec76f52a04a908d6a7c83f1a61658) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7985f16560d4708be9ae6f4ac55a55ee') in 0.0091381 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/Prefabs/2_Gameplay/UI/PlayerBalance.prefab
+  artifactKey: Guid(319f19f4b10c2f146904e913aa4ba097) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Prefabs/2_Gameplay/UI/PlayerBalance.prefab using Guid(319f19f4b10c2f146904e913aa4ba097) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bd3dcebab6e59cb6a0c40934d2d00248') in 0.033397 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 24
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Plugins/Demigiant/DOTween/DOTween.dll
+  artifactKey: Guid(a811bde74b26b53498b4f6d872b09b6d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Plugins/Demigiant/DOTween/DOTween.dll using Guid(a811bde74b26b53498b4f6d872b09b6d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ac4ba30e04c644453dfedde0ad3c151f') in 0.013453 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/TextMesh Pro/Documentation/TextMesh Pro User Guide 2016.pdf
+  artifactKey: Guid(1b8d251f9af63b746bf2f7ffe00ebb9b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Documentation/TextMesh Pro User Guide 2016.pdf using Guid(1b8d251f9af63b746bf2f7ffe00ebb9b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '737957a89b9eefa787ad76e8f519f72e') in 0.009211 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/Square.png
+  artifactKey: Guid(9591db69ac4d13e4897c898292f57c98) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/Square.png using Guid(9591db69ac4d13e4897c898292f57c98) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '06f4317f1f22d877496667be91e405ef') in 0.0187806 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Domain/Interfaces/ITile.cs
+  artifactKey: Guid(138ce685c95c4bd4bdd9292f16058a0f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Domain/Interfaces/ITile.cs using Guid(138ce685c95c4bd4bdd9292f16058a0f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9ea05e8fbe1c22d850fb277c80d7af0a') in 0.0091342 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Domain/Interfaces/IArtifact.cs
+  artifactKey: Guid(3ec5fd45690b4aa49729fff8f2397631) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Domain/Interfaces/IArtifact.cs using Guid(3ec5fd45690b4aa49729fff8f2397631) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7c0a6f6c698b18b2c3ef937b905f0115') in 0.00976 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Service/Interface/IArtifactService.cs
+  artifactKey: Guid(d272e157426345b4b799a0efa06c004d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Service/Interface/IArtifactService.cs using Guid(d272e157426345b4b799a0efa06c004d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7bdf1b9754b4eb847c6b0432e81c44d6') in 0.0092482 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Controller/Board/TileController.cs
+  artifactKey: Guid(1ac91c1e8571d4c4e89b6c47dc645adc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Controller/Board/TileController.cs using Guid(1ac91c1e8571d4c4e89b6c47dc645adc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a96447235136562771a57fa6eab730b0') in 0.0093998 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Service/Interface/IPlayerService.cs
+  artifactKey: Guid(88f3dc7850e242a08f76ea8d3289b309) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Service/Interface/IPlayerService.cs using Guid(88f3dc7850e242a08f76ea8d3289b309) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '49627b5367ae8b8b7f54a7752fe16717') in 0.010117 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Controller/Player/ActionButtonController.cs
+  artifactKey: Guid(2e8ee79e3daa4c72bdd7717120048ac2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Controller/Player/ActionButtonController.cs using Guid(2e8ee79e3daa4c72bdd7717120048ac2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'def30decdbcb2175e2196ed9d7a7737c') in 0.0158323 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/pedra_canto_direito_inf.png
+  artifactKey: Guid(5bf72068c32d06c43b585540456b23a5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/pedra_canto_direito_inf.png using Guid(5bf72068c32d06c43b585540456b23a5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '296f1fbb7167774636af7a8ffe576780') in 0.020792 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/StreamingAssets/artifacts.xml
+  artifactKey: Guid(29bf01358f8135a479af11bd2dcb1b16) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/StreamingAssets/artifacts.xml using Guid(29bf01358f8135a479af11bd2dcb1b16) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c4315c42c4c979471e4e3c01fcf2ca1f') in 0.1017831 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Explores of Tomorrow/Fonts/LondrinaSolid-Regular SDF.asset
+  artifactKey: Guid(fb0dec61f7465b9449b92c000de52af0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Fonts/LondrinaSolid-Regular SDF.asset using Guid(fb0dec61f7465b9449b92c000de52af0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5509a42f463758c3fdba9191c66f8b92') in 0.043254 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/4_Vfx/Materials/SmokePuffAdditive.mat
+  artifactKey: Guid(aa2cd288f5335dc4095d322f6faa8452) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/4_Vfx/Materials/SmokePuffAdditive.mat using Guid(aa2cd288f5335dc4095d322f6faa8452) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'eb7bb2c542189c355217d613d0cbf8dc') in 0.0268888 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/4_Vfx/Materials/SmokePuff.mat
+  artifactKey: Guid(514c688bbfbc2bb4398322b59f299055) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/4_Vfx/Materials/SmokePuff.mat using Guid(514c688bbfbc2bb4398322b59f299055) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1d630f712e9e196914a536816dcc4b7c') in 0.0115357 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Service/MapCreation/PrefabManager.cs
+  artifactKey: Guid(26b4be6317d52ad43baac73be97a57c4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Service/MapCreation/PrefabManager.cs using Guid(26b4be6317d52ad43baac73be97a57c4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9003c7eed430055d03fede2dc2c0f92c') in 0.011144 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/2_Collectables/Dino/coluna_vertebras.png
+  artifactKey: Guid(ad8173085d324e8469d451f8a91171bf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/2_Collectables/Dino/coluna_vertebras.png using Guid(ad8173085d324e8469d451f8a91171bf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd8f8ccc1ad267ad1caaf3b59c08afd71') in 0.0190771 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Controller/Home/MapSelection.cs
+  artifactKey: Guid(224aecdabe0dfed4ba48ba4f5d52c3dc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Controller/Home/MapSelection.cs using Guid(224aecdabe0dfed4ba48ba4f5d52c3dc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1fea60745cf0fc261e7ca65d6b179c47') in 0.0120206 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader
+  artifactKey: Guid(bc1ede39bf3643ee8e493720e4259791) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader using Guid(bc1ede39bf3643ee8e493720e4259791) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '149776613bc24224b1b4d375e701111d') in 0.0102805 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/pedra_canto_esquerdo_inf.png
+  artifactKey: Guid(ee80694f8ee54514cb142bfafa186abb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/pedra_canto_esquerdo_inf.png using Guid(ee80694f8ee54514cb142bfafa186abb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '067d824e39426235a0d1cbd288440e1b') in 0.0231663 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt
+  artifactKey: Guid(381dcb09d5029d14897e55f98031fca5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt using Guid(381dcb09d5029d14897e55f98031fca5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '665bbcea2b22f86ed62f9f1e6da2eb2f') in 0.0095948 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/Prefabs/2_Gameplay/Gema.prefab
+  artifactKey: Guid(5711097247578b141a771567be1b6cba) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Prefabs/2_Gameplay/Gema.prefab using Guid(5711097247578b141a771567be1b6cba) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b923a9dfdcf203f2de4572cee805f52f') in 0.0118259 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 10
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/1_Props/pedra_terreno_rochoso.png
+  artifactKey: Guid(e31975795fc566c43ade4ffb7e2ad63f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/1_Props/pedra_terreno_rochoso.png using Guid(e31975795fc566c43ade4ffb7e2ad63f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd51f538b08eb379df9300be9bed0b53a') in 0.0202121 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Explores of Tomorrow/TileMap/0_Game/Brushes/PedraRocha_0.asset
+  artifactKey: Guid(c8eb6485797b34c43be52cf28e5dde5c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/TileMap/0_Game/Brushes/PedraRocha_0.asset using Guid(c8eb6485797b34c43be52cf28e5dde5c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6d5a6d07903ec0656e296a5ccf02b822') in 0.017397 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.dll
+  artifactKey: Guid(45d5034162d6cf04dbe46da84fc7d074) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.dll using Guid(45d5034162d6cf04dbe46da84fc7d074) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c3b227e989db0e8a5fbd9f8d2c916e6e') in 0.0145078 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics.cs
+  artifactKey: Guid(dae9aa560b4242648a3affa2bfabc365) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics.cs using Guid(dae9aa560b4242648a3affa2bfabc365) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'fad990d0e14c7c3b8559fbb36e2bfd36') in 0.0098442 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/TileMap/0_Game/Tiles/rocha.asset
+  artifactKey: Guid(07d6d182877b6b84ebfc99a75e7b25cc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/TileMap/0_Game/Tiles/rocha.asset using Guid(07d6d182877b6b84ebfc99a75e7b25cc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e8de82768a3f4a57ea4365e8d7e00475') in 0.0161956 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/TileMap/0_Game/Brushes/Pedra_0.asset
+  artifactKey: Guid(0d5028219526df646b02e98d555a48a3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/TileMap/0_Game/Brushes/Pedra_0.asset using Guid(0d5028219526df646b02e98d555a48a3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '853aefd77535018b7af04e46e956476f') in 0.0109832 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Explores of Tomorrow/TileMap/0_Game/Tiles/agua_1.asset
+  artifactKey: Guid(a03fd02c1d6e42d499964a159c802a3f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/TileMap/0_Game/Tiles/agua_1.asset using Guid(a03fd02c1d6e42d499964a159c802a3f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f806f6800975399b285d30318dbc8d79') in 0.0115214 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUI.cs
+  artifactKey: Guid(a060394c03331a64392db53a10e7f2d1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUI.cs using Guid(a060394c03331a64392db53a10e7f2d1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '31642ffa582a71862caa6d5d114fff30') in 0.0101656 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.XML
+  artifactKey: Guid(2e2c6224d345d9249acfa6e8ef40bb2d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.XML using Guid(2e2c6224d345d9249acfa6e8ef40bb2d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '57aa2728e9f90c4c6bb8a4dcb03fd480') in 0.0094442 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader
+  artifactKey: Guid(c8d12adcee749c344b8117cf7c7eb912) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader using Guid(c8d12adcee749c344b8117cf7c7eb912) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6cc6f47f66205039d494c7b0a9ce1673') in 0.0109768 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/5_Hud/MovementControllerBackground.png
+  artifactKey: Guid(763c9bf6ea2c20646b0bf1dc21962c90) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/5_Hud/MovementControllerBackground.png using Guid(763c9bf6ea2c20646b0bf1dc21962c90) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c8d2768ed80a5e28f8c536f10a6fe82a') in 0.0231501 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Controller/Board/RewardModalController.cs
+  artifactKey: Guid(deda991fb1f044419b479c437f235f48) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Controller/Board/RewardModalController.cs using Guid(deda991fb1f044419b479c437f235f48) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b6eff9b2a6f4752915e845e0591d1226') in 0.0091905 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Header.jpg
+  artifactKey: Guid(78a59ca99f8987941adb61f9e14a06a7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Header.jpg using Guid(78a59ca99f8987941adb61f9e14a06a7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b48d6fbcad9bfb94459bae87fb5886e1') in 0.0187354 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/2_Collectables/Dino/Materials/cranio_trex.mat
+  artifactKey: Guid(86b7965814fbd5443ba9c37673c82853) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/2_Collectables/Dino/Materials/cranio_trex.mat using Guid(86b7965814fbd5443ba9c37673c82853) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '113af0298d4b5c7723b9cf08859ce6e4') in 0.0333576 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/6_Home/nuvens.png
+  artifactKey: Guid(cb479a2a21719a4429e1a550b4ba22b7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/6_Home/nuvens.png using Guid(cb479a2a21719a4429e1a550b4ba22b7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9aaf1cd3b78f432a4a78f36eef59cac3') in 0.0254997 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Fonts/LondrinaSolid-Regular.ttf
+  artifactKey: Guid(1dfb3af73b4ae9e4080b5005e29fd8fe) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Fonts/LondrinaSolid-Regular.ttf using Guid(1dfb3af73b4ae9e4080b5005e29fd8fe) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '50234cfa3abf5c7533c9f61e9a6b17f2') in 0.0137564 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/TileMap/0_Game/Brushes/Arbusto.asset
+  artifactKey: Guid(141ed5b7ffb16c348a0bafece4a51d9d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/TileMap/0_Game/Brushes/Arbusto.asset using Guid(141ed5b7ffb16c348a0bafece4a51d9d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '482b84d38b0e88ec3dae86cc42a477c1') in 0.011372 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/grama.png
+  artifactKey: Guid(d90f036b778169748bc3447aae435f43) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/grama.png using Guid(d90f036b778169748bc3447aae435f43) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'cb846475341c7f68b0f3e210ffa008b4') in 0.0189431 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/4_Vfx/Materials/SmiokeExplosion.mat
+  artifactKey: Guid(5e45481ee5629604bae639b0a6e25414) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/4_Vfx/Materials/SmiokeExplosion.mat using Guid(5e45481ee5629604bae639b0a6e25414) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '73b626ec8019a30092e88938a0aa6fc2') in 0.012763 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/4_Vfx/Materials/SmiokeExplosionDust.mat
+  artifactKey: Guid(939ab9ca338f09d4bb09be7bffb3b6d4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/4_Vfx/Materials/SmiokeExplosionDust.mat using Guid(939ab9ca338f09d4bb09be7bffb3b6d4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '552630c3bb0ccd8f597b376815a0f232') in 0.0111365 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/9_Refs/tiles_packed.png
+  artifactKey: Guid(e307998afd2f8d746b9a5732c95d88a1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/9_Refs/tiles_packed.png using Guid(e307998afd2f8d746b9a5732c95d88a1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e4c7547f92d61a4a4ffabc00e8380d03') in 0.336834 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 176
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/2_Collectables/Dino/t_rex_completo.png
+  artifactKey: Guid(bb8ee1735846e2b48be8469ec5d52aa4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/2_Collectables/Dino/t_rex_completo.png using Guid(bb8ee1735846e2b48be8469ec5d52aa4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '32ffbeb7153daa79dcda6bdabacde33e') in 0.0216471 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics2D.cs
+  artifactKey: Guid(230fe34542e175245ba74b4659dae700) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics2D.cs using Guid(230fe34542e175245ba74b4659dae700) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '30d8ff7a9ccd4407226e11df1bd95a3c') in 0.0092796 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader
+  artifactKey: Guid(14eb328de4b8eb245bb7cea29e4ac00b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader using Guid(14eb328de4b8eb245bb7cea29e4ac00b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f672b089208e9a17d215066991525ad5') in 0.0108361 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Controller/Board/GemsBalanceController.cs
+  artifactKey: Guid(c134833230cc4881a451f312b5427935) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Controller/Board/GemsBalanceController.cs using Guid(c134833230cc4881a451f312b5427935) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7c3f4ba3acf87025d3833e9b3c1b2008') in 0.0097873 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/cavado.png
+  artifactKey: Guid(9240ab508d670e14d9e5a399753594f5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/cavado.png using Guid(9240ab508d670e14d9e5a399753594f5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e71a3c5b7ed25b045aa23dd711ccdec7') in 0.022208 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Prefabs/0_Mundos/Mundo_0.prefab
+  artifactKey: Guid(61d2b9ddfa0204f4eaeb51d1572ce7e3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Prefabs/0_Mundos/Mundo_0.prefab using Guid(61d2b9ddfa0204f4eaeb51d1572ce7e3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f255066113d208d2effd96b6b7c36453') in 0.0211338 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 461
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Domain/Interfaces/IBaseTile.cs
+  artifactKey: Guid(1c0d3b0fa6614002902c04e093bad6a5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Domain/Interfaces/IBaseTile.cs using Guid(1c0d3b0fa6614002902c04e093bad6a5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bfa94f511b652c4db969a3471d834110') in 0.0096933 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Resources/DOTweenSettings.asset
+  artifactKey: Guid(ae7785553dc686f4c8a012637abb8204) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Resources/DOTweenSettings.asset using Guid(ae7785553dc686f4c8a012637abb8204) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '15f04fa822b3dc5a43214724f2929a75') in 0.0171161 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/3_Character/personagem lado esquerdo.png
+  artifactKey: Guid(b78a23963f4b513429dca1998ae37adb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/3_Character/personagem lado esquerdo.png using Guid(b78a23963f4b513429dca1998ae37adb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a9422aa7ebee54b615d043dbd2662c8f') in 0.0197984 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_1.png
+  artifactKey: Guid(993f75efd2120a3499fcf46eec64fd22) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_1.png using Guid(993f75efd2120a3499fcf46eec64fd22) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '48b5628ef15283261adc9dd6061c94fd') in 0.0199637 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Utils/CameraController.cs
+  artifactKey: Guid(0cd169b4435af0b46bee35b966bfbfb9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Utils/CameraController.cs using Guid(0cd169b4435af0b46bee35b966bfbfb9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'fd2139d2c517ad760f2ca8b62ab854ea') in 0.0090805 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/grama_canto_direito_inf.png
+  artifactKey: Guid(34a41168cff76f24b938934a1491bd7d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/grama_canto_direito_inf.png using Guid(34a41168cff76f24b938934a1491bd7d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '60e8467dbf563f648ad6e5bedad49834') in 0.132354 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/grama_canto_esquerdo_sup.png
+  artifactKey: Guid(cff7e9d097a1997498d845affec323c7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/grama_canto_esquerdo_sup.png using Guid(cff7e9d097a1997498d845affec323c7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'adc8a84de2979b73739e0ec549dbf62e') in 0.0222572 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Prefabs/2_Gameplay/Osso.prefab
+  artifactKey: Guid(3eb687a4949439040b2176e95a42882e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Prefabs/2_Gameplay/Osso.prefab using Guid(3eb687a4949439040b2176e95a42882e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '160e608a41f9cd9a786df279808dd812') in 0.0115329 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 10
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Explores of Tomorrow/Scenes/Home.unity
+  artifactKey: Guid(4e5f53b2981ca0240a855be0afca2510) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scenes/Home.unity using Guid(4e5f53b2981ca0240a855be0afca2510) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '93401a998fa2c9a8fbeb01ee684bd110') in 0.0120733 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Explores of Tomorrow/Scenes/MapSelection.unity
+  artifactKey: Guid(0831d0d4e165e124a9caed32864e815d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scenes/MapSelection.unity using Guid(0831d0d4e165e124a9caed32864e815d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2312c01e4f526df7471a3b7e675d79f8') in 0.0154868 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/TextMesh Pro/Resources/TMP Settings.asset
+  artifactKey: Guid(3f5b5dff67a942289a9defa416b206f3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Resources/TMP Settings.asset using Guid(3f5b5dff67a942289a9defa416b206f3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7452a90a353b227364c8978ff74f5b76') in 0.0353681 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 15
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_tile.png
+  artifactKey: Guid(ee1eb1eef6ab5c9419b95962a3681476) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_tile.png using Guid(ee1eb1eef6ab5c9419b95962a3681476) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '913c6a11ade60b76c666250ba25af09a') in 0.0191368 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader
+  artifactKey: Guid(128e987d567d4e2c824d754223b3f3b0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader using Guid(128e987d567d4e2c824d754223b3f3b0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'df0a472b584df88ec744948ec56fa9a8') in 0.0119997 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt
+  artifactKey: Guid(fade42e8bc714b018fac513c043d323b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt using Guid(fade42e8bc714b018fac513c043d323b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '60879d1de272cdb66b9b2f124a1b717d') in 0.0094499 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_3.png
+  artifactKey: Guid(f1c80402dcdc90a48b45cb04f9aaecf6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/0_Terrain/shadow_3.png using Guid(f1c80402dcdc90a48b45cb04f9aaecf6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7af239837f6237a0a8dd7c224581110f') in 0.0197023 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/TextMesh Pro/Sprites/EmojiOne.json
+  artifactKey: Guid(8f05276190cf498a8153f6cbe761d4e6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Sprites/EmojiOne.json using Guid(8f05276190cf498a8153f6cbe761d4e6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f35966ce256ca18b5ab95fc9b607e49e') in 0.0094833 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Domain/Tile.cs
+  artifactKey: Guid(00e9dbe3003844f083b5b39f705c087d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Domain/Tile.cs using Guid(00e9dbe3003844f083b5b39f705c087d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '06205634b98342856cc9a0fe2e57aad7') in 0.0099548 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/5_Hud/fundo_joy.png
+  artifactKey: Guid(87a5a30a27c59434cbf4b55070bf6b1f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/5_Hud/fundo_joy.png using Guid(87a5a30a27c59434cbf4b55070bf6b1f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '456fdd271b180526bd9a5b60d28bf034') in 0.0198859 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/4_Vfx/Materials/DefaultAdditive.mat
+  artifactKey: Guid(78cfc0a6598d6894fbafc48e2927d131) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/4_Vfx/Materials/DefaultAdditive.mat using Guid(78cfc0a6598d6894fbafc48e2927d131) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c5d053c2b742681ab3b11794bf96cd48') in 0.0116156 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Controller/Player/PlayerController.cs
+  artifactKey: Guid(fa132cb700d8d334e8e4e96e5666ffb0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Controller/Player/PlayerController.cs using Guid(fa132cb700d8d334e8e4e96e5666ffb0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3a817069b49aefc1f3e5da8f3ffac608') in 0.0097011 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset
+  artifactKey: Guid(c41005c129ba4d66911b75229fd70b45) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset using Guid(c41005c129ba4d66911b75229fd70b45) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd11968b8a1750e7466b44281a41ae666') in 0.0148859 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Explores of Tomorrow/Sprites/3_Character/personagem lado direito.png
+  artifactKey: Guid(12ae5016fa65dda44a3c624efe06c74f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Sprites/3_Character/personagem lado direito.png using Guid(12ae5016fa65dda44a3c624efe06c74f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6bf8028c0f2a47b890bdad9c243318d4') in 0.0206116 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Plugins/Demigiant/DOTween/DOTween.dll.mdb
+  artifactKey: Guid(4f007001a22b3d24dae350342c4d19c8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Plugins/Demigiant/DOTween/DOTween.dll.mdb using Guid(4f007001a22b3d24dae350342c4d19c8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '84af3e24b1411a6367edba6ee1fb1f29') in 0.0105299 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Explores of Tomorrow/Scripts/Utils/CoroutineRunner.cs
+  artifactKey: Guid(cc664a6b2f734774852493e3835a0cba) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Explores of Tomorrow/Scripts/Utils/CoroutineRunner.cs using Guid(cc664a6b2f734774852493e3835a0cba) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1bd625c3d662beccd8d3e02235e79bb1') in 0.0094051 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 7997.930276 seconds.
+  path: Assets/UniversalRenderPipelineGlobalSettings.asset
+  artifactKey: Guid(b09d2a67678ecf74abbdf73b614256e5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(b09d2a67678ecf74abbdf73b614256e5) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '85e125dc022977507b591fb0e36dee0b') in 0.202955 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Prepare
+Refreshing native plugins compatible for Editor in 0.97 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 16 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4886 unused Assets / (3.8 MB). Loaded Objects now: 5721.
+Memory consumption went from 132.9 MB to 129.2 MB.
+Total: 27.407500 ms (FindLiveObjects: 1.294800 ms CreateObjectMapping: 0.831900 ms MarkObjects: 23.271900 ms  DeleteObjects: 2.007300 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time since last request: 7.041308 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Domain/Artifact.cs
+  artifactKey: Guid(47cc9ab366014425aaa9029280671c61) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Domain/Artifact.cs using Guid(47cc9ab366014425aaa9029280671c61) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '88c0088e754ce4fdf81d951af7307480') in 0.0657374 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/2_Collectables
+  artifactKey: Guid(1e39f1eca22924c439d4ca710711b54d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/2_Collectables using Guid(1e39f1eca22924c439d4ca710711b54d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd2e1eddd5015265d1dc86337800a9c7a') in 0.0117153 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/BaseTile.prefab
+  artifactKey: Guid(90b892f4236a3b7458268348c4e57b14) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/BaseTile.prefab using Guid(90b892f4236a3b7458268348c4e57b14) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3ee1d3548f3ed50c0a52da5ef631ad8f') in 0.0518758 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 11
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Service/Player
+  artifactKey: Guid(02728ffb88634483b6468400c7a52d61) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Service/Player using Guid(02728ffb88634483b6468400c7a52d61) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '184932e57dea25c6cff575d63d4cb12e') in 0.012103 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/6_Home/arbusto_1.png
+  artifactKey: Guid(e4374930e1ec10142bfbf962e5558cfd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/6_Home/arbusto_1.png using Guid(e4374930e1ec10142bfbf962e5558cfd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5bdd651aba8d142ddb58f0c56aa539a9') in 0.0301524 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Model
+  artifactKey: Guid(d538f04941b541a98b070836cd8f6fc6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Model using Guid(d538f04941b541a98b070836cd8f6fc6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ff0d27d85c07da80bd23b49d837dffb7') in 0.0091557 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000032 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/shadow_7.png
+  artifactKey: Guid(987a2020ea71a0f4abbecd910f575c38) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/shadow_7.png using Guid(987a2020ea71a0f4abbecd910f575c38) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a087cda15a64290f7a5f399e47d8a2e0') in 0.0336432 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Domain/Interfaces
+  artifactKey: Guid(b9bee24220f140b8b6638aef956de7d5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Domain/Interfaces using Guid(b9bee24220f140b8b6638aef956de7d5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0fd0c3d424337c2f0202d856b6b77efd') in 0.0117225 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/4_Vfx/Materials
+  artifactKey: Guid(211d11c2d98c42b45b9bb5e7a35a952c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/4_Vfx/Materials using Guid(211d11c2d98c42b45b9bb5e7a35a952c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '033cf4f903971b6d691e9ce96391e092') in 0.0126792 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/logo.png
+  artifactKey: Guid(364f25b345eedfd4194c379b90a15d2a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/logo.png using Guid(364f25b345eedfd4194c379b90a15d2a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8718cd12eb6301a14fd03903cbef3788') in 0.030666 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/1_Props/pedra_grama_2.png
+  artifactKey: Guid(d2b02b91b92cfd5468b2f0361bd7cebd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/1_Props/pedra_grama_2.png using Guid(d2b02b91b92cfd5468b2f0361bd7cebd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6f245af8e661423b37674c9eecb26100') in 0.0284489 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game/Brushes/PedraRocha_0.asset
+  artifactKey: Guid(c8eb6485797b34c43be52cf28e5dde5c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game/Brushes/PedraRocha_0.asset using Guid(c8eb6485797b34c43be52cf28e5dde5c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a7344605a4f25c975d5e4ed12ea34913') in 0.0256664 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/3_Character/picareta_1.png
+  artifactKey: Guid(bd190df67dbd8be4a8564d6b7769a356) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/3_Character/picareta_1.png using Guid(bd190df67dbd8be4a8564d6b7769a356) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '94b626c2379b72d3645bf4d9caf71e90') in 0.0265747 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Service/Interface/IArtifactService.cs
+  artifactKey: Guid(d272e157426345b4b799a0efa06c004d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Service/Interface/IArtifactService.cs using Guid(d272e157426345b4b799a0efa06c004d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e8e7fe6afb03393824505a3d45fc04d5') in 0.0148908 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/pedra_borda_esquerda.png
+  artifactKey: Guid(f612dc469ed0b1542a9bdfb937f13d42) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/pedra_borda_esquerda.png using Guid(f612dc469ed0b1542a9bdfb937f13d42) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e233b3d1fa5859b4ef38e91b3c9ff4f5') in 0.0282823 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/pedra_centro_borda_inf.png
+  artifactKey: Guid(e487045776420584dae34c5f23f1f514) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/pedra_centro_borda_inf.png using Guid(e487045776420584dae34c5f23f1f514) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1cd74cd14b1ec818125d389e2fdf4de8') in 0.0306697 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game/Brushes/Arvore_0.asset
+  artifactKey: Guid(875552b1e383eda4a88d74359c942ae9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game/Brushes/Arvore_0.asset using Guid(875552b1e383eda4a88d74359c942ae9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0b385dcbd380b0f2aeba2b87123daddf') in 0.0269318 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/3_Vfx/Presets
+  artifactKey: Guid(4112ceddf85b51e46975c054f932f13b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/3_Vfx/Presets using Guid(4112ceddf85b51e46975c054f932f13b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '541cf9c80424ae50f51946c48ec27de0') in 0.0128516 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/9_Refs
+  artifactKey: Guid(14316775cf9730d498984cbcf775b4b2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/9_Refs using Guid(14316775cf9730d498984cbcf775b4b2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ff6c888d03896a252a5124c12ab07bf8') in 0.0135125 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/1_Props/pedra_grama.png
+  artifactKey: Guid(467dacd730b02a746bec6a743f95f945) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/1_Props/pedra_grama.png using Guid(467dacd730b02a746bec6a743f95f945) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e18243fe648d77aac3cf2d9549aba046') in 0.0316661 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game/Tiles
+  artifactKey: Guid(abcdc04b8454da24c882adf92376588b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game/Tiles using Guid(abcdc04b8454da24c882adf92376588b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '07bdc7bdb5f56c51b0538073986c2414') in 0.00986 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game/Brushes/Pedra_0.asset
+  artifactKey: Guid(0d5028219526df646b02e98d555a48a3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game/Brushes/Pedra_0.asset using Guid(0d5028219526df646b02e98d555a48a3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '20ac2ff218d087d84c676f2733d09bf0') in 0.0228451 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama_canto_esquerdo_inf.png
+  artifactKey: Guid(61ecd9b4b65d47041ae28e454b7676bd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama_canto_esquerdo_inf.png using Guid(61ecd9b4b65d47041ae28e454b7676bd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9f8626b1c4037d2718db1ecd38d7fc3e') in 0.0288862 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama_borda_esquerda.png
+  artifactKey: Guid(e9107141696ea364a859c7ff66b69efc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama_borda_esquerda.png using Guid(e9107141696ea364a859c7ff66b69efc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c7355633bc4a6901b5c279bc4615e01c') in 0.0495378 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/ExplorersOfTomorrow/Fonts/LondrinaSolid-Regular.ttf
+  artifactKey: Guid(1dfb3af73b4ae9e4080b5005e29fd8fe) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Fonts/LondrinaSolid-Regular.ttf using Guid(1dfb3af73b4ae9e4080b5005e29fd8fe) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '560166cfcbca1d47a7e5a7ce0088e22b') in 1.5409825 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 5
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000046 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/pedra_canto_direito_sup.png
+  artifactKey: Guid(6dac67382ea9d3d4b8bc19a37a8b1982) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/pedra_canto_direito_sup.png using Guid(6dac67382ea9d3d4b8bc19a37a8b1982) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2a1b7d43d62bd931cd44579a3691beb2') in 0.0258153 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/6_Home/cabana.png
+  artifactKey: Guid(9ab13798b1121c446b875ba68eb1f885) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/6_Home/cabana.png using Guid(9ab13798b1121c446b875ba68eb1f885) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '115f1f5c4d484a6183b99583d175a4ee') in 0.1707061 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/GameManager.prefab
+  artifactKey: Guid(547a5947b3031234abe3097a92c0047e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/GameManager.prefab using Guid(547a5947b3031234abe3097a92c0047e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd8169dd00b650be41409a18500e889ed') in 0.0463302 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 11
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000041 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/cranio_trex.png
+  artifactKey: Guid(6e117d430831031468a6b629f43e79af) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/cranio_trex.png using Guid(6e117d430831031468a6b629f43e79af) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '412139f68fe734196fd2b092dcae038b') in 0.0284482 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/6_Home
+  artifactKey: Guid(9ece12216c6d6a04fbd3e09d5a000dbd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/6_Home using Guid(9ece12216c6d6a04fbd3e09d5a000dbd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '327de3603d165f8a5a2228e49934e299') in 0.1013897 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/shadow_5.png
+  artifactKey: Guid(a46517f81606f7d48b075d12b8280132) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/shadow_5.png using Guid(a46517f81606f7d48b075d12b8280132) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '276356cd541857d9886624064ca30797') in 0.0273256 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/2_Collectables/gema.png
+  artifactKey: Guid(7f00e2857b1a4574cac187e471ea0fd5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/2_Collectables/gema.png using Guid(7f00e2857b1a4574cac187e471ea0fd5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c2134993cbc687b73e6c1289260acb02') in 0.0300587 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/button.png
+  artifactKey: Guid(930ae6306a62f2643a861abdf444a243) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/button.png using Guid(930ae6306a62f2643a861abdf444a243) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'fcc69b51a3a3efbb73b4cd3a59e1155c') in 0.034647 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/Arrow.png
+  artifactKey: Guid(d8b90396730f674499b029b0d82a893e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/Arrow.png using Guid(d8b90396730f674499b029b0d82a893e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ac2794acdd64533e4fbfee186a554197') in 0.0297935 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000043 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/coluna_vertebras.png
+  artifactKey: Guid(ad8173085d324e8469d451f8a91171bf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/coluna_vertebras.png using Guid(ad8173085d324e8469d451f8a91171bf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6284b9707992fc91bf9712f01980b08e') in 0.0684874 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Fonts/LondrinaSolid-Regular Outline.mat
+  artifactKey: Guid(1bd151409dea49646add2c4a667b4bd0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Fonts/LondrinaSolid-Regular Outline.mat using Guid(1bd151409dea49646add2c4a667b4bd0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f4246ba0d74c4c05955ed980593c454d') in 0.0251112 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000034 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game
+  artifactKey: Guid(1fdb1496ca082094795c24181fdf4900) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game using Guid(1fdb1496ca082094795c24181fdf4900) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ef5e698286d001c30e1524ffb5f3c0c0') in 0.0097507 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/fundo_joy.png
+  artifactKey: Guid(87a5a30a27c59434cbf4b55070bf6b1f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/fundo_joy.png using Guid(87a5a30a27c59434cbf4b55070bf6b1f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2867904a68232ed1d0f773bc2c8ecd59') in 0.03072 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/perna_tras.png
+  artifactKey: Guid(50accc2a40de65346b07a7a860e213ca) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/perna_tras.png using Guid(50accc2a40de65346b07a7a860e213ca) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ed3e545732bf170c021e2f78f6d15bad') in 0.0332611 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/botaofechar.png
+  artifactKey: Guid(a6d1145a120b365428a39a8082ddc5fc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/botaofechar.png using Guid(a6d1145a120b365428a39a8082ddc5fc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '69d73f6ca12a8f22fc0cba1b019d4184') in 0.0264427 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/shadow_6.png
+  artifactKey: Guid(dc2d332a50ee5764ea4c4e5ec4c1f16a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/shadow_6.png using Guid(dc2d332a50ee5764ea4c4e5ec4c1f16a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'dfe2f508f0baf620153b8a5fb51841b9') in 0.0247702 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/1_Props/arvore_1.png
+  artifactKey: Guid(7b3a9a92d034d974e92edd736dd873f0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/1_Props/arvore_1.png using Guid(7b3a9a92d034d974e92edd736dd873f0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c8675e8ea54a2f0ae5ef46db09fde0c4') in 0.0238476 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000037 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/braço_frente.png
+  artifactKey: Guid(8a8267a08fb80ab42b6fc8fc181ca2f5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/braço_frente.png using Guid(8a8267a08fb80ab42b6fc8fc181ca2f5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '4c7bfa14935d7d6fe9fa6c26ea631118') in 0.0288553 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000041 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/agua_1.png
+  artifactKey: Guid(24540787225a6d545abdd67b5acaafd3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/agua_1.png using Guid(24540787225a6d545abdd67b5acaafd3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ec83a7f5ffe6ae341ca5540cd7550505') in 0.0282352 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/3_Character
+  artifactKey: Guid(5eaa17d35cc293b45a21160424e9e94f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/3_Character using Guid(5eaa17d35cc293b45a21160424e9e94f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '861717a41c029e9a260e53498885b7c9') in 0.0088803 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/box_claro.png
+  artifactKey: Guid(5b0a8cfb3fff8c44ca3c92c2e9e7a006) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/box_claro.png using Guid(5b0a8cfb3fff8c44ca3c92c2e9e7a006) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a17a8e63b8aaeb8dd1bd8f550b6ab1ba') in 0.0414387 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game/Game.prefab
+  artifactKey: Guid(4d56afabffaf7104dbad794c94f51fd9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game/Game.prefab using Guid(4d56afabffaf7104dbad794c94f51fd9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9ef71e093acccea07bd23fa02191f3ac') in 0.0240142 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 10
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/MovementHandleButton.png
+  artifactKey: Guid(3f0a628b3f643fd47b65e7b0d661662f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/MovementHandleButton.png using Guid(3f0a628b3f643fd47b65e7b0d661662f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3639720ce42ddf4bb78521570f0584c2') in 0.0290945 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/Materials
+  artifactKey: Guid(3040263d1bda88f4f941b7b0728bd1bf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/Materials using Guid(3040263d1bda88f4f941b7b0728bd1bf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '40708cb91df744eb381fb295a1628f75') in 0.0108791 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/pedra_canto_esquerdo_sup.png
+  artifactKey: Guid(8b0142451bb14994886d30ed75a457e9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/pedra_canto_esquerdo_sup.png using Guid(8b0142451bb14994886d30ed75a457e9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f2fd48c8c63584a382c19f2ecd6d32d0') in 0.0269902 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/6_Home/arbusto_0.png
+  artifactKey: Guid(dd1205cad13425146b9ede572b0503e3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/6_Home/arbusto_0.png using Guid(dd1205cad13425146b9ede572b0503e3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'dea2576419cbdf077c6cd918904a9a60') in 0.0263788 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000037 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama_borda_direita.png
+  artifactKey: Guid(efacb504ce20d7946b51ad8de4cf9881) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama_borda_direita.png using Guid(efacb504ce20d7946b51ad8de4cf9881) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '14cfde1a490056d10b7592a96f89c2fe') in 0.025824 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs
+  artifactKey: Guid(cc96db55c16af7745b32c242778c8e1b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs using Guid(cc96db55c16af7745b32c242778c8e1b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '643181f196b92e07aa34afb31fa06287') in 0.0095046 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/HandButton.png
+  artifactKey: Guid(852ec5fdac589a047b941a7d7462549e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/HandButton.png using Guid(852ec5fdac589a047b941a7d7462549e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '34cb98b8376593713008e817c5ed2b54') in 0.0271056 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Controller/Board/TileController.cs
+  artifactKey: Guid(1ac91c1e8571d4c4e89b6c47dc645adc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Controller/Board/TileController.cs using Guid(1ac91c1e8571d4c4e89b6c47dc645adc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'fbc69ebf5c30afb777e08163baff6015') in 0.00981 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/3_Character/personagem frente.png
+  artifactKey: Guid(69ee308ebddf4284889dee2eabe6abfd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/3_Character/personagem frente.png using Guid(69ee308ebddf4284889dee2eabe6abfd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6f5dc150234426d249fcb345bffa50e0') in 0.0288883 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000034 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/9_Ref/Ground.asset
+  artifactKey: Guid(dc4af89e5ce7d7745856ba465845955c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/9_Ref/Ground.asset using Guid(dc4af89e5ce7d7745856ba465845955c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f4b45ea2a735de34549efc1c33f1c097') in 0.0234189 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 12
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/ExplorersOfTomorrow/Fonts
+  artifactKey: Guid(fe8d50203340bf749b5cd987b38e825f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Fonts using Guid(fe8d50203340bf749b5cd987b38e825f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3feb16d6b92cbab1f1c6c5a82371e0e2') in 0.0118989 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Service/Player/PlayerService.cs
+  artifactKey: Guid(4c85a232fb81eea498c4ce0ba358bf97) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Service/Player/PlayerService.cs using Guid(4c85a232fb81eea498c4ce0ba358bf97) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '97b90a6ba1da5a9cc749a4501061819e') in 0.0117225 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/braço_tras.png
+  artifactKey: Guid(ab6d8bc1a7c982247b64098ab65b97b2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/braço_tras.png using Guid(ab6d8bc1a7c982247b64098ab65b97b2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '28a93518ecf178e8628591145c37a328') in 0.0310452 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game/Tiles/Smart_Grass.asset
+  artifactKey: Guid(0d1ede492f6c179458e30799d57f845a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game/Tiles/Smart_Grass.asset using Guid(0d1ede492f6c179458e30799d57f845a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8e11aa0859d0b7d54f7dd0b9f8af3431') in 0.0465131 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 10
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Manager/GameManager.cs
+  artifactKey: Guid(32c2c3dfcf3245b89b11b41cd1ffc29e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Manager/GameManager.cs using Guid(32c2c3dfcf3245b89b11b41cd1ffc29e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7d68e52359d870ed3c250fe2717ea790') in 0.0117828 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Controller/Board/BoardController.cs
+  artifactKey: Guid(2e7ec76f52a04a908d6a7c83f1a61658) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Controller/Board/BoardController.cs using Guid(2e7ec76f52a04a908d6a7c83f1a61658) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '400d0b55bbd751e43db9d8de25af1baa') in 0.0104378 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game/Tiles/Ground.asset
+  artifactKey: Guid(8ab465975daea9740b21a3d4cde8a34b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game/Tiles/Ground.asset using Guid(8ab465975daea9740b21a3d4cde8a34b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b3b8154b36ace799d71eef8fbdea78b8') in 0.0227219 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama_canto_direito_inf.png
+  artifactKey: Guid(34a41168cff76f24b938934a1491bd7d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama_canto_direito_inf.png using Guid(34a41168cff76f24b938934a1491bd7d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f1bbc440fd8278290508b43528147df2') in 0.0296644 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/2_Gameplay/Osso.prefab
+  artifactKey: Guid(3eb687a4949439040b2176e95a42882e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/2_Gameplay/Osso.prefab using Guid(3eb687a4949439040b2176e95a42882e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ce186c871e13f77bd525220f25a18a6e') in 0.02296 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 10
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000038 seconds.
+  path: Assets/ExplorersOfTomorrow/Scenes/Home.unity
+  artifactKey: Guid(4e5f53b2981ca0240a855be0afca2510) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scenes/Home.unity using Guid(4e5f53b2981ca0240a855be0afca2510) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f8c86626aced86cf0ba0a16aaed8ae3e') in 0.0126821 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/2_Gameplay/UI/RewardModal.prefab
+  artifactKey: Guid(9b2e5ea84bfaed147a2d0ba916de3868) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/2_Gameplay/UI/RewardModal.prefab using Guid(9b2e5ea84bfaed147a2d0ba916de3868) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '21727b7d566b83be39f980bec07d4695') in 0.0434826 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 54
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Controller/Player/JoystickController.cs
+  artifactKey: Guid(a36f3cd1b057ac64faf4dad178f4965e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Controller/Player/JoystickController.cs using Guid(a36f3cd1b057ac64faf4dad178f4965e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e7361306d1409064ff73bc44c53c85da') in 0.0115864 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Manager
+  artifactKey: Guid(599c59204f374a20bb985a0f4c025e69) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Manager using Guid(599c59204f374a20bb985a0f4c025e69) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c2185c10e0159202c1f3d75fd4eaaf18') in 0.0110695 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/ExplorersOfTomorrow/Scenes
+  artifactKey: Guid(d12695e5961196742afab2d935d6d3ab) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scenes using Guid(d12695e5961196742afab2d935d6d3ab) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '83d72d91fb526da1d98a3de2a39e6493') in 0.0131555 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Controller/Player/PlayerController.cs
+  artifactKey: Guid(fa132cb700d8d334e8e4e96e5666ffb0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Controller/Player/PlayerController.cs using Guid(fa132cb700d8d334e8e4e96e5666ffb0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '18f1610ebce85091aee457cc99188911') in 0.010979 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/3_Character/personagem lado direito.png
+  artifactKey: Guid(12ae5016fa65dda44a3c624efe06c74f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/3_Character/personagem lado direito.png using Guid(12ae5016fa65dda44a3c624efe06c74f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '52794ad2934f0f6526297f81e520e86e') in 0.0292504 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Utils/CoroutineRunner.cs
+  artifactKey: Guid(cc664a6b2f734774852493e3835a0cba) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Utils/CoroutineRunner.cs using Guid(cc664a6b2f734774852493e3835a0cba) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1e45fc3ac9d84341891eb73309022411') in 0.0111676 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/modal.png
+  artifactKey: Guid(15c01b2e26801584da2271bf2ec744ca) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/modal.png using Guid(15c01b2e26801584da2271bf2ec744ca) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '4b0da01329797472fd26706f602590ce') in 0.021426 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/2_Gameplay/UI/Joystick.prefab
+  artifactKey: Guid(6ea0a0bf9aedfbf4c8fc0f3b522ff2b7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/2_Gameplay/UI/Joystick.prefab using Guid(6ea0a0bf9aedfbf4c8fc0f3b522ff2b7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '59122e10fc28766d12b71cf22e88c2ad') in 0.0327238 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 42
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000040 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/4_Vfx/Materials/SmokePuff.mat
+  artifactKey: Guid(514c688bbfbc2bb4398322b59f299055) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/4_Vfx/Materials/SmokePuff.mat using Guid(514c688bbfbc2bb4398322b59f299055) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'abd02c2d5fff3400e16390407f647e63') in 0.0161625 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/Tile.prefab
+  artifactKey: Guid(f9f3431c7b91f1f40a04d6737edd01a6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/Tile.prefab using Guid(f9f3431c7b91f1f40a04d6737edd01a6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '60b503e1366e0850191efdbcc6cc62d0') in 0.0214615 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 19
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/shadow_0.png
+  artifactKey: Guid(a817c8dedb9b5a046bd7842005afbc84) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/shadow_0.png using Guid(a817c8dedb9b5a046bd7842005afbc84) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8f7ba000bd7afae6f1ef2a2e1a1403ec') in 0.0273798 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game/Tiles/agua_1.asset
+  artifactKey: Guid(a03fd02c1d6e42d499964a159c802a3f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game/Tiles/agua_1.asset using Guid(a03fd02c1d6e42d499964a159c802a3f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b370df1c8d2be9954bae5c198ca5874e') in 0.0183606 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game/Tiles/Shadow.asset
+  artifactKey: Guid(c8185e40a4f39b341b0e9b9d506a3e9d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game/Tiles/Shadow.asset using Guid(c8185e40a4f39b341b0e9b9d506a3e9d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '39ed4dd085da47b7688d0eba0df83330') in 0.0417899 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 10
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000038 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/9_Ref/Base.prefab
+  artifactKey: Guid(1f0526721d3ecd849bcb74f81d62632f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/9_Ref/Base.prefab using Guid(1f0526721d3ecd849bcb74f81d62632f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a68c0cfd863fd4283894b7265fb8e501') in 0.0203844 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 10
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/9_Refs/TestePersona.prefab
+  artifactKey: Guid(dfb7b4080c5f3d44297e9a038a531810) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/9_Refs/TestePersona.prefab using Guid(dfb7b4080c5f3d44297e9a038a531810) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1881c30ea7d5189602b0903ebd88947f') in 0.0185548 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 16
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Controller/Home/MapSelection.cs
+  artifactKey: Guid(224aecdabe0dfed4ba48ba4f5d52c3dc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Controller/Home/MapSelection.cs using Guid(224aecdabe0dfed4ba48ba4f5d52c3dc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6582bc61454c5837478be40bbb34b9f0') in 0.0122593 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/1_Props/pedra_terreno_rochoso.png
+  artifactKey: Guid(e31975795fc566c43ade4ffb7e2ad63f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/1_Props/pedra_terreno_rochoso.png using Guid(e31975795fc566c43ade4ffb7e2ad63f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2b4b2271d26d70d921730ce4b9e83d0a') in 0.0230236 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000032 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/4_Vfx/Materials/DefaultAdditive.mat
+  artifactKey: Guid(78cfc0a6598d6894fbafc48e2927d131) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/4_Vfx/Materials/DefaultAdditive.mat using Guid(78cfc0a6598d6894fbafc48e2927d131) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e1e9a4f81e9f0a84baf41db81d53aaf9') in 0.0136827 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000034 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/2_Gameplay/Gema.prefab
+  artifactKey: Guid(5711097247578b141a771567be1b6cba) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/2_Gameplay/Gema.prefab using Guid(5711097247578b141a771567be1b6cba) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a898d702d03b5b9b150056d90bd80cc5') in 0.0215348 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 10
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000032 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/0_Game/Brushes/Arvore_1.asset
+  artifactKey: Guid(67bc0ec74bfc47a4ba4ac7a080a69958) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/0_Game/Brushes/Arvore_1.asset using Guid(67bc0ec74bfc47a4ba4ac7a080a69958) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e46872178a1ebb4a763567c79920d14e') in 0.0196864 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000054 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Controller/Player/ButtonController.cs
+  artifactKey: Guid(8afd465e78289314d815459da4ebadd0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Controller/Player/ButtonController.cs using Guid(8afd465e78289314d815459da4ebadd0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b3e884a0e2970ca2fe613453b3792c59') in 0.0141142 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000041 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/MovementControllerBackground.png
+  artifactKey: Guid(763c9bf6ea2c20646b0bf1dc21962c90) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/MovementControllerBackground.png using Guid(763c9bf6ea2c20646b0bf1dc21962c90) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '80ad623df0acc0edc72c1ae0894ab43c') in 0.0334994 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000034 seconds.
+  path: Assets/ExplorersOfTomorrow/Fonts/LondrinaSolid-Regular.ttf
+  artifactKey: Guid(1dfb3af73b4ae9e4080b5005e29fd8fe) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Fonts/LondrinaSolid-Regular.ttf using Guid(1dfb3af73b4ae9e4080b5005e29fd8fe) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd5a597160aa3a7fb3dbf024b1a1424ed') in 0.0382245 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama.png
+  artifactKey: Guid(d90f036b778169748bc3447aae435f43) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama.png using Guid(d90f036b778169748bc3447aae435f43) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8f2b3ede06d2788169ddc44a49db0a7d') in 0.0239312 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites
+  artifactKey: Guid(cc958fc5050777b4696c917fc920a744) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites using Guid(cc958fc5050777b4696c917fc920a744) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9f969788aa1a506baadbb00fe5231e5d') in 0.00891 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/4_Vfx/Materials/SmiokeExplosion.mat
+  artifactKey: Guid(5e45481ee5629604bae639b0a6e25414) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/4_Vfx/Materials/SmiokeExplosion.mat using Guid(5e45481ee5629604bae639b0a6e25414) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'dbf9c8b70f7fa1cb582353817b750ebc') in 0.0150365 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/2_Gameplay
+  artifactKey: Guid(7222fd011db708348883a033d5436174) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/2_Gameplay using Guid(7222fd011db708348883a033d5436174) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e3c6bc7f1344c353d1c09146d0f9fbaf') in 0.0095548 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000118 seconds.
+  path: Assets/ExplorersOfTomorrow/Shaders/UniversalRenderPipeline/UniversalRenderPipelineAsset_Renderer.asset
+  artifactKey: Guid(cbdf0eef08071cb4a9cbecdd98ede3fc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Shaders/UniversalRenderPipeline/UniversalRenderPipelineAsset_Renderer.asset using Guid(cbdf0eef08071cb4a9cbecdd98ede3fc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ea433158988382837141eddf1e626e89') in 0.2138033 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/3_Vfx/Presets/SmokePuff.prefab
+  artifactKey: Guid(79ff814e3c78cff499fbaad25eb454d5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/3_Vfx/Presets/SmokePuff.prefab using Guid(79ff814e3c78cff499fbaad25eb454d5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3a27fdfbe59f3769758d224924d327fe') in 0.2294955 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 6
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/perna_frente.png
+  artifactKey: Guid(8c9f71444c318c44e892f15e429c89e4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/2_Collectables/Dino/perna_frente.png using Guid(8c9f71444c318c44e892f15e429c89e4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '09d13bb98e50161d49dec08f6860213f') in 0.0287879 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/agua_2.png
+  artifactKey: Guid(07672b3100c264e469f4503aa790a8d3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/agua_2.png using Guid(07672b3100c264e469f4503aa790a8d3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8b06352511149294ddca73a322ace65f') in 0.0283313 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/1_Props/PedraRocha_1.prefab
+  artifactKey: Guid(91cbc8bc06a8f75478b4e57920a759ca) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/1_Props/PedraRocha_1.prefab using Guid(91cbc8bc06a8f75478b4e57920a759ca) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd092823771b9c1295ef621f0ed18c7c8') in 0.018718 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Controller/Board/GemsBalanceController.cs
+  artifactKey: Guid(c134833230cc4881a451f312b5427935) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Controller/Board/GemsBalanceController.cs using Guid(c134833230cc4881a451f312b5427935) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c143328f1258a201b04a8b6dd6ca575a') in 0.0164281 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/ExplorersOfTomorrow/Fonts/LondrinaSolid-Regular SDF.asset
+  artifactKey: Guid(fb0dec61f7465b9449b92c000de52af0) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Fonts/LondrinaSolid-Regular SDF.asset using Guid(fb0dec61f7465b9449b92c000de52af0) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '09c01c2c5b17f57b3e865f11d24e65a6') in 0.036632 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 4
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000072 seconds.
+  path: Assets/ExplorersOfTomorrow/Prefabs/0_Mundos/Mundo_0.prefab
+  artifactKey: Guid(61d2b9ddfa0204f4eaeb51d1572ce7e3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Prefabs/0_Mundos/Mundo_0.prefab using Guid(61d2b9ddfa0204f4eaeb51d1572ce7e3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'cc8164c83bc930b330fddb9651fba252') in 0.0375822 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 461
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/3_Character/personagem lado esquerdo.png
+  artifactKey: Guid(b78a23963f4b513429dca1998ae37adb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/3_Character/personagem lado esquerdo.png using Guid(b78a23963f4b513429dca1998ae37adb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8aca417416d12e2951d0f18600230b4d') in 0.0271058 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Service/MapCreation/MapJsonContainer.cs
+  artifactKey: Guid(b41567c1efa91cc428220391a8799453) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Service/MapCreation/MapJsonContainer.cs using Guid(b41567c1efa91cc428220391a8799453) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '00a5b0d22b7ff7460a49947044d65ca5') in 0.0098263 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/shadow_1.png
+  artifactKey: Guid(993f75efd2120a3499fcf46eec64fd22) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/shadow_1.png using Guid(993f75efd2120a3499fcf46eec64fd22) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '852334a713afe5b6005c8c766aec282b') in 0.0203372 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/4_Vfx/smoke_explosion_dirt.png
+  artifactKey: Guid(e689bf4d2c415384185d8a4b630bae6b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/4_Vfx/smoke_explosion_dirt.png using Guid(e689bf4d2c415384185d8a4b630bae6b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8d4785b06480179cae3a66607ee01b2b') in 0.0205878 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/1_Props/arbusto.png
+  artifactKey: Guid(c58d45fe2e60c6a43825960f6f57f05c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/1_Props/arbusto.png using Guid(c58d45fe2e60c6a43825960f6f57f05c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3217e4009aec16b1c0ff3e25fff02143') in 0.0206418 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama_centro_borda_inf.png
+  artifactKey: Guid(90d63059e0cdafa49b3d444c6234344d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/0_Terrain/grama_centro_borda_inf.png using Guid(90d63059e0cdafa49b3d444c6234344d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5bc995e274e0b265b6c42836e3a500fe') in 0.0229871 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000032 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/9_Ref
+  artifactKey: Guid(48dbab9780f0d474c9b49b6afe4c5a82) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/9_Ref using Guid(48dbab9780f0d474c9b49b6afe4c5a82) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'cd246ac3430daba952b994cd36feedb8') in 0.015421 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/9_Ref/Grass.asset
+  artifactKey: Guid(8fa5a309c3a3e3b499b741fc22d4c56e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/TileMap/9_Ref/Grass.asset using Guid(8fa5a309c3a3e3b499b741fc22d4c56e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9692d78d42ced3d83c1e32034e96d0ca') in 0.0134309 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 25
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/4_Vfx/Materials/SmokePuffAdditive.mat
+  artifactKey: Guid(aa2cd288f5335dc4095d322f6faa8452) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Sprites/4_Vfx/Materials/SmokePuffAdditive.mat using Guid(aa2cd288f5335dc4095d322f6faa8452) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2660960d13edf2fc045ae86140558e56') in 0.0149296 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Assets/ExplorersOfTomorrow/Scripts/Domain/Tile.cs
+  artifactKey: Guid(00e9dbe3003844f083b5b39f705c087d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/ExplorersOfTomorrow/Scripts/Domain/Tile.cs using Guid(00e9dbe3003844f083b5b39f705c087d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '74f32eadec950812e6504e5d2a45ae07') in 0.0099064 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Prepare
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+- Loaded All Assemblies, in  5.239 seconds
+Refreshing native plugins compatible for Editor in 0.69 ms, found 3 plugins.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.111 seconds
+Domain Reload Profiling: 6352ms
+	BeginReloadAssembly (824ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (47ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (127ms)
+	RebuildCommonClasses (143ms)
+	RebuildNativeTypeToScriptingClass (19ms)
+	initialDomainReloadingComplete (35ms)
+	LoadAllAssembliesAndSetupDomain (4221ms)
+		LoadAssemblies (4464ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (334ms)
+			TypeCache.Refresh (13ms)
+				TypeCache.ScanAssembly (1ms)
+			BuildScriptInfoCaches (303ms)
+			ResolveRequiredComponents (12ms)
+	FinalizeReload (1111ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (911ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (14ms)
+			SetLoadedEditorAssemblies (5ms)
+			BeforeProcessingInitializeOnLoad (218ms)
+			ProcessInitializeOnLoadAttributes (491ms)
+			ProcessInitializeOnLoadMethodAttributes (178ms)
+			AfterProcessingInitializeOnLoad (3ms)
+			EditorAssembliesLoaded (1ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (27ms)
+Refreshing native plugins compatible for Editor in 0.89 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 16 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4894 unused Assets / (4.0 MB). Loaded Objects now: 5789.
+Memory consumption went from 136.0 MB to 132.0 MB.
+Total: 10.417200 ms (FindLiveObjects: 0.675500 ms CreateObjectMapping: 0.928100 ms MarkObjects: 6.256700 ms  DeleteObjects: 2.555500 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Prepare
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+- Loaded All Assemblies, in  1.196 seconds
+Refreshing native plugins compatible for Editor in 0.77 ms, found 3 plugins.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.961 seconds
+Domain Reload Profiling: 2159ms
+	BeginReloadAssembly (373ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (29ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (87ms)
+	RebuildCommonClasses (50ms)
+	RebuildNativeTypeToScriptingClass (21ms)
+	initialDomainReloadingComplete (36ms)
+	LoadAllAssembliesAndSetupDomain (717ms)
+		LoadAssemblies (511ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (378ms)
+			TypeCache.Refresh (12ms)
+				TypeCache.ScanAssembly (1ms)
+			BuildScriptInfoCaches (349ms)
+			ResolveRequiredComponents (13ms)
+	FinalizeReload (962ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (766ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (15ms)
+			SetLoadedEditorAssemblies (5ms)
+			BeforeProcessingInitializeOnLoad (217ms)
+			ProcessInitializeOnLoadAttributes (427ms)
+			ProcessInitializeOnLoadMethodAttributes (98ms)
+			AfterProcessingInitializeOnLoad (4ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (22ms)
+Refreshing native plugins compatible for Editor in 0.84 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 16 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4890 unused Assets / (3.9 MB). Loaded Objects now: 5790.
+Memory consumption went from 135.9 MB to 132.0 MB.
+Total: 9.178700 ms (FindLiveObjects: 0.611100 ms CreateObjectMapping: 0.770900 ms MarkObjects: 5.617400 ms  DeleteObjects: 2.178300 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time since last request: 2515.640371 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/9_Ref/Grass.asset
+  artifactKey: Guid(8fa5a309c3a3e3b499b741fc22d4c56e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/TileMap/9_Ref/Grass.asset using Guid(8fa5a309c3a3e3b499b741fc22d4c56e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '2ed79b8c2fcf40c14a976a8b5ad6f4ef') in 0.1566672 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 26
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/ExplorersOfTomorrow/TileMap/9_Ref/Ground.asset
+  artifactKey: Guid(dc4af89e5ce7d7745856ba465845955c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/TileMap/9_Ref/Ground.asset using Guid(dc4af89e5ce7d7745856ba465845955c) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'a547d0487eb0058592017f0fb5dc95c3') in 0.0143871 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 13
+
