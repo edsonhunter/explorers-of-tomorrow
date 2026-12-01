@@ -4,6 +4,7 @@
   "references": [
     "ExplorersOfTomorrow.Domain",
     "ExplorersOfTomorrow.Application",
+    "ExplorersOfTomorrow.Infrastructure",
     "UnityEngine.UI",
     "Unity.TextMeshPro",
     "DOTween.Modules"
