@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using UnityEngine;
 using System.Linq;
 using System.Collections.Generic;
 using Explores_of_Tomorrow.Controller.MapCreation;
-using Explores_of_Tomorrow.Controller.Player;
 using Explores_of_Tomorrow.Domain.Interfaces;
 using Explores_of_Tomorrow.Utils;
 using UnityEngine.SceneManagement;
@@ -27,8 +26,6 @@ namespace Explores_of_Tomorrow.Service.MapCreation
         private string _mapName = null;
         public string MapName => _mapName;
 
-        private PlayerController Player { get; set; }
-        
         private List<BaseTileController> map { get; set; }
 
         public TileType palletSelection = TileType.Normal;

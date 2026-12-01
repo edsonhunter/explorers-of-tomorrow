@@ -1,8 +1,11 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace Explores_of_Tomorrow.Controller.Player
+namespace ExplorersOfTomorrow.Presentation.Input
 {
+    /// <summary>
+    /// Tracks pointer pressed state on a UI control.
+    /// </summary>
     public class ButtonController : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
         public bool Pressed;

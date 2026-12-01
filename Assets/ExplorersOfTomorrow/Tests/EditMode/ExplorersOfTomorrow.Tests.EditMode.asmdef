@@ -6,7 +6,8 @@
     "UnityEditor.TestRunner",
     "ExplorersOfTomorrow.Domain",
     "ExplorersOfTomorrow.Application",
-    "ExplorersOfTomorrow.Infrastructure"
+    "ExplorersOfTomorrow.Infrastructure",
+    "ExplorersOfTomorrow.Presentation"
   ],
   "includePlatforms": [
     "Editor"

@@ -363,6 +363,8 @@ MonoBehaviour:
   _actionButtonController: {fileID: 1212942056}
   _rewardModalController: {fileID: 700667072}
   _gemsBalanceController: {fileID: 7155559798709059652}
+  _tilePrefab: {fileID: 8115196049583639937, guid: f9f3431c7b91f1f40a04d6737edd01a6,
+    type: 3}
 --- !u!4 &875913194
 Transform:
   m_ObjectHideFlags: 0
@@ -527,12 +529,12 @@ PrefabInstance:
     - target: {fileID: 3130740809956525841, guid: 61d2b9ddfa0204f4eaeb51d1572ce7e3,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.5
+      value: -3.5
       objectReference: {fileID: 0}
     - target: {fileID: 3130740809956525841, guid: 61d2b9ddfa0204f4eaeb51d1572ce7e3,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.5
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 3130740809956525841, guid: 61d2b9ddfa0204f4eaeb51d1572ce7e3,
         type: 3}

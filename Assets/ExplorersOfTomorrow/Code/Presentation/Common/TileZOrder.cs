@@ -1,7 +1,10 @@
 using UnityEngine;
 
-namespace Explores_of_Tomorrow.Utils
+namespace ExplorersOfTomorrow.Presentation.Common
 {
+    /// <summary>
+    /// Computes sprite sorting order from vertical world position.
+    /// </summary>
     public class TileZOrder : MonoBehaviour
     {
         [Range(0, 2)]
@@ -13,8 +16,11 @@ namespace Explores_of_Tomorrow.Utils
         private void Awake()
         {
             Renderer = GetComponent<SpriteRenderer>();
-            if (!Renderer)
+            if (Renderer == null)
+            {
                 return;
+            }
+
             UpdateZOrder();
         }
 

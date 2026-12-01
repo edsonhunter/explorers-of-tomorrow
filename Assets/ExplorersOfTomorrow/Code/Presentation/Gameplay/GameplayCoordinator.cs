@@ -1,0 +1,274 @@
+using System;
+using ExplorersOfTomorrow.Application.Dtos;
+using ExplorersOfTomorrow.Application.Ports;
+using ExplorersOfTomorrow.Application.Services;
+using ExplorersOfTomorrow.Domain.Artifacts;
+using ExplorersOfTomorrow.Domain.Grid;
+using ExplorersOfTomorrow.Infrastructure.Bootstrap;
+using ExplorersOfTomorrow.Presentation.Common;
+using ExplorersOfTomorrow.Presentation.Input;
+using UnityEngine;
+
+namespace ExplorersOfTomorrow.Presentation.Gameplay
+{
+    /// <summary>
+    /// Thin scene coordinator connecting <see cref="BoardSessionService"/> with gameplay views and input.
+    /// </summary>
+    public class GameplayCoordinator : MonoBehaviour
+    {
+        [SerializeField]
+        private Transform _mapContainer = null;
+
+        [SerializeField]
+        private PlayerView _player = null;
+
+        [SerializeField]
+        private FallbackArtifactVisuals _artifactsController = null;
+
+        [SerializeField]
+        private JoystickController _joystickController = null;
+
+        [SerializeField]
+        private ActionButtonController _actionButtonController = null;
+
+        [SerializeField]
+        private RewardModalView _rewardModalController = null;
+
+        [SerializeField]
+        private GemsBalanceView _gemsBalanceController = null;
+
+        [SerializeField]
+        private GameplayTileView _tilePrefab = null;
+
+        private readonly BoardView _boardView = new BoardView();
+        private GameCompositionRoot _root;
+        private BoardSessionService _session;
+        private bool _isInputBlocked;
+
+        private void Start()
+        {
+            _root = GameCompositionRoot.Instance;
+            _session = _root.BoardSession;
+
+            if (_rewardModalController != null)
+            {
+                _rewardModalController.Init();
+                _rewardModalController.OpenStateChanged += OnModalOpenStateChanged;
+            }
+
+            if (_gemsBalanceController != null)
+            {
+                _gemsBalanceController.SetBalance(_root.PlayerProfile.Player.Inventory.GemsBalance);
+            }
+
+            if (!_root.MapRepository.TryLoadMap(_root.SelectedMapId, out MapDataDto mapData) ||
+                !_session.StartSession(mapData))
+            {
+                ShowMissingMapWarning();
+                return;
+            }
+
+            _boardView.Build(_session.Grid, _tilePrefab, _mapContainer);
+
+            if (_player != null)
+            {
+                _player.SnapTo(
+                    _boardView.GetWorldPosition(_session.Player.Position),
+                    _session.Player.Facing);
+            }
+
+            ConfigureCamera();
+
+            if (_joystickController != null)
+            {
+                _joystickController.OnMove += HandleMoveInput;
+            }
+
+            if (_actionButtonController != null)
+            {
+                _actionButtonController.OnInteract += HandleDigInput;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_joystickController != null)
+            {
+                _joystickController.OnMove -= HandleMoveInput;
+            }
+
+            if (_actionButtonController != null)
+            {
+                _actionButtonController.OnInteract -= HandleDigInput;
+            }
+
+            if (_rewardModalController != null)
+            {
+                _rewardModalController.OpenStateChanged -= OnModalOpenStateChanged;
+            }
+        }
+
+        private void ConfigureCamera()
+        {
+            Camera mainCamera = Camera.main;
+            if (mainCamera == null || _player == null || _session == null || !_session.HasActiveSession)
+            {
+                return;
+            }
+
+            CameraFollowRig rig = mainCamera.GetComponent<CameraFollowRig>();
+            if (rig == null)
+            {
+                rig = mainCamera.gameObject.AddComponent<CameraFollowRig>();
+            }
+
+            rig.SetTarget(_player.transform);
+            rig.SetBounds(GridCoordConverter.ComputeBoardWorldBounds(_session.Grid.Width, _session.Grid.Height));
+            rig.SnapToTarget();
+        }
+
+        private void OnModalOpenStateChanged(bool isOpen)
+        {
+            _isInputBlocked = isOpen;
+        }
+
+        private void HandleMoveInput()
+        {
+            if (_isInputBlocked || _session == null || !_session.HasActiveSession || _joystickController == null)
+            {
+                return;
+            }
+
+            if (!GridCoordConverter.TryGetDirection(_joystickController.Direction(), out GridDirection direction))
+            {
+                return;
+            }
+
+            MoveOutcome outcome = _session.TryMove(direction);
+            if (!outcome.Moved)
+            {
+                return;
+            }
+
+            Vector3 worldPos = _boardView.GetWorldPosition(outcome.TargetCoord);
+            if (_player != null)
+            {
+                _player.PlayMove(worldPos, outcome.Direction, _session.CompletePlayerAction);
+            }
+            else
+            {
+                _session.CompletePlayerAction();
+            }
+        }
+
+        private void HandleDigInput()
+        {
+            if (_isInputBlocked || _session == null || !_session.HasActiveSession)
+            {
+                return;
+            }
+
+            ExcavationOutcome outcome = _session.TryDigCurrentTile();
+            if (!outcome.StartedDig)
+            {
+                return;
+            }
+
+            Sprite rewardSprite = ResolveRewardSprite(outcome.DigResult.UnearthedArtifact);
+
+            if (_player != null)
+            {
+                _player.PlayDig(_session.CompletePlayerAction);
+            }
+            else
+            {
+                _session.CompletePlayerAction();
+            }
+
+            if (_boardView.TryGetTileView(outcome.TileCoord, out GameplayTileView tileView))
+            {
+                tileView.PlayDigFeedback(outcome.DigResult, rewardSprite, () => HandleDigReveal(outcome, rewardSprite));
+            }
+            else
+            {
+                HandleDigReveal(outcome, rewardSprite);
+            }
+        }
+
+        private void HandleDigReveal(ExcavationOutcome outcome, Sprite rewardSprite)
+        {
+            if (_gemsBalanceController != null && _session != null && _session.Player != null)
+            {
+                _gemsBalanceController.SetBalance(_session.Player.Inventory.GemsBalance);
+            }
+
+            Action onDiscoveryClosed = () =>
+            {
+                if (outcome.IsMapCompleted)
+                {
+                    ShowMapCompleteModal();
+                }
+            };
+
+            if (outcome.Reward != null && outcome.Reward.ShouldShowDiscoveryModal && _rewardModalController != null)
+            {
+                _rewardModalController.ShowArtifactDiscovery(
+                    outcome.Reward.Artifact,
+                    rewardSprite,
+                    outcome.Reward.IsNewJournalDiscovery,
+                    onDiscoveryClosed);
+                return;
+            }
+
+            onDiscoveryClosed();
+        }
+
+        private void ShowMissingMapWarning()
+        {
+            if (_rewardModalController == null)
+            {
+                _root.SceneLoader.LoadScene(SceneId.CreateMap);
+                return;
+            }
+
+            _rewardModalController.ShowMessage(
+                "Construa um mapa!",
+                "Voc\u00ea precisa de um mapa v\u00e1lido para jogar! V\u00e1 para a cena de cria\u00e7\u00e3o de mapa.",
+                null,
+                () => _root.SceneLoader.LoadScene(SceneId.CreateMap));
+        }
+
+        private void ShowMapCompleteModal()
+        {
+            if (_rewardModalController == null)
+            {
+                _root.SceneLoader.LoadScene(SceneId.MapSelection);
+                return;
+            }
+
+            _rewardModalController.ShowMessage(
+                "Escava\u00e7\u00e3o Conclu\u00edda!",
+                $"Voc\u00ea encontrou todos os {_session.TotalArtifacts} tesouros deste mapa!",
+                null,
+                () => _root.SceneLoader.LoadScene(SceneId.MapSelection));
+        }
+
+        private Sprite ResolveRewardSprite(ArtifactDefinition artifact)
+        {
+            if (artifact == null)
+            {
+                return null;
+            }
+
+            if (_root != null &&
+                _root.ArtifactVisuals != null &&
+                _root.ArtifactVisuals.TryGetSprite(artifact.Id, out Sprite sprite) &&
+                sprite != null)
+            {
+                return sprite;
+            }
+
+            return _artifactsController != null ? _artifactsController.GetFallbackSprite(artifact) : null;
+        }
+    }
+}

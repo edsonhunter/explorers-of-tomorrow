@@ -1,5 +1,4 @@
-﻿using Explores_of_Tomorrow.Controller.MapCreation;
-using Explores_of_Tomorrow.Controller.Player;
+using Explores_of_Tomorrow.Controller.MapCreation;
 using UnityEngine;
 
 namespace Explores_of_Tomorrow.Service.MapCreation
@@ -26,10 +25,6 @@ namespace Explores_of_Tomorrow.Service.MapCreation
         [SerializeField]
         private Sprite _tileDig = null;
         public Sprite TileDig  => _tileDig ;
-        
-        [SerializeField]
-        private PlayerController playerControllerPrefab= null;
-        public PlayerController PlayerControllerPrefab => playerControllerPrefab;
         
     }
 }
