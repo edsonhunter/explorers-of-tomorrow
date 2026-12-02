@@ -12,7 +12,11 @@ namespace ExplorersOfTomorrow.Infrastructure.Catalog
         [SerializeField]
         private List<ArtifactDefinitionSO> _entries = new List<ArtifactDefinitionSO>();
 
+        [SerializeField]
+        private List<ArtifactSetVisualEntry> _setVisuals = new List<ArtifactSetVisualEntry>();
+
         public IReadOnlyList<ArtifactDefinitionSO> Entries => _entries;
+        public IReadOnlyList<ArtifactSetVisualEntry> SetVisuals => _setVisuals;
     }
 }
 

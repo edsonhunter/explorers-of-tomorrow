@@ -1,5 +1,6 @@
 using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
+using ExplorersOfTomorrow.Infrastructure.Catalog;
 using UnityEngine;
 
 namespace ExplorersOfTomorrow.Presentation.Navigation
@@ -10,10 +11,15 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
     public class LoaderBootstrap : MonoBehaviour
     {
         [SerializeField] private SceneId _initialScene = SceneId.Home;
+        [SerializeField] private ArtifactCatalogSO _artifactCatalog = null;
+
+        private void Awake()
+        {
+            GameCompositionRoot.Initialize(_artifactCatalog);
+        }
 
         private void Start()
         {
-            GameCompositionRoot.EnsureInitialized();
             GameCompositionRoot.Instance.SceneLoader.LoadScene(_initialScene);
         }
     }

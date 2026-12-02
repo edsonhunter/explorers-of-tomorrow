@@ -50,6 +50,10 @@ namespace ExplorersOfTomorrow.Tests.EditMode.Infrastructure
             Assert.IsTrue(catalog.TryGetById("relic-gem", out ArtifactDefinition gem));
             Assert.GreaterOrEqual(gem.MinGemReward, 1);
             Assert.IsFalse(catalog.TryGetById("non-existent", out _));
+            Assert.IsTrue(catalog.TryGetSetDisplayName("trex", out string trexName));
+            Assert.AreEqual("Tiranossauro Rex", trexName);
+            Assert.IsFalse(catalog.TryGetSetDisplayName("unknown-set", out _));
+            Assert.IsFalse(catalog.TryGetSetCompletedSprite("trex", out _));
         }
 
         [Test]

@@ -9,6 +9,8 @@ namespace ExplorersOfTomorrow.Infrastructure.Catalog
     {
         bool TryGetSprite(string artifactId, out Sprite sprite);
         bool TryGetWorldPrefab(string artifactId, out GameObject prefab);
+        bool TryGetSetCompletedSprite(string setId, out Sprite sprite);
+        bool TryGetSetDisplayName(string setId, out string displayName);
     }
 }
 

@@ -18,6 +18,8 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
     {
         private static GameCompositionRoot _instance;
 
+        private readonly bool _hasConfiguredCatalog;
+
         public IMapRepository MapRepository { get; }
         public IArtifactCatalog ArtifactCatalog { get; }
         public IArtifactVisualCatalog ArtifactVisuals { get; }
@@ -40,7 +42,8 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
             IPlayerProgressRepository progressRepository,
             ISceneLoader sceneLoader,
             IAudioService audioService,
-            IRandomProvider random)
+            IRandomProvider random,
+            bool hasConfiguredCatalog = true)
         {
             MapRepository = mapRepository ?? throw new ArgumentNullException(nameof(mapRepository));
             ArtifactCatalog = artifactCatalog ?? throw new ArgumentNullException(nameof(artifactCatalog));
@@ -49,6 +52,7 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
             SceneLoader = sceneLoader ?? throw new ArgumentNullException(nameof(sceneLoader));
             Audio = audioService ?? throw new ArgumentNullException(nameof(audioService));
             Random = random ?? throw new ArgumentNullException(nameof(random));
+            _hasConfiguredCatalog = hasConfiguredCatalog;
 
             PlayerProfile = new PlayerProfileService(ProgressRepository);
             PlayerProfile.Load();
@@ -61,45 +65,52 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
 
         public static GameCompositionRoot Instance => EnsureInitialized();
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void BootstrapBeforeSceneLoad()
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
         {
-            EnsureInitialized();
+            _instance = null;
         }
 
-        public static GameCompositionRoot EnsureInitialized()
+        public static GameCompositionRoot Initialize(ArtifactCatalogSO catalogAsset)
+        {
+            return EnsureInitialized(catalogAsset);
+        }
+
+        public static GameCompositionRoot EnsureInitialized(ArtifactCatalogSO catalogAsset = null)
         {
             if (_instance != null)
             {
+                if (!_instance._hasConfiguredCatalog && catalogAsset != null)
+                {
+                    string selectedMapId = _instance.SelectedMapId;
+                    var configuredCatalog = new ScriptableObjectArtifactCatalog(catalogAsset);
+                    _instance = CreateDefaultWithCatalog(configuredCatalog, configuredCatalog, hasConfiguredCatalog: true);
+                    _instance.SelectedMapId = selectedMapId;
+                }
+
                 return _instance;
             }
 
             IArtifactCatalog catalog;
             IArtifactVisualCatalog visuals;
+            bool hasConfiguredCatalog;
 
-            ArtifactCatalogSO catalogAsset = Resources.Load<ArtifactCatalogSO>("ArtifactCatalog");
             if (catalogAsset != null)
             {
                 var soCatalog = new ScriptableObjectArtifactCatalog(catalogAsset);
                 catalog = soCatalog;
                 visuals = soCatalog;
+                hasConfiguredCatalog = true;
             }
             else
             {
                 var defaultCatalog = new DefaultArtifactCatalog();
                 catalog = defaultCatalog;
                 visuals = defaultCatalog;
+                hasConfiguredCatalog = false;
             }
 
-            _instance = new GameCompositionRoot(
-                JsonFileMapRepository.CreateDefault(),
-                catalog,
-                visuals,
-                JsonPlayerProgressRepository.CreateDefault(),
-                new UnitySceneLoader(),
-                new NullAudioService(),
-                new SystemRandomProvider());
-
+            _instance = CreateDefaultWithCatalog(catalog, visuals, hasConfiguredCatalog);
             return _instance;
         }
 
@@ -126,6 +137,21 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
         {
             _instance = null;
         }
+
+        private static GameCompositionRoot CreateDefaultWithCatalog(
+            IArtifactCatalog catalog,
+            IArtifactVisualCatalog visuals,
+            bool hasConfiguredCatalog)
+        {
+            return new GameCompositionRoot(
+                JsonFileMapRepository.CreateDefault(),
+                catalog,
+                visuals,
+                JsonPlayerProgressRepository.CreateDefault(),
+                new UnitySceneLoader(),
+                new NullAudioService(),
+                new SystemRandomProvider(),
+                hasConfiguredCatalog);
+        }
     }
 }
-

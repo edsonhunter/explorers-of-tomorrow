@@ -5,6 +5,7 @@ using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Domain.Board;
 using ExplorersOfTomorrow.Domain.Grid;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
+using ExplorersOfTomorrow.Infrastructure.Catalog;
 using ExplorersOfTomorrow.Presentation.Common;
 using UnityEngine;
 
@@ -27,6 +28,9 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
         [SerializeField]
         private MapEditorTileView _tilePrefab = null;
 
+        [SerializeField]
+        private ArtifactCatalogSO _artifactCatalog = null;
+
         private readonly Dictionary<GridCoord, MapEditorTileView> _tileViews =
             new Dictionary<GridCoord, MapEditorTileView>();
 
@@ -37,7 +41,7 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
 
         private void Start()
         {
-            _root = GameCompositionRoot.Instance;
+            _root = GameCompositionRoot.Initialize(_artifactCatalog);
             _session = _root.MapEditor;
             _palette = new MapEditorPaletteState();
 

@@ -80,6 +80,47 @@ namespace ExplorersOfTomorrow.Application.Services
             return new JournalSetProgress(normalizedSetId, discovered, setItems.Count);
         }
 
+        public JournalSummary GetOverallSummary()
+        {
+            IReadOnlyList<ArtifactDefinition> all = _catalog.GetAll();
+            JournalProgress journal = _profileService.Player.Journal;
+
+            int discovered = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (journal.HasDiscovered(all[i].Id))
+                {
+                    discovered++;
+                }
+            }
+
+            return new JournalSummary(discovered, all.Count);
+        }
+
+        public IReadOnlyList<JournalSetProgress> GetAllSetProgress()
+        {
+            IReadOnlyList<ArtifactDefinition> all = _catalog.GetAll();
+            var seenSets = new HashSet<string>(StringComparer.Ordinal);
+            var sets = new List<JournalSetProgress>();
+
+            for (int i = 0; i < all.Count; i++)
+            {
+                string rawSetId = all[i].SetId;
+                if (string.IsNullOrWhiteSpace(rawSetId))
+                {
+                    continue;
+                }
+
+                string normalizedSetId = rawSetId.Trim();
+                if (seenSets.Add(normalizedSetId))
+                {
+                    sets.Add(GetSetProgress(normalizedSetId));
+                }
+            }
+
+            return sets;
+        }
+
         public bool RecordAndSaveDiscovery(string artifactId)
         {
             bool isNew = _profileService.Player.Journal.RecordDiscovery(artifactId);

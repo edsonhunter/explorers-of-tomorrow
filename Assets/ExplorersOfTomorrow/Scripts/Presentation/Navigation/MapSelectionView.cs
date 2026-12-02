@@ -1,6 +1,8 @@
 using DG.Tweening;
 using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
+using ExplorersOfTomorrow.Infrastructure.Catalog;
+using ExplorersOfTomorrow.Presentation.Journal;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,11 +17,27 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         [SerializeField] private Image fade = null;
         [SerializeField] private Button button = null;
         [SerializeField] private Button _createMapButton = null;
+        [SerializeField] private ArtifactCatalogSO _artifactCatalog = null;
 
         private bool _isTransitioning;
+        private FieldJournalView _journalView;
 
         private void Start()
         {
+            GameCompositionRoot root = GameCompositionRoot.Initialize(_artifactCatalog);
+            _journalView = GetComponent<FieldJournalView>();
+            if (_journalView == null)
+            {
+                _journalView = gameObject.AddComponent<FieldJournalView>();
+            }
+
+            _journalView.Initialize(
+                root.Journal,
+                root.ArtifactVisuals,
+                null,
+                FieldJournalView.JournalTriggerPlacement.TopRight,
+                () => !_isTransitioning);
+
             if (button != null)
             {
                 button.onClick.RemoveAllListeners();
@@ -98,6 +116,11 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             }
 
             _isTransitioning = true;
+            if (_journalView != null)
+            {
+                _journalView.Close();
+            }
+
             if (button != null)
             {
                 button.interactable = false;

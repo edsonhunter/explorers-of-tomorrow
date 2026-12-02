@@ -106,6 +106,25 @@ namespace ExplorersOfTomorrow.Infrastructure.Catalog
             prefab = null;
             return false;
         }
+
+        public bool TryGetSetCompletedSprite(string setId, out Sprite sprite)
+        {
+            sprite = null;
+            return false;
+        }
+
+        public bool TryGetSetDisplayName(string setId, out string displayName)
+        {
+            if (!string.IsNullOrWhiteSpace(setId) &&
+                string.Equals(setId.Trim(), "trex", StringComparison.OrdinalIgnoreCase))
+            {
+                displayName = "Tiranossauro Rex";
+                return true;
+            }
+
+            displayName = string.Empty;
+            return false;
+        }
     }
 }
 

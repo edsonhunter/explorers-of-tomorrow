@@ -5,8 +5,10 @@ using ExplorersOfTomorrow.Application.Services;
 using ExplorersOfTomorrow.Domain.Artifacts;
 using ExplorersOfTomorrow.Domain.Grid;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
+using ExplorersOfTomorrow.Infrastructure.Catalog;
 using ExplorersOfTomorrow.Presentation.Common;
 using ExplorersOfTomorrow.Presentation.Input;
+using ExplorersOfTomorrow.Presentation.Journal;
 using UnityEngine;
 
 namespace ExplorersOfTomorrow.Presentation.Gameplay
@@ -40,14 +42,18 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
         [SerializeField]
         private GameplayTileView _tilePrefab = null;
 
+        [SerializeField]
+        private ArtifactCatalogSO _artifactCatalog = null;
+
         private readonly BoardView _boardView = new BoardView();
         private GameCompositionRoot _root;
         private BoardSessionService _session;
         private IGameInput _gameInput;
+        private FieldJournalView _journalView;
 
         private void Start()
         {
-            _root = GameCompositionRoot.Instance;
+            _root = GameCompositionRoot.Initialize(_artifactCatalog);
             _session = _root.BoardSession;
 
             UnityGameInputAdapter adapter = GetComponent<UnityGameInputAdapter>();
@@ -65,6 +71,20 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 _rewardModalController.Init();
                 _rewardModalController.OpenStateChanged += OnModalOpenStateChanged;
             }
+
+            _journalView = GetComponent<FieldJournalView>();
+            if (_journalView == null)
+            {
+                _journalView = gameObject.AddComponent<FieldJournalView>();
+            }
+
+            _journalView.OpenStateChanged += OnModalOpenStateChanged;
+            _journalView.Initialize(
+                _root.Journal,
+                _root.ArtifactVisuals,
+                _artifactsController,
+                FieldJournalView.JournalTriggerPlacement.TopCenter,
+                () => _rewardModalController == null || !_rewardModalController.IsOpen);
 
             if (_gemsBalanceController != null)
             {
@@ -91,7 +111,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
             _gameInput.MoveRequested += HandleMoveRequested;
             _gameInput.DigRequested += HandleDigRequested;
-            _gameInput.IsEnabled = true;
+            RefreshInputEnabled();
         }
 
         private void OnDestroy()
@@ -105,6 +125,11 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             if (_rewardModalController != null)
             {
                 _rewardModalController.OpenStateChanged -= OnModalOpenStateChanged;
+            }
+
+            if (_journalView != null)
+            {
+                _journalView.OpenStateChanged -= OnModalOpenStateChanged;
             }
         }
 
@@ -129,10 +154,20 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
         private void OnModalOpenStateChanged(bool isOpen)
         {
-            if (_gameInput != null)
+            RefreshInputEnabled();
+        }
+
+        private void RefreshInputEnabled()
+        {
+            if (_gameInput == null)
             {
-                _gameInput.IsEnabled = !isOpen;
+                return;
             }
+
+            bool rewardOpen = _rewardModalController != null && _rewardModalController.IsOpen;
+            bool journalOpen = _journalView != null && _journalView.IsOpen;
+            bool hasSession = _session != null && _session.HasActiveSession;
+            _gameInput.IsEnabled = hasSession && !rewardOpen && !journalOpen;
         }
 
         private void HandleMoveRequested(GridDirection direction)
@@ -198,6 +233,11 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             if (_gemsBalanceController != null && _session != null && _session.Player != null)
             {
                 _gemsBalanceController.SetBalance(_session.Player.Inventory.GemsBalance);
+            }
+
+            if (_journalView != null)
+            {
+                _journalView.Refresh();
             }
 
             Action onDiscoveryClosed = () =>

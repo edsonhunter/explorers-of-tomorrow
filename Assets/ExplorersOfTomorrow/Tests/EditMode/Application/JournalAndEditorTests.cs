@@ -51,6 +51,56 @@ namespace ExplorersOfTomorrow.Tests.EditMode.Application
         }
 
         [Test]
+        public void JournalService_GetOverallSummary_AndGetAllSetProgress_TrackProgressAccurately()
+        {
+            var catalog = new FakeArtifactCatalog(new[]
+            {
+                new ArtifactDefinition("trex-femur", ArtifactType.Bone, "Femur", "Leg bone", "trex"),
+                new ArtifactDefinition("trex-skull", ArtifactType.Bone, "Skull", "Head bone", "trex"),
+                new ArtifactDefinition("relic-gem", ArtifactType.Relic, "Gem", "Shiny stone", string.Empty, 1, 5),
+                new ArtifactDefinition("pot-bowl", ArtifactType.Pottery, "Bowl", "Clay bowl", "ceramic")
+            });
+
+            var profile = new PlayerProfileService(new FakeProgressRepository());
+            profile.Load();
+            var journalService = new JournalService(catalog, profile);
+
+            JournalSummary initialSummary = journalService.GetOverallSummary();
+            Assert.AreEqual(0, initialSummary.DiscoveredCount);
+            Assert.AreEqual(4, initialSummary.TotalCount);
+            Assert.AreEqual(0, initialSummary.CompletionPercent);
+            Assert.IsFalse(initialSummary.IsComplete);
+
+            IReadOnlyList<JournalSetProgress> setsBefore = journalService.GetAllSetProgress();
+            Assert.AreEqual(2, setsBefore.Count);
+            Assert.AreEqual("trex", setsBefore[0].SetId);
+            Assert.AreEqual(0, setsBefore[0].DiscoveredCount);
+            Assert.AreEqual(2, setsBefore[0].TotalCount);
+            Assert.AreEqual("ceramic", setsBefore[1].SetId);
+
+            journalService.RecordAndSaveDiscovery("trex-femur");
+            journalService.RecordAndSaveDiscovery("relic-gem");
+
+            JournalSummary midSummary = journalService.GetOverallSummary();
+            Assert.AreEqual(2, midSummary.DiscoveredCount);
+            Assert.AreEqual(4, midSummary.TotalCount);
+            Assert.AreEqual(50, midSummary.CompletionPercent);
+            Assert.IsFalse(midSummary.IsComplete);
+
+            journalService.RecordAndSaveDiscovery("trex-skull");
+            journalService.RecordAndSaveDiscovery("pot-bowl");
+
+            JournalSummary fullSummary = journalService.GetOverallSummary();
+            Assert.AreEqual(4, fullSummary.DiscoveredCount);
+            Assert.AreEqual(100, fullSummary.CompletionPercent);
+            Assert.IsTrue(fullSummary.IsComplete);
+
+            IReadOnlyList<JournalSetProgress> setsAfter = journalService.GetAllSetProgress();
+            Assert.IsTrue(setsAfter[0].IsComplete);
+            Assert.IsTrue(setsAfter[1].IsComplete);
+        }
+
+        [Test]
         public void MapEditorSession_SupportsUndoRedoNoOpSuppressionAndRoundTrip()
         {
             var catalog = new FakeArtifactCatalog(new[]

@@ -185,6 +185,7 @@ MonoBehaviour:
   _mapName: map
   _tilePrefab: {fileID: 3085628411517694418, guid: 90b892f4236a3b7458268348c4e57b14,
     type: 3}
+  _artifactCatalog: {fileID: 11400000, guid: a101f3a0000040008000000000000010, type: 2}
 --- !u!4 &875913194
 Transform:
   m_ObjectHideFlags: 0
