@@ -108,6 +108,21 @@ namespace ExplorersOfTomorrow.Tests.EditMode.Application
     internal sealed class InMemoryMapRepository : IMapRepository
     {
         private readonly Dictionary<string, MapDataDto> _maps = new Dictionary<string, MapDataDto>(StringComparer.Ordinal);
+        private readonly Dictionary<string, MapDataDto> _builtInMaps = new Dictionary<string, MapDataDto>(StringComparer.OrdinalIgnoreCase);
+
+        public InMemoryMapRepository(IEnumerable<MapDataDto> builtInMaps = null)
+        {
+            if (builtInMaps != null)
+            {
+                foreach (MapDataDto dto in builtInMaps)
+                {
+                    if (dto != null && !string.IsNullOrWhiteSpace(dto.MapId))
+                    {
+                        _builtInMaps[dto.MapId.Trim()] = dto;
+                    }
+                }
+            }
+        }
 
         public bool TryLoadMap(string mapId, out MapDataDto mapData)
         {
@@ -117,7 +132,13 @@ namespace ExplorersOfTomorrow.Tests.EditMode.Application
                 return false;
             }
 
-            return _maps.TryGetValue(mapId.Trim(), out mapData);
+            string trimmed = mapId.Trim();
+            if (_maps.TryGetValue(trimmed, out mapData))
+            {
+                return true;
+            }
+
+            return _builtInMaps.TryGetValue(trimmed, out mapData);
         }
 
         public void SaveMap(MapDataDto mapData)
@@ -132,25 +153,35 @@ namespace ExplorersOfTomorrow.Tests.EditMode.Application
 
         public IReadOnlyList<MapSummaryDto> ListMaps()
         {
-            var list = new List<MapSummaryDto>(_maps.Count);
+            var list = new List<MapSummaryDto>(_builtInMaps.Count + _maps.Count);
+            foreach (MapDataDto dto in _builtInMaps.Values)
+            {
+                list.Add(ToSummary(dto, isBuiltIn: true));
+            }
+
             foreach (MapDataDto dto in _maps.Values)
             {
-                int prizeCount = 0;
-                if (dto.Tiles != null)
-                {
-                    for (int i = 0; i < dto.Tiles.Count; i++)
-                    {
-                        if (dto.Tiles[i].TileType == (int)TileType.Prize)
-                        {
-                            prizeCount++;
-                        }
-                    }
-                }
-
-                list.Add(new MapSummaryDto(dto.MapId, dto.DisplayName, dto.Width, dto.Height, prizeCount, false));
+                list.Add(ToSummary(dto, isBuiltIn: false));
             }
 
             return list;
+        }
+
+        private static MapSummaryDto ToSummary(MapDataDto dto, bool isBuiltIn)
+        {
+            int prizeCount = 0;
+            if (dto.Tiles != null)
+            {
+                for (int i = 0; i < dto.Tiles.Count; i++)
+                {
+                    if (dto.Tiles[i].TileType == (int)TileType.Prize)
+                    {
+                        prizeCount++;
+                    }
+                }
+            }
+
+            return new MapSummaryDto(dto.MapId, dto.DisplayName, dto.Width, dto.Height, prizeCount, isBuiltIn);
         }
     }
 }

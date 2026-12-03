@@ -1,11 +1,14 @@
+using System;
 using System.Collections.Generic;
 using ExplorersOfTomorrow.Application.Dtos;
 using ExplorersOfTomorrow.Application.MapEditor;
 using ExplorersOfTomorrow.Application.Ports;
+using ExplorersOfTomorrow.Application.Services;
 using ExplorersOfTomorrow.Domain.Board;
 using ExplorersOfTomorrow.Domain.Grid;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
+using ExplorersOfTomorrow.Infrastructure.Persistence;
 using ExplorersOfTomorrow.Presentation.Common;
 using UnityEngine;
 
@@ -31,6 +34,9 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
         [SerializeField]
         private ArtifactCatalogSO _artifactCatalog = null;
 
+        [SerializeField]
+        private CampaignMapCatalogSO _campaignMaps = null;
+
         private readonly Dictionary<GridCoord, MapEditorTileView> _tileViews =
             new Dictionary<GridCoord, MapEditorTileView>();
 
@@ -41,17 +47,29 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
 
         private void Start()
         {
-            _root = GameCompositionRoot.Initialize(_artifactCatalog);
+            _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps);
             _session = _root.MapEditor;
             _palette = new MapEditorPaletteState();
 
-            string initialMapId = !string.IsNullOrWhiteSpace(_root.SelectedMapId)
-                ? _root.SelectedMapId
-                : (!string.IsNullOrWhiteSpace(_mapName) ? _mapName : "map");
+            bool shouldLoadSelected = _root.LoadSelectedMapInEditorOnOpen;
+            _root.LoadSelectedMapInEditorOnOpen = false;
 
-            int width = Mathf.Max(1, Mathf.RoundToInt(mapSize.x));
-            int height = Mathf.Max(1, Mathf.RoundToInt(mapSize.y));
-            _session.NewBlankMap(width, height, initialMapId, initialMapId);
+            bool loadedExisting = false;
+            if (shouldLoadSelected &&
+                !string.IsNullOrWhiteSpace(_root.SelectedMapId) &&
+                _root.MapRepository.TryLoadMap(_root.SelectedMapId, out MapDataDto existingMap) &&
+                _session.LoadMap(existingMap, _root.ArtifactCatalog))
+            {
+                mapSize = new Vector2(_session.Grid.Width, _session.Grid.Height);
+                loadedExisting = true;
+            }
+            else
+            {
+                string initialMapId = ResolveNewCustomMapId();
+                int width = Mathf.Max(1, Mathf.RoundToInt(mapSize.x));
+                int height = Mathf.Max(1, Mathf.RoundToInt(mapSize.y));
+                _session.NewBlankMap(width, height, initialMapId, initialMapId);
+            }
 
             _toolbar = GetComponent<MapEditorToolbarView>();
             if (_toolbar == null)
@@ -64,7 +82,47 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
 
             RebuildGridViews();
             RefreshToolbarState();
-            _toolbar.SetStatus($"Editing '{_session.MapId}' ({width}x{height})");
+            _toolbar.SetStatus(loadedExisting
+                ? $"Loaded '{_session.MapId}'"
+                : $"Editing '{_session.MapId}' ({_session.Grid.Width}x{_session.Grid.Height})");
+        }
+
+        private string ResolveNewCustomMapId()
+        {
+            string candidate = !string.IsNullOrWhiteSpace(_root.SelectedMapId)
+                ? _root.SelectedMapId.Trim()
+                : string.Empty;
+
+            if (string.IsNullOrEmpty(candidate) || IsBuiltInCampaignId(candidate))
+            {
+                return !string.IsNullOrWhiteSpace(_mapName) &&
+                    !string.Equals(_mapName, "map", StringComparison.OrdinalIgnoreCase) &&
+                    !IsBuiltInCampaignId(_mapName)
+                    ? _mapName.Trim()
+                    : "custom_map";
+            }
+
+            return candidate;
+        }
+
+        private bool IsBuiltInCampaignId(string mapId)
+        {
+            if (_root == null || _root.MapSelection == null || string.IsNullOrWhiteSpace(mapId))
+            {
+                return false;
+            }
+
+            IReadOnlyList<MapCatalogEntry> maps = _root.MapSelection.GetAvailableMaps();
+            for (int i = 0; i < maps.Count; i++)
+            {
+                if (maps[i].IsBuiltIn &&
+                    string.Equals(maps[i].MapId, mapId.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void Update()

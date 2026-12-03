@@ -6,6 +6,7 @@ using ExplorersOfTomorrow.Domain.Artifacts;
 using ExplorersOfTomorrow.Domain.Grid;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
+using ExplorersOfTomorrow.Infrastructure.Persistence;
 using ExplorersOfTomorrow.Presentation.Common;
 using ExplorersOfTomorrow.Presentation.Input;
 using ExplorersOfTomorrow.Presentation.Journal;
@@ -45,6 +46,9 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
         [SerializeField]
         private ArtifactCatalogSO _artifactCatalog = null;
 
+        [SerializeField]
+        private CampaignMapCatalogSO _campaignMaps = null;
+
         private readonly BoardView _boardView = new BoardView();
         private GameCompositionRoot _root;
         private BoardSessionService _session;
@@ -53,7 +57,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
         private void Start()
         {
-            _root = GameCompositionRoot.Initialize(_artifactCatalog);
+            _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps);
             _session = _root.BoardSession;
 
             UnityGameInputAdapter adapter = GetComponent<UnityGameInputAdapter>();
@@ -91,8 +95,18 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 _gemsBalanceController.SetBalance(_root.PlayerProfile.Player.Inventory.GemsBalance);
             }
 
-            if (!_root.MapRepository.TryLoadMap(_root.SelectedMapId, out MapDataDto mapData) ||
-                !_session.StartSession(mapData))
+            MapDataDto mapData = null;
+            string mapIdToLoad = _root.SelectedMapId;
+            if (string.IsNullOrWhiteSpace(mapIdToLoad) || !_root.MapRepository.TryLoadMap(mapIdToLoad, out mapData))
+            {
+                string resolvedId = _root.MapSelection.ResolveInitialSelectedMapId(mapIdToLoad);
+                if (!string.IsNullOrWhiteSpace(resolvedId) && _root.MapRepository.TryLoadMap(resolvedId, out mapData))
+                {
+                    _root.SelectedMapId = resolvedId;
+                }
+            }
+
+            if (mapData == null || !_session.StartSession(mapData))
             {
                 ShowMissingMapWarning();
                 return;

@@ -1,6 +1,7 @@
 using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
+using ExplorersOfTomorrow.Infrastructure.Persistence;
 using UnityEngine;
 
 namespace ExplorersOfTomorrow.Presentation.Navigation
@@ -12,10 +13,11 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
     {
         [SerializeField] private SceneId _initialScene = SceneId.Home;
         [SerializeField] private ArtifactCatalogSO _artifactCatalog = null;
+        [SerializeField] private CampaignMapCatalogSO _campaignMaps = null;
 
         private void Awake()
         {
-            GameCompositionRoot.Initialize(_artifactCatalog);
+            GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps);
         }
 
         private void Start()

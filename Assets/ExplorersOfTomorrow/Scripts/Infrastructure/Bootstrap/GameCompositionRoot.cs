@@ -18,7 +18,8 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
     {
         private static GameCompositionRoot _instance;
 
-        private readonly bool _hasConfiguredCatalog;
+        private readonly ArtifactCatalogSO _configuredArtifactCatalogAsset;
+        private readonly CampaignMapCatalogSO _configuredMapCatalogAsset;
 
         public IMapRepository MapRepository { get; }
         public IArtifactCatalog ArtifactCatalog { get; }
@@ -26,6 +27,7 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
         public IPlayerProgressRepository ProgressRepository { get; }
         public PlayerProfileService PlayerProfile { get; }
         public JournalService Journal { get; }
+        public MapSelectionService MapSelection { get; }
         public ArtifactRewardDispatcher RewardDispatcher { get; }
         public BoardSessionService BoardSession { get; }
         public MapEditorSession MapEditor { get; }
@@ -33,7 +35,8 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
         public IAudioService Audio { get; }
         public IRandomProvider Random { get; }
 
-        public string SelectedMapId { get; set; } = "map";
+        public string SelectedMapId { get; set; } = "site_01_camp";
+        public bool LoadSelectedMapInEditorOnOpen { get; set; }
 
         private GameCompositionRoot(
             IMapRepository mapRepository,
@@ -43,7 +46,8 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
             ISceneLoader sceneLoader,
             IAudioService audioService,
             IRandomProvider random,
-            bool hasConfiguredCatalog = true)
+            ArtifactCatalogSO configuredArtifactCatalogAsset = null,
+            CampaignMapCatalogSO configuredMapCatalogAsset = null)
         {
             MapRepository = mapRepository ?? throw new ArgumentNullException(nameof(mapRepository));
             ArtifactCatalog = artifactCatalog ?? throw new ArgumentNullException(nameof(artifactCatalog));
@@ -52,12 +56,14 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
             SceneLoader = sceneLoader ?? throw new ArgumentNullException(nameof(sceneLoader));
             Audio = audioService ?? throw new ArgumentNullException(nameof(audioService));
             Random = random ?? throw new ArgumentNullException(nameof(random));
-            _hasConfiguredCatalog = hasConfiguredCatalog;
+            _configuredArtifactCatalogAsset = configuredArtifactCatalogAsset;
+            _configuredMapCatalogAsset = configuredMapCatalogAsset;
 
             PlayerProfile = new PlayerProfileService(ProgressRepository);
             PlayerProfile.Load();
 
             Journal = new JournalService(ArtifactCatalog, PlayerProfile);
+            MapSelection = new MapSelectionService(MapRepository, PlayerProfile);
             RewardDispatcher = ArtifactRewardDispatcher.CreateDefault(Random);
             BoardSession = new BoardSessionService(ArtifactCatalog, RewardDispatcher, PlayerProfile, Random);
             MapEditor = new MapEditorSession();
@@ -71,46 +77,44 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
             _instance = null;
         }
 
-        public static GameCompositionRoot Initialize(ArtifactCatalogSO catalogAsset)
+        public static GameCompositionRoot Initialize(
+            ArtifactCatalogSO catalogAsset,
+            CampaignMapCatalogSO campaignMaps = null)
         {
-            return EnsureInitialized(catalogAsset);
+            return EnsureInitialized(catalogAsset, campaignMaps);
         }
 
-        public static GameCompositionRoot EnsureInitialized(ArtifactCatalogSO catalogAsset = null)
+        public static GameCompositionRoot EnsureInitialized(
+            ArtifactCatalogSO catalogAsset = null,
+            CampaignMapCatalogSO campaignMaps = null)
         {
             if (_instance != null)
             {
-                if (!_instance._hasConfiguredCatalog && catalogAsset != null)
+                bool needsArtifactUpgrade = _instance._configuredArtifactCatalogAsset == null && catalogAsset != null;
+                bool needsMapUpgrade = _instance._configuredMapCatalogAsset == null && campaignMaps != null;
+
+                if (needsArtifactUpgrade || needsMapUpgrade)
                 {
-                    string selectedMapId = _instance.SelectedMapId;
-                    var configuredCatalog = new ScriptableObjectArtifactCatalog(catalogAsset);
-                    _instance = CreateDefaultWithCatalog(configuredCatalog, configuredCatalog, hasConfiguredCatalog: true);
-                    _instance.SelectedMapId = selectedMapId;
+                    ArtifactCatalogSO targetArtifact = catalogAsset ?? _instance._configuredArtifactCatalogAsset;
+                    CampaignMapCatalogSO targetMaps = campaignMaps ?? _instance._configuredMapCatalogAsset;
+                    string previousSelectedMap = _instance.SelectedMapId;
+                    bool previousEditFlag = _instance.LoadSelectedMapInEditorOnOpen;
+
+                    _instance = CreateDefaultWithAssets(targetArtifact, targetMaps);
+                    _instance.LoadSelectedMapInEditorOnOpen = previousEditFlag;
+                    _instance.SelectedMapId = _instance.MapSelection.ResolveInitialSelectedMapId(previousSelectedMap);
                 }
 
                 return _instance;
             }
 
-            IArtifactCatalog catalog;
-            IArtifactVisualCatalog visuals;
-            bool hasConfiguredCatalog;
-
-            if (catalogAsset != null)
+            _instance = CreateDefaultWithAssets(catalogAsset, campaignMaps);
+            string resolvedInitialMap = _instance.MapSelection.ResolveInitialSelectedMapId(_instance.SelectedMapId);
+            if (!string.IsNullOrEmpty(resolvedInitialMap))
             {
-                var soCatalog = new ScriptableObjectArtifactCatalog(catalogAsset);
-                catalog = soCatalog;
-                visuals = soCatalog;
-                hasConfiguredCatalog = true;
-            }
-            else
-            {
-                var defaultCatalog = new DefaultArtifactCatalog();
-                catalog = defaultCatalog;
-                visuals = defaultCatalog;
-                hasConfiguredCatalog = false;
+                _instance.SelectedMapId = resolvedInitialMap;
             }
 
-            _instance = CreateDefaultWithCatalog(catalog, visuals, hasConfiguredCatalog);
             return _instance;
         }
 
@@ -138,20 +142,36 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
             _instance = null;
         }
 
-        private static GameCompositionRoot CreateDefaultWithCatalog(
-            IArtifactCatalog catalog,
-            IArtifactVisualCatalog visuals,
-            bool hasConfiguredCatalog)
+        private static GameCompositionRoot CreateDefaultWithAssets(
+            ArtifactCatalogSO artifactCatalogAsset,
+            CampaignMapCatalogSO campaignMapsAsset)
         {
+            IArtifactCatalog catalog;
+            IArtifactVisualCatalog visuals;
+
+            if (artifactCatalogAsset != null)
+            {
+                var soCatalog = new ScriptableObjectArtifactCatalog(artifactCatalogAsset);
+                catalog = soCatalog;
+                visuals = soCatalog;
+            }
+            else
+            {
+                var defaultCatalog = new DefaultArtifactCatalog();
+                catalog = defaultCatalog;
+                visuals = defaultCatalog;
+            }
+
             return new GameCompositionRoot(
-                JsonFileMapRepository.CreateDefault(),
+                JsonFileMapRepository.CreateDefault(campaignMapsAsset),
                 catalog,
                 visuals,
                 JsonPlayerProgressRepository.CreateDefault(),
                 new UnitySceneLoader(),
                 new NullAudioService(),
                 new SystemRandomProvider(),
-                hasConfiguredCatalog);
+                artifactCatalogAsset,
+                campaignMapsAsset);
         }
     }
 }

@@ -2,6 +2,7 @@ using DG.Tweening;
 using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
+using ExplorersOfTomorrow.Infrastructure.Persistence;
 using ExplorersOfTomorrow.Presentation.Journal;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,7 +10,7 @@ using UnityEngine.UI;
 namespace ExplorersOfTomorrow.Presentation.Navigation
 {
     /// <summary>
-    /// Controls the Map Selection screen intro sequence and transitions to gameplay or the map editor.
+    /// Controls the Map Selection screen intro sequence, multi-map list UI, and transitions to gameplay or the map editor.
     /// </summary>
     public class MapSelectionView : MonoBehaviour
     {
@@ -18,13 +19,17 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         [SerializeField] private Button button = null;
         [SerializeField] private Button _createMapButton = null;
         [SerializeField] private ArtifactCatalogSO _artifactCatalog = null;
+        [SerializeField] private CampaignMapCatalogSO _campaignMaps = null;
 
         private bool _isTransitioning;
+        private GameCompositionRoot _root;
         private FieldJournalView _journalView;
+        private MapListPanelView _mapListView;
 
         private void Start()
         {
-            GameCompositionRoot root = GameCompositionRoot.Initialize(_artifactCatalog);
+            _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps);
+
             _journalView = GetComponent<FieldJournalView>();
             if (_journalView == null)
             {
@@ -32,11 +37,23 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             }
 
             _journalView.Initialize(
-                root.Journal,
-                root.ArtifactVisuals,
+                _root.Journal,
+                _root.ArtifactVisuals,
                 null,
                 FieldJournalView.JournalTriggerPlacement.TopRight,
                 () => !_isTransitioning);
+
+            _mapListView = GetComponent<MapListPanelView>();
+            if (_mapListView == null)
+            {
+                _mapListView = gameObject.AddComponent<MapListPanelView>();
+            }
+
+            _mapListView.SelectedMapChanged += HandleSelectedMapChanged;
+            _mapListView.EditMapRequested += HandleEditMapRequested;
+            _mapListView.DeleteMapRequested += HandleDeleteMapRequested;
+            _mapListView.Initialize(_root.MapSelection, _root.SelectedMapId);
+            _root.SelectedMapId = _mapListView.SelectedMapId;
 
             if (button != null)
             {
@@ -49,6 +66,8 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 _createMapButton.onClick.RemoveAllListeners();
                 _createMapButton.onClick.AddListener(OpenMapEditor);
             }
+
+            RefreshPlayButtonInteractable();
 
             if (fade != null)
             {
@@ -87,6 +106,13 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
 
         private void OnDestroy()
         {
+            if (_mapListView != null)
+            {
+                _mapListView.SelectedMapChanged -= HandleSelectedMapChanged;
+                _mapListView.EditMapRequested -= HandleEditMapRequested;
+                _mapListView.DeleteMapRequested -= HandleDeleteMapRequested;
+            }
+
             if (button != null)
             {
                 button.onClick.RemoveListener(PlaySelectedMap);
@@ -98,14 +124,77 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             }
         }
 
+        private void HandleSelectedMapChanged(string mapId)
+        {
+            if (_root != null)
+            {
+                _root.SelectedMapId = mapId;
+            }
+
+            RefreshPlayButtonInteractable();
+        }
+
+        private void HandleEditMapRequested(string mapId)
+        {
+            if (_isTransitioning || string.IsNullOrWhiteSpace(mapId) || _root == null)
+            {
+                return;
+            }
+
+            _root.SelectedMapId = mapId;
+            _root.LoadSelectedMapInEditorOnOpen = true;
+            TransitionToScene(SceneId.CreateMap);
+        }
+
+        private void HandleDeleteMapRequested(string mapId)
+        {
+            if (_isTransitioning || _root == null)
+            {
+                return;
+            }
+
+            if (_root.MapSelection.DeleteCustomMap(mapId) && _mapListView != null)
+            {
+                _mapListView.Refresh();
+                _root.SelectedMapId = _mapListView.SelectedMapId;
+                RefreshPlayButtonInteractable();
+            }
+        }
+
         private void PlaySelectedMap()
         {
+            if (_root != null && _mapListView != null)
+            {
+                _root.SelectedMapId = _mapListView.SelectedMapId;
+            }
+
+            if (_root == null || string.IsNullOrWhiteSpace(_root.SelectedMapId))
+            {
+                return;
+            }
+
             TransitionToScene(SceneId.GamePlay);
         }
 
         private void OpenMapEditor()
         {
+            if (_root != null)
+            {
+                _root.LoadSelectedMapInEditorOnOpen = false;
+            }
+
             TransitionToScene(SceneId.CreateMap);
+        }
+
+        private void RefreshPlayButtonInteractable()
+        {
+            if (button == null)
+            {
+                return;
+            }
+
+            bool hasSelection = _mapListView != null && !string.IsNullOrWhiteSpace(_mapListView.SelectedMapId);
+            button.interactable = !_isTransitioning && hasSelection;
         }
 
         private void TransitionToScene(SceneId targetScene)
@@ -119,6 +208,11 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             if (_journalView != null)
             {
                 _journalView.Close();
+            }
+
+            if (_mapListView != null)
+            {
+                _mapListView.SetInteractable(false);
             }
 
             if (button != null)

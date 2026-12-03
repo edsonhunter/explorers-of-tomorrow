@@ -42,20 +42,29 @@ namespace ExplorersOfTomorrow.Infrastructure.Persistence
             _logWarning = logWarning;
         }
 
-        public static JsonFileMapRepository CreateDefault(IReadOnlyList<string> builtInMapIds = null)
+        public static JsonFileMapRepository CreateDefault(CampaignMapCatalogSO campaignCatalog = null)
         {
             var serializer = new UnityJsonSerializer();
             string directory = Path.Combine(UnityEngine.Application.persistentDataPath, "Maps");
 
+            Dictionary<string, string> builtInLookup = null;
+            List<string> orderedIds = null;
+            if (campaignCatalog != null)
+            {
+                builtInLookup = campaignCatalog.BuildJsonLookup(out orderedIds);
+            }
+
+            Func<string, string> builtInLoader = null;
+            if (builtInLookup != null && builtInLookup.Count > 0)
+            {
+                builtInLoader = mapId => builtInLookup.TryGetValue(mapId, out string json) ? json : null;
+            }
+
             return new JsonFileMapRepository(
                 directory,
                 serializer,
-                mapId =>
-                {
-                    TextAsset asset = Resources.Load<TextAsset>("Maps/" + mapId);
-                    return asset != null ? asset.text : null;
-                },
-                builtInMapIds,
+                builtInLoader,
+                orderedIds,
                 () => LegacyMapMigration.TryLoadFromLegacyPlayerPrefs(serializer),
                 Debug.LogWarning);
         }

@@ -1,0 +1,34 @@
+{
+  "SchemaVersion": 1,
+  "MapId": "site_01_camp",
+  "DisplayName": "Acampamento Base",
+  "Width": 8,
+  "Height": 8,
+  "HasExplicitSpawn": true,
+  "SpawnX": 1,
+  "SpawnY": 1,
+  "Tiles": [
+    { "X": 0, "Y": 0, "TileType": 2, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 7, "Y": 0, "TileType": 2, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 0, "Y": 7, "TileType": 2, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 7, "Y": 7, "TileType": 2, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 4, "Y": 1, "TileType": 2, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 4, "Y": 2, "TileType": 2, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 2, "Y": 5, "TileType": 2, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 3, "Y": 5, "TileType": 2, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 2, "Y": 1, "TileType": 3, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 1, "Y": 3, "TileType": 3, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 2, "Y": 3, "TileType": 3, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 5, "Y": 2, "TileType": 3, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 6, "Y": 5, "TileType": 3, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 3, "Y": 6, "TileType": 3, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 4, "Y": 4, "TileType": 3, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 1, "Y": 6, "TileType": 3, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 6, "Y": 1, "TileType": 3, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 2, "Y": 6, "TileType": 3, "DigLayers": 1, "ArtifactId": "" },
+    { "X": 3, "Y": 2, "TileType": 4, "DigLayers": 1, "ArtifactId": "trex-femur" },
+    { "X": 6, "Y": 3, "TileType": 4, "DigLayers": 1, "ArtifactId": "relic-gem" },
+    { "X": 5, "Y": 6, "TileType": 4, "DigLayers": 1, "ArtifactId": "trex-tail" }
+  ]
+}
+

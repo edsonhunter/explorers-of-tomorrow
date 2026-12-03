@@ -7879,6 +7879,7 @@ MonoBehaviour:
   button: {fileID: 1501538290}
   _createMapButton: {fileID: 97318481}
   _artifactCatalog: {fileID: 11400000, guid: a101f3a0000040008000000000000010, type: 2}
+  _campaignMaps: {fileID: 11400000, guid: b202e4b0000040008000000000000010, type: 2}
 --- !u!4 &1897522704
 Transform:
   m_ObjectHideFlags: 0
