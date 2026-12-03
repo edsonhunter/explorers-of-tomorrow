@@ -16,6 +16,7 @@ namespace ExplorersOfTomorrow.Application.Dtos
         public int BonesCount;
         public List<JournalEntryDto> DiscoveredArtifacts = new List<JournalEntryDto>();
         public List<string> CompletedMapIds = new List<string>();
+        public List<UpgradeLevelDto> UpgradeLevels = new List<UpgradeLevelDto>();
     }
 }
 

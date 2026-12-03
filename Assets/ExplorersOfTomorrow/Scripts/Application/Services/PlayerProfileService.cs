@@ -48,6 +48,25 @@ namespace ExplorersOfTomorrow.Application.Services
 
             var journal = new JournalProgress(initialDiscoveries);
 
+            var initialUpgrades = new List<KeyValuePair<UpgradeType, int>>();
+            if (dto.UpgradeLevels != null)
+            {
+                for (int i = 0; i < dto.UpgradeLevels.Count; i++)
+                {
+                    UpgradeLevelDto upgradeDto = dto.UpgradeLevels[i];
+                    if (upgradeDto != null &&
+                        Enum.IsDefined(typeof(UpgradeType), upgradeDto.UpgradeType) &&
+                        upgradeDto.Level > 0)
+                    {
+                        initialUpgrades.Add(new KeyValuePair<UpgradeType, int>(
+                            (UpgradeType)upgradeDto.UpgradeType,
+                            upgradeDto.Level));
+                    }
+                }
+            }
+
+            var upgrades = new ToolUpgrades(initialUpgrades);
+
             _completedMapIds.Clear();
             if (dto.CompletedMapIds != null)
             {
@@ -61,7 +80,7 @@ namespace ExplorersOfTomorrow.Application.Services
                 }
             }
 
-            Player = new PlayerState(inventory, journal);
+            Player = new PlayerState(inventory, journal, upgrades);
             return Player;
         }
 
@@ -78,13 +97,28 @@ namespace ExplorersOfTomorrow.Application.Services
                 });
             }
 
+            IReadOnlyDictionary<UpgradeType, int> upgradeSnapshot = Player.Upgrades.SnapshotLevels();
+            var upgradeEntries = new List<UpgradeLevelDto>(upgradeSnapshot.Count);
+            foreach (KeyValuePair<UpgradeType, int> pair in upgradeSnapshot)
+            {
+                if (pair.Value > 0)
+                {
+                    upgradeEntries.Add(new UpgradeLevelDto
+                    {
+                        UpgradeType = (int)pair.Key,
+                        Level = pair.Value
+                    });
+                }
+            }
+
             var dto = new PlayerProgressDto
             {
                 SchemaVersion = PlayerProgressDto.CurrentSchemaVersion,
                 GemsBalance = Player.Inventory.GemsBalance,
                 BonesCount = Player.Inventory.BonesCount,
                 DiscoveredArtifacts = entries,
-                CompletedMapIds = new List<string>(_completedMapIds)
+                CompletedMapIds = new List<string>(_completedMapIds),
+                UpgradeLevels = upgradeEntries
             };
 
             _repository.Save(dto);

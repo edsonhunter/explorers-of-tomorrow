@@ -54,6 +54,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
         private BoardSessionService _session;
         private IGameInput _gameInput;
         private FieldJournalView _journalView;
+        private ProximityDetectorView _proximityView;
 
         private void Start()
         {
@@ -116,10 +117,20 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
             if (_player != null)
             {
+                _player.SetMoveSpeedMultiplier(_session.GetPlayerMoveDurationMultiplier());
                 _player.SnapTo(
                     _boardView.GetWorldPosition(_session.Player.Position),
                     _session.Player.Facing);
             }
+
+            _proximityView = GetComponent<ProximityDetectorView>();
+            if (_proximityView == null)
+            {
+                _proximityView = gameObject.AddComponent<ProximityDetectorView>();
+            }
+
+            _proximityView.Initialize();
+            RefreshProximityHud();
 
             ConfigureCamera();
 
@@ -197,6 +208,8 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 return;
             }
 
+            RefreshProximityHud();
+
             Vector3 worldPos = _boardView.GetWorldPosition(outcome.TargetCoord);
             if (_player != null)
             {
@@ -253,6 +266,8 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             {
                 _journalView.Refresh();
             }
+
+            RefreshProximityHud();
 
             Action onDiscoveryClosed = () =>
             {
@@ -321,6 +336,17 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             }
 
             return _artifactsController != null ? _artifactsController.GetFallbackSprite(artifact) : null;
+        }
+
+        private void RefreshProximityHud()
+        {
+            if (_proximityView == null || _session == null || !_session.HasActiveSession)
+            {
+                return;
+            }
+
+            int remaining = _session.TotalArtifacts - _session.FoundArtifacts;
+            _proximityView.UpdateReading(_session.GetProximityReading(), remaining);
         }
     }
 }

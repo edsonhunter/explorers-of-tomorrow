@@ -97,7 +97,7 @@ namespace ExplorersOfTomorrow.Application.Services
                 return ExcavationOutcome.NotStarted(currentPos);
             }
 
-            DigResult digResult = tile.Dig();
+            DigResult digResult = tile.Dig(Player.Upgrades.DigPower);
             RewardOutcome reward = null;
             if (digResult.FoundArtifact)
             {
@@ -119,6 +119,21 @@ namespace ExplorersOfTomorrow.Application.Services
             {
                 Player.CompleteAction();
             }
+        }
+
+        public ProximityReading GetProximityReading()
+        {
+            if (!HasActiveSession)
+            {
+                return ProximityReading.NoSignal();
+            }
+
+            return ProximityReading.Evaluate(Grid, Player.Position, Player.Upgrades.SonarRange);
+        }
+
+        public float GetPlayerMoveDurationMultiplier()
+        {
+            return HasActiveSession ? Player.Upgrades.MoveDurationMultiplier : 1f;
         }
 
         private void PopulateUnassignedPrizes(BoardGrid grid)

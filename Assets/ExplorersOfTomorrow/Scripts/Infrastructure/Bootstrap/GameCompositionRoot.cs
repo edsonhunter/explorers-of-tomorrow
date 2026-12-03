@@ -28,6 +28,7 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
         public PlayerProfileService PlayerProfile { get; }
         public JournalService Journal { get; }
         public MapSelectionService MapSelection { get; }
+        public CampShopService CampShop { get; }
         public ArtifactRewardDispatcher RewardDispatcher { get; }
         public BoardSessionService BoardSession { get; }
         public MapEditorSession MapEditor { get; }
@@ -64,6 +65,7 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
 
             Journal = new JournalService(ArtifactCatalog, PlayerProfile);
             MapSelection = new MapSelectionService(MapRepository, PlayerProfile);
+            CampShop = new CampShopService(PlayerProfile);
             RewardDispatcher = ArtifactRewardDispatcher.CreateDefault(Random);
             BoardSession = new BoardSessionService(ArtifactCatalog, RewardDispatcher, PlayerProfile, Random);
             MapEditor = new MapEditorSession();

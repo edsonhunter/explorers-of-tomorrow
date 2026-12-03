@@ -95,14 +95,19 @@ namespace ExplorersOfTomorrow.Domain.Board
             _buriedArtifact = null;
         }
 
-        public DigResult Dig()
+        public DigResult Dig(int digPower = 1)
         {
+            if (digPower < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(digPower), digPower, "Dig power must be at least 1.");
+            }
+
             if (!CanDig)
             {
                 return DigResult.NotDiggable();
             }
 
-            RemainingDigLayers--;
+            RemainingDigLayers = Math.Max(0, RemainingDigLayers - digPower);
             if (RemainingDigLayers > 0)
             {
                 return DigResult.LayerDug(RemainingDigLayers);

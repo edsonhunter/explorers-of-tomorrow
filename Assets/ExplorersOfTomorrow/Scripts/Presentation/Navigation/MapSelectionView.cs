@@ -4,6 +4,7 @@ using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
 using ExplorersOfTomorrow.Infrastructure.Persistence;
 using ExplorersOfTomorrow.Presentation.Journal;
+using ExplorersOfTomorrow.Presentation.Shop;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -25,6 +26,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         private GameCompositionRoot _root;
         private FieldJournalView _journalView;
         private MapListPanelView _mapListView;
+        private CampShopView _campShopView;
 
         private void Start()
         {
@@ -36,12 +38,23 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 _journalView = gameObject.AddComponent<FieldJournalView>();
             }
 
+            _campShopView = GetComponent<CampShopView>();
+            if (_campShopView == null)
+            {
+                _campShopView = gameObject.AddComponent<CampShopView>();
+            }
+
             _journalView.Initialize(
                 _root.Journal,
                 _root.ArtifactVisuals,
                 null,
                 FieldJournalView.JournalTriggerPlacement.TopRight,
-                () => !_isTransitioning);
+                () => !_isTransitioning && (_campShopView == null || !_campShopView.IsOpen));
+
+            _campShopView.Initialize(
+                _root.CampShop,
+                _root.PlayerProfile,
+                () => !_isTransitioning && (_journalView == null || !_journalView.IsOpen));
 
             _mapListView = GetComponent<MapListPanelView>();
             if (_mapListView == null)
@@ -208,6 +221,11 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             if (_journalView != null)
             {
                 _journalView.Close();
+            }
+
+            if (_campShopView != null)
+            {
+                _campShopView.Close();
             }
 
             if (_mapListView != null)

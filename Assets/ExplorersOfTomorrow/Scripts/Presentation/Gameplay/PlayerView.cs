@@ -31,10 +31,16 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
         private Vector3 _baseScale = Vector3.one;
         private Sequence _activeSequence;
+        private float _moveDurationMultiplier = 1f;
 
         private void Awake()
         {
             _baseScale = transform.localScale;
+        }
+
+        public void SetMoveSpeedMultiplier(float durationMultiplier)
+        {
+            _moveDurationMultiplier = Mathf.Clamp(durationMultiplier, 0.35f, 2f);
         }
 
         private void OnDestroy()
@@ -70,7 +76,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
             _activeSequence = DOTween.Sequence().SetLink(gameObject);
             _activeSequence.Append(
-                transform.DOMove(targetWorldPosition, _moveDuration)
+                transform.DOMove(targetWorldPosition, _moveDuration * _moveDurationMultiplier)
                     .SetEase(Ease.Linear)
                     .OnUpdate(UpdateZOrder));
             _activeSequence.OnComplete(() =>

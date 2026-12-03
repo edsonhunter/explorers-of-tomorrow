@@ -3013,3 +3013,91 @@ Memory consumption went from 136.6 MB to 132.8 MB.
 Total: 9.353600 ms (FindLiveObjects: 0.656200 ms CreateObjectMapping: 0.744900 ms MarkObjects: 5.943700 ms  DeleteObjects: 2.008200 ms)
 
 Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Prepare
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+- Loaded All Assemblies, in  6.239 seconds
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Refreshing native plugins compatible for Editor in 0.82 ms, found 3 plugins.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.035 seconds
+Domain Reload Profiling: 7276ms
+	BeginReloadAssembly (905ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (82ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (1ms)
+		CreateAndSetChildDomain (184ms)
+	RebuildCommonClasses (236ms)
+	RebuildNativeTypeToScriptingClass (20ms)
+	initialDomainReloadingComplete (39ms)
+	LoadAllAssembliesAndSetupDomain (5040ms)
+		LoadAssemblies (5144ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (394ms)
+			TypeCache.Refresh (16ms)
+				TypeCache.ScanAssembly (2ms)
+			BuildScriptInfoCaches (360ms)
+			ResolveRequiredComponents (12ms)
+	FinalizeReload (1036ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (838ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (15ms)
+			SetLoadedEditorAssemblies (6ms)
+			BeforeProcessingInitializeOnLoad (236ms)
+			ProcessInitializeOnLoadAttributes (479ms)
+			ProcessInitializeOnLoadMethodAttributes (98ms)
+			AfterProcessingInitializeOnLoad (4ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (22ms)
+Refreshing native plugins compatible for Editor in 1.35 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 16 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4989 unused Assets / (3.5 MB). Loaded Objects now: 5940.
+Memory consumption went from 137.1 MB to 133.6 MB.
+Total: 9.905900 ms (FindLiveObjects: 0.666700 ms CreateObjectMapping: 0.880500 ms MarkObjects: 5.867500 ms  DeleteObjects: 2.489900 ms)
+
+Prepare: number of updated asset objects reloaded= 0

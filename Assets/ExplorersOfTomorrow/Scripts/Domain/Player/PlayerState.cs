@@ -13,14 +13,19 @@ namespace ExplorersOfTomorrow.Domain.Player
         public bool IsBusy => ActionState != PlayerActionState.Idle;
         public PlayerInventory Inventory { get; }
         public JournalProgress Journal { get; }
+        public ToolUpgrades Upgrades { get; }
 
-        public PlayerState(PlayerInventory inventory = null, JournalProgress journal = null)
+        public PlayerState(
+            PlayerInventory inventory = null,
+            JournalProgress journal = null,
+            ToolUpgrades upgrades = null)
         {
             Position = GridCoord.Zero;
             Facing = GridDirection.Down;
             ActionState = PlayerActionState.Idle;
             Inventory = inventory ?? new PlayerInventory();
             Journal = journal ?? new JournalProgress();
+            Upgrades = upgrades ?? new ToolUpgrades();
         }
 
         public void SetSpawn(GridCoord position, GridDirection facing = GridDirection.Down)
