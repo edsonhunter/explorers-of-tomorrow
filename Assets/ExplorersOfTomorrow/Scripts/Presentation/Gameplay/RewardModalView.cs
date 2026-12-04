@@ -1,5 +1,6 @@
 using System;
 using DG.Tweening;
+using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Domain.Artifacts;
 using TMPro;
 using UnityEngine;
@@ -98,7 +99,8 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             ArtifactDefinition artifact,
             Sprite sprite,
             bool isNewDiscovery,
-            Action onClosed = null)
+            Action onClosed = null,
+            ILocalizationService localization = null)
         {
             if (artifact == null)
             {
@@ -106,7 +108,10 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 return;
             }
 
-            string title = isNewDiscovery ? $"{artifact.Name} (Novo!)" : artifact.Name;
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            string title = isNewDiscovery
+                ? loc.Format(LocalizationKeys.ModalDiscoveryNewFormat, artifact.Name)
+                : artifact.Name;
             ShowMessage(title, artifact.Description, sprite, onClosed);
         }
 

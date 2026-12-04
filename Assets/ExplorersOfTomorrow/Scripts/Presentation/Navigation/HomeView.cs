@@ -1,13 +1,17 @@
 using DG.Tweening;
 using ExplorersOfTomorrow.Application.Ports;
+using ExplorersOfTomorrow.Infrastructure.Audio;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
+using ExplorersOfTomorrow.Infrastructure.Catalog;
+using ExplorersOfTomorrow.Infrastructure.Persistence;
+using ExplorersOfTomorrow.Presentation.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace ExplorersOfTomorrow.Presentation.Navigation
 {
     /// <summary>
-    /// Controls the Home screen intro sequence and transitions to map selection.
+    /// Controls the Home screen intro sequence, settings trigger, and transitions to map selection.
     /// </summary>
     public class HomeView : MonoBehaviour
     {
@@ -18,11 +22,27 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         [SerializeField] private Image logo = null;
         [SerializeField] private Image fade = null;
         [SerializeField] private Button button = null;
+        [SerializeField] private ArtifactCatalogSO _artifactCatalog = null;
+        [SerializeField] private CampaignMapCatalogSO _campaignMaps = null;
+        [SerializeField] private AudioBankSO _audioBank = null;
 
         private bool _isTransitioning;
+        private GameCompositionRoot _root;
+        private SettingsModalView _settingsView;
 
         private void Start()
         {
+            _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps, _audioBank);
+            _root.Audio.PlayMusic(AudioCueIds.MusicMenu);
+
+            _settingsView = GetComponent<SettingsModalView>();
+            if (_settingsView == null)
+            {
+                _settingsView = gameObject.AddComponent<SettingsModalView>();
+            }
+
+            _settingsView.Initialize(_root.Settings, _root.Localization, _root.Audio, () => !_isTransitioning);
+
             if (button != null)
             {
                 button.onClick.RemoveAllListeners();
@@ -118,6 +138,9 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             }
 
             _isTransitioning = true;
+            _root?.Audio.PlaySfx(AudioCueIds.UiClick);
+            _settingsView?.Close();
+
             if (button != null)
             {
                 button.interactable = false;

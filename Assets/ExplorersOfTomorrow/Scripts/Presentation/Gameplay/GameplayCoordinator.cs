@@ -1,9 +1,12 @@
 using System;
 using ExplorersOfTomorrow.Application.Dtos;
+using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Application.Services;
 using ExplorersOfTomorrow.Domain.Artifacts;
+using ExplorersOfTomorrow.Domain.Board;
 using ExplorersOfTomorrow.Domain.Grid;
+using ExplorersOfTomorrow.Infrastructure.Audio;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
 using ExplorersOfTomorrow.Infrastructure.Persistence;
@@ -49,6 +52,9 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
         [SerializeField]
         private CampaignMapCatalogSO _campaignMaps = null;
 
+        [SerializeField]
+        private AudioBankSO _audioBank = null;
+
         private readonly BoardView _boardView = new BoardView();
         private GameCompositionRoot _root;
         private BoardSessionService _session;
@@ -58,7 +64,8 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
         private void Start()
         {
-            _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps);
+            _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps, _audioBank);
+            _root.Audio.PlayMusic(AudioCueIds.MusicGameplay);
             _session = _root.BoardSession;
 
             UnityGameInputAdapter adapter = GetComponent<UnityGameInputAdapter>();
@@ -89,7 +96,9 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 _root.ArtifactVisuals,
                 _artifactsController,
                 FieldJournalView.JournalTriggerPlacement.TopCenter,
-                () => _rewardModalController == null || !_rewardModalController.IsOpen);
+                () => _rewardModalController == null || !_rewardModalController.IsOpen,
+                _root.Localization,
+                _root.Audio);
 
             if (_gemsBalanceController != null)
             {
@@ -129,7 +138,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 _proximityView = gameObject.AddComponent<ProximityDetectorView>();
             }
 
-            _proximityView.Initialize();
+            _proximityView.Initialize(_root.Localization);
             RefreshProximityHud();
 
             ConfigureCamera();
@@ -208,6 +217,13 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 return;
             }
 
+            _root.Audio.PlaySfx(AudioCueIds.Step);
+            ProximityReading reading = _session.GetProximityReading();
+            if (reading.Heat == ProximityHeat.Hot || reading.Heat == ProximityHeat.OnTarget)
+            {
+                _root.Audio.PlaySfx(AudioCueIds.SonarPing);
+            }
+
             RefreshProximityHud();
 
             Vector3 worldPos = _boardView.GetWorldPosition(outcome.TargetCoord);
@@ -234,6 +250,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 return;
             }
 
+            _root.Audio.PlaySfx(AudioCueIds.Dig);
             Sprite rewardSprite = ResolveRewardSprite(outcome.DigResult.UnearthedArtifact);
 
             if (_player != null)
@@ -267,6 +284,14 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 _journalView.Refresh();
             }
 
+            if (outcome.DigResult.FoundArtifact && outcome.Reward != null)
+            {
+                string foundCue = outcome.Reward.Artifact.Type == ArtifactType.Relic
+                    ? AudioCueIds.GemFound
+                    : AudioCueIds.ArtifactFound;
+                _root.Audio.PlaySfx(foundCue);
+            }
+
             RefreshProximityHud();
 
             Action onDiscoveryClosed = () =>
@@ -283,7 +308,8 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                     outcome.Reward.Artifact,
                     rewardSprite,
                     outcome.Reward.IsNewJournalDiscovery,
-                    onDiscoveryClosed);
+                    onDiscoveryClosed,
+                    _root.Localization);
                 return;
             }
 
@@ -298,24 +324,27 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 return;
             }
 
+            ILocalizationService loc = _root.Localization;
             _rewardModalController.ShowMessage(
-                "Construa um mapa!",
-                "Voc\u00ea precisa de um mapa v\u00e1lido para jogar! V\u00e1 para a cena de cria\u00e7\u00e3o de mapa.",
+                loc.Get(LocalizationKeys.ModalMissingMapTitle),
+                loc.Get(LocalizationKeys.ModalMissingMapBody),
                 null,
                 () => _root.SceneLoader.LoadScene(SceneId.CreateMap));
         }
 
         private void ShowMapCompleteModal()
         {
+            _root.Audio.PlaySfx(AudioCueIds.MapComplete);
             if (_rewardModalController == null)
             {
                 _root.SceneLoader.LoadScene(SceneId.MapSelection);
                 return;
             }
 
+            ILocalizationService loc = _root.Localization;
             _rewardModalController.ShowMessage(
-                "Escava\u00e7\u00e3o Conclu\u00edda!",
-                $"Voc\u00ea encontrou todos os {_session.TotalArtifacts} tesouros deste mapa!",
+                loc.Get(LocalizationKeys.ModalMapCompleteTitle),
+                loc.Format(LocalizationKeys.ModalMapCompleteBodyFormat, _session.TotalArtifacts),
                 null,
                 () => _root.SceneLoader.LoadScene(SceneId.MapSelection));
         }

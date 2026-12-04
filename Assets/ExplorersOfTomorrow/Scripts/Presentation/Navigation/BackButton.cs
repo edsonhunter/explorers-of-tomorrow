@@ -21,6 +21,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             }
 
             _isNavigating = true;
+            GameCompositionRoot.Instance.Audio.PlaySfx(AudioCueIds.UiClick);
             GameCompositionRoot.Instance.SceneLoader.LoadScene(_targetScene);
         }
     }

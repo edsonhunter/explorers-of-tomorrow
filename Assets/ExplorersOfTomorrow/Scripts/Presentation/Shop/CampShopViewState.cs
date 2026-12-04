@@ -1,9 +1,10 @@
+using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Application.Services;
 
 namespace ExplorersOfTomorrow.Presentation.Shop
 {
     /// <summary>
-    /// Pure C# presentation state and formatting helpers for the Gem Camp Shop modal.
+    /// Pure C# presentation state and localized formatting helpers for the Gem Camp Shop modal.
     /// </summary>
     public sealed class CampShopViewState
     {
@@ -51,24 +52,27 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             IsStatusError = false;
         }
 
-        public static string FormatTriggerLabel(int gemsBalance)
+        public static string FormatTriggerLabel(int gemsBalance, ILocalizationService localization = null)
         {
-            return $"Loja ({gemsBalance})";
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            return loc.Format(LocalizationKeys.ShopTriggerFormat, gemsBalance);
         }
 
-        public static string FormatBalanceLabel(int gemsBalance)
+        public static string FormatBalanceLabel(int gemsBalance, ILocalizationService localization = null)
         {
-            return $"Gemas: {gemsBalance}";
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            return loc.Format(LocalizationKeys.ShopBalanceFormat, gemsBalance);
         }
 
-        public static string FormatLevelLabel(UpgradeItemViewModel item)
+        public static string FormatLevelLabel(UpgradeItemViewModel item, ILocalizationService localization = null)
         {
             if (item == null)
             {
                 return string.Empty;
             }
 
-            return $"Nv. {item.CurrentLevel}/{item.MaxLevel}";
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            return loc.Format(LocalizationKeys.ShopLevelFormat, item.CurrentLevel, item.MaxLevel);
         }
 
         public static string FormatEffectTransition(UpgradeItemViewModel item)
@@ -83,15 +87,17 @@ namespace ExplorersOfTomorrow.Presentation.Shop
                 : $"{item.CurrentEffectText} \u2192 {item.NextEffectText}";
         }
 
-        public static string FormatBuyButtonLabel(UpgradeItemViewModel item)
+        public static string FormatBuyButtonLabel(UpgradeItemViewModel item, ILocalizationService localization = null)
         {
             if (item == null)
             {
                 return string.Empty;
             }
 
-            return item.IsMaxLevel ? "M\u00e1ximo" : $"{item.NextCost} Gemas";
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            return item.IsMaxLevel
+                ? loc.Get(LocalizationKeys.ShopBuyMax)
+                : loc.Format(LocalizationKeys.ShopBuyCostFormat, item.NextCost);
         }
     }
 }
-

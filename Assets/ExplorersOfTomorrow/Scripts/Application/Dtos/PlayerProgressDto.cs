@@ -17,6 +17,11 @@ namespace ExplorersOfTomorrow.Application.Dtos
         public List<JournalEntryDto> DiscoveredArtifacts = new List<JournalEntryDto>();
         public List<string> CompletedMapIds = new List<string>();
         public List<UpgradeLevelDto> UpgradeLevels = new List<UpgradeLevelDto>();
+        public int LanguageCode;
+        public bool HasAudioSettings;
+        public bool AudioMuted;
+        public int SfxVolumePercent = 100;
+        public int MusicVolumePercent = 70;
     }
 }
 

@@ -6,6 +6,7 @@ using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Application.Services;
 using ExplorersOfTomorrow.Domain.Board;
 using ExplorersOfTomorrow.Domain.Grid;
+using ExplorersOfTomorrow.Infrastructure.Audio;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
 using ExplorersOfTomorrow.Infrastructure.Persistence;
@@ -37,6 +38,9 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
         [SerializeField]
         private CampaignMapCatalogSO _campaignMaps = null;
 
+        [SerializeField]
+        private AudioBankSO _audioBank = null;
+
         private readonly Dictionary<GridCoord, MapEditorTileView> _tileViews =
             new Dictionary<GridCoord, MapEditorTileView>();
 
@@ -47,7 +51,7 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
 
         private void Start()
         {
-            _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps);
+            _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps, _audioBank);
             _session = _root.MapEditor;
             _palette = new MapEditorPaletteState();
 

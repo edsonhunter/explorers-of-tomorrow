@@ -1,3 +1,4 @@
+using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Domain.Board;
 using TMPro;
 using UnityEngine;
@@ -26,6 +27,9 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
         private bool _isBuilt;
         private ProximityHeat _currentHeat = ProximityHeat.None;
         private float _pulsePhase;
+        private ILocalizationService _localization;
+        private ProximityReading _lastReading = ProximityReading.NoSignal();
+        private int _lastRemainingArtifacts = 1;
 
         private void Update()
         {
@@ -53,14 +57,27 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
         private void OnDestroy()
         {
+            if (_localization != null)
+            {
+                _localization.LanguageChanged -= HandleLanguageChanged;
+            }
+
             if (_canvasRoot != null)
             {
                 Destroy(_canvasRoot);
             }
         }
 
-        public void Initialize()
+        public void Initialize(ILocalizationService localization = null)
         {
+            if (_localization != null)
+            {
+                _localization.LanguageChanged -= HandleLanguageChanged;
+            }
+
+            _localization = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            _localization.LanguageChanged += HandleLanguageChanged;
+
             if (!_isBuilt)
             {
                 BuildUi();
@@ -69,8 +86,16 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             UpdateReading(ProximityReading.NoSignal(), remainingArtifacts: 1);
         }
 
+        private void HandleLanguageChanged(LanguageCode _)
+        {
+            UpdateReading(_lastReading, _lastRemainingArtifacts);
+        }
+
         public void UpdateReading(ProximityReading reading, int remainingArtifacts)
         {
+            _lastReading = reading ?? ProximityReading.NoSignal();
+            _lastRemainingArtifacts = remainingArtifacts;
+
             if (!_isBuilt)
             {
                 BuildUi();
@@ -85,7 +110,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
             if (_statusLabel != null)
             {
-                _statusLabel.text = ProximityHudViewState.FormatLabel(reading, remainingArtifacts);
+                _statusLabel.text = ProximityHudViewState.FormatLabel(reading, remainingArtifacts, _localization);
                 _statusLabel.color = remainingArtifacts <= 0 || effectiveHeat != ProximityHeat.None
                     ? Color.white
                     : new Color(0.76f, 0.80f, 0.86f, 1f);

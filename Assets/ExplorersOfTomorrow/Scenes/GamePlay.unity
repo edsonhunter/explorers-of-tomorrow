@@ -367,6 +367,7 @@ MonoBehaviour:
     type: 3}
   _artifactCatalog: {fileID: 11400000, guid: a101f3a0000040008000000000000010, type: 2}
   _campaignMaps: {fileID: 11400000, guid: b202e4b0000040008000000000000010, type: 2}
+  _audioBank: {fileID: 11400000, guid: c303f5c0000040008000000000000010, type: 2}
 --- !u!4 &875913194
 Transform:
   m_ObjectHideFlags: 0

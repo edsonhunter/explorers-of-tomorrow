@@ -1,36 +1,41 @@
+using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Domain.Board;
 
 namespace ExplorersOfTomorrow.Presentation.Gameplay
 {
     /// <summary>
-    /// Pure C# formatting and signal-intensity helpers for the gameplay proximity detector HUD.
+    /// Pure C# localized formatting and signal-intensity helpers for the gameplay proximity detector HUD.
     /// </summary>
     public static class ProximityHudViewState
     {
-        public static string FormatLabel(ProximityReading reading, int remainingArtifacts)
+        public static string FormatLabel(
+            ProximityReading reading,
+            int remainingArtifacts,
+            ILocalizationService localization = null)
         {
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             if (remainingArtifacts <= 0)
             {
-                return "Tudo encontrado!";
+                return loc.Get(LocalizationKeys.ProximityAllFound);
             }
 
             if (reading == null || !reading.HasSignal || reading.Heat == ProximityHeat.None)
             {
-                return "Radar: Sem sinal";
+                return loc.Get(LocalizationKeys.ProximityNoSignal);
             }
 
             switch (reading.Heat)
             {
                 case ProximityHeat.Cold:
-                    return $"Radar: Frio ({reading.NearestDistance}m)";
+                    return loc.Format(LocalizationKeys.ProximityColdFormat, reading.NearestDistance);
                 case ProximityHeat.Warm:
-                    return $"Radar: Morno ({reading.NearestDistance}m)";
+                    return loc.Format(LocalizationKeys.ProximityWarmFormat, reading.NearestDistance);
                 case ProximityHeat.Hot:
-                    return $"Radar: Quente! ({reading.NearestDistance}m)";
+                    return loc.Format(LocalizationKeys.ProximityHotFormat, reading.NearestDistance);
                 case ProximityHeat.OnTarget:
-                    return "Radar: AQUI! Escave!";
+                    return loc.Get(LocalizationKeys.ProximityOnTarget);
                 default:
-                    return "Radar: Sem sinal";
+                    return loc.Get(LocalizationKeys.ProximityNoSignal);
             }
         }
 
@@ -69,4 +74,3 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
         }
     }
 }
-

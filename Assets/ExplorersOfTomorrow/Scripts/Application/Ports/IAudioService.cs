@@ -9,6 +9,8 @@ namespace ExplorersOfTomorrow.Application.Ports
         void PlayMusic(string trackId);
         void StopMusic();
         bool IsMuted { get; set; }
+        float SfxVolume { get; set; }
+        float MusicVolume { get; set; }
     }
 }
 

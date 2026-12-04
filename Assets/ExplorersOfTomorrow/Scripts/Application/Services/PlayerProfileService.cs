@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using ExplorersOfTomorrow.Application.Dtos;
+using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Domain.Player;
 
 namespace ExplorersOfTomorrow.Application.Services
 {
     /// <summary>
-    /// Coordinates loading, mutating, and persisting player progression state.
+    /// Coordinates loading, mutating, and persisting player progression state and user preferences.
     /// </summary>
     public sealed class PlayerProfileService
     {
@@ -16,6 +17,7 @@ namespace ExplorersOfTomorrow.Application.Services
         private readonly HashSet<string> _completedMapIds = new HashSet<string>(StringComparer.Ordinal);
 
         public PlayerState Player { get; private set; }
+        public UserSettingsSnapshot Settings { get; private set; } = new UserSettingsSnapshot();
         public IReadOnlyCollection<string> CompletedMapIds =>
             new ReadOnlyCollection<string>(new List<string>(_completedMapIds));
 
@@ -80,8 +82,21 @@ namespace ExplorersOfTomorrow.Application.Services
                 }
             }
 
+            LanguageCode language = Enum.IsDefined(typeof(LanguageCode), dto.LanguageCode)
+                ? (LanguageCode)dto.LanguageCode
+                : LanguageCode.PortugueseBr;
+
+            Settings = dto.HasAudioSettings
+                ? new UserSettingsSnapshot(language, dto.AudioMuted, dto.SfxVolumePercent, dto.MusicVolumePercent)
+                : new UserSettingsSnapshot(language, audioMuted: false, sfxVolumePercent: 100, musicVolumePercent: 70);
+
             Player = new PlayerState(inventory, journal, upgrades);
             return Player;
+        }
+
+        public void UpdateSettings(UserSettingsSnapshot settings)
+        {
+            Settings = settings ?? new UserSettingsSnapshot();
         }
 
         public void Save()
@@ -111,6 +126,7 @@ namespace ExplorersOfTomorrow.Application.Services
                 }
             }
 
+            UserSettingsSnapshot settings = Settings ?? new UserSettingsSnapshot();
             var dto = new PlayerProgressDto
             {
                 SchemaVersion = PlayerProgressDto.CurrentSchemaVersion,
@@ -118,7 +134,12 @@ namespace ExplorersOfTomorrow.Application.Services
                 BonesCount = Player.Inventory.BonesCount,
                 DiscoveredArtifacts = entries,
                 CompletedMapIds = new List<string>(_completedMapIds),
-                UpgradeLevels = upgradeEntries
+                UpgradeLevels = upgradeEntries,
+                LanguageCode = (int)settings.Language,
+                HasAudioSettings = true,
+                AudioMuted = settings.AudioMuted,
+                SfxVolumePercent = settings.SfxVolumePercent,
+                MusicVolumePercent = settings.MusicVolumePercent
             };
 
             _repository.Save(dto);

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using ExplorersOfTomorrow.Application.Localization;
+using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Application.Services;
 using ExplorersOfTomorrow.Domain.Artifacts;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
@@ -35,21 +37,26 @@ namespace ExplorersOfTomorrow.Presentation.Journal
 
         private readonly JournalViewState _state = new JournalViewState();
         private readonly Dictionary<JournalFilterTab, Image> _tabBackgrounds = new Dictionary<JournalFilterTab, Image>();
+        private readonly Dictionary<JournalFilterTab, TextMeshProUGUI> _tabLabels = new Dictionary<JournalFilterTab, TextMeshProUGUI>();
 
         private JournalService _journalService;
         private IArtifactVisualCatalog _visualCatalog;
         private IArtifactVisualCatalog _fallbackVisuals;
+        private ILocalizationService _localization;
+        private IAudioService _audio;
         private Func<bool> _canOpenCheck;
         private bool _isBuilt;
 
         private GameObject _canvasRoot;
         private TextMeshProUGUI _triggerLabel;
         private GameObject _modalRoot;
+        private TextMeshProUGUI _titleLabel;
         private TextMeshProUGUI _overallProgressLabel;
 
         private GameObject _setBannerRoot;
         private Image _setShowcaseImage;
         private TextMeshProUGUI _setShowcasePlaceholder;
+        private TextMeshProUGUI _setHeadingLabel;
         private TextMeshProUGUI _setProgressLabel;
         private RectTransform _setProgressFillRect;
         private Image _setProgressFillImage;
@@ -91,6 +98,11 @@ namespace ExplorersOfTomorrow.Presentation.Journal
 
         private void OnDestroy()
         {
+            if (_localization != null)
+            {
+                _localization.LanguageChanged -= HandleLanguageChanged;
+            }
+
             if (_canvasRoot != null)
             {
                 Destroy(_canvasRoot);
@@ -102,18 +114,34 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             IArtifactVisualCatalog visualCatalog,
             IArtifactVisualCatalog fallbackVisuals = null,
             JournalTriggerPlacement placement = JournalTriggerPlacement.TopRight,
-            Func<bool> canOpenCheck = null)
+            Func<bool> canOpenCheck = null,
+            ILocalizationService localization = null,
+            IAudioService audio = null)
         {
+            if (_localization != null)
+            {
+                _localization.LanguageChanged -= HandleLanguageChanged;
+            }
+
             _journalService = journalService;
             _visualCatalog = visualCatalog;
             _fallbackVisuals = fallbackVisuals;
             _canOpenCheck = canOpenCheck;
+            _localization = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            _audio = audio;
+
+            _localization.LanguageChanged += HandleLanguageChanged;
 
             if (!_isBuilt)
             {
                 BuildUi(placement);
             }
 
+            Refresh();
+        }
+
+        private void HandleLanguageChanged(LanguageCode _)
+        {
             Refresh();
         }
 
@@ -159,10 +187,11 @@ namespace ExplorersOfTomorrow.Presentation.Journal
                 return;
             }
 
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             JournalSummary summary = _journalService != null ? _journalService.GetOverallSummary() : null;
             if (_triggerLabel != null)
             {
-                _triggerLabel.text = JournalViewState.FormatTriggerLabel(summary);
+                _triggerLabel.text = JournalViewState.FormatTriggerLabel(summary, loc);
             }
 
             if (_modalRoot != null)
@@ -175,9 +204,24 @@ namespace ExplorersOfTomorrow.Presentation.Journal
                 return;
             }
 
+            if (_titleLabel != null)
+            {
+                _titleLabel.text = loc.Get(LocalizationKeys.JournalTitle);
+            }
+
+            if (_setHeadingLabel != null)
+            {
+                _setHeadingLabel.text = loc.Get(LocalizationKeys.JournalSetHeading);
+            }
+
+            if (_emptyCategoryLabel != null)
+            {
+                _emptyCategoryLabel.text = loc.Get(LocalizationKeys.JournalEmptyCategory);
+            }
+
             if (_overallProgressLabel != null)
             {
-                _overallProgressLabel.text = JournalViewState.FormatOverallProgress(summary);
+                _overallProgressLabel.text = JournalViewState.FormatOverallProgress(summary, loc);
             }
 
             RefreshTabs();
@@ -188,12 +232,14 @@ namespace ExplorersOfTomorrow.Presentation.Journal
 
         private void SelectTab(JournalFilterTab tab)
         {
+            _audio?.PlaySfx(AudioCueIds.UiClick);
             _state.SelectTab(tab);
             Refresh();
         }
 
         private void SelectArtifact(string artifactId)
         {
+            _audio?.PlaySfx(AudioCueIds.UiClick);
             _state.SelectArtifact(artifactId);
             Refresh();
         }
@@ -247,7 +293,11 @@ namespace ExplorersOfTomorrow.Presentation.Journal
 
             Button button = go.AddComponent<Button>();
             button.targetGraphic = bg;
-            button.onClick.AddListener(Toggle);
+            button.onClick.AddListener(() =>
+            {
+                _audio?.PlaySfx(AudioCueIds.UiClick);
+                Toggle();
+            });
 
             _triggerLabel = CreateTextChild(go.transform, "Label", "Di\u00e1rio", 26f, TextAlignmentOptions.Center, Color.white);
             StretchFull(_triggerLabel.rectTransform, 10f, 6f);
@@ -306,8 +356,8 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = true;
 
-            TextMeshProUGUI title = CreateTmp("TitleLabel", row, "Di\u00e1rio de Campo", 38f, TextAlignmentOptions.MidlineLeft, Color.white);
-            LayoutElement titleLayout = title.gameObject.AddComponent<LayoutElement>();
+            _titleLabel = CreateTmp("TitleLabel", row, "Di\u00e1rio de Campo", 38f, TextAlignmentOptions.MidlineLeft, Color.white);
+            LayoutElement titleLayout = _titleLabel.gameObject.AddComponent<LayoutElement>();
             titleLayout.flexibleWidth = 1f;
 
             _overallProgressLabel = CreateTmp(
@@ -320,7 +370,11 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             LayoutElement progressLayout = _overallProgressLabel.gameObject.AddComponent<LayoutElement>();
             progressLayout.preferredWidth = 280f;
 
-            CreateActionButton(row, "CloseButton", "X", DangerColor, 64f, 28f, Close);
+            CreateActionButton(row, "CloseButton", "X", DangerColor, 64f, 28f, () =>
+            {
+                _audio?.PlaySfx(AudioCueIds.UiClick);
+                Close();
+            });
         }
 
         private void BuildTabsRow(Transform parent)
@@ -344,13 +398,14 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             Button button = CreateActionButton(
                 parent,
                 tab + "TabButton",
-                JournalViewState.GetTabLabel(tab),
+                JournalViewState.GetTabLabel(tab, _localization),
                 TabInactiveColor,
                 0f,
                 24f,
                 () => SelectTab(tab));
 
             _tabBackgrounds[tab] = button.GetComponent<Image>();
+            _tabLabels[tab] = button.GetComponentInChildren<TextMeshProUGUI>();
         }
 
         private void BuildSetBanner(Transform parent)
@@ -394,7 +449,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             infoVBox.childForceExpandWidth = true;
             infoVBox.childForceExpandHeight = false;
 
-            CreateTmp("SetHeading", infoCol, "Cole\u00e7\u00e3o em Destaque", 20f, TextAlignmentOptions.MidlineLeft, new Color(0.76f, 0.73f, 0.66f, 1f));
+            _setHeadingLabel = CreateTmp("SetHeading", infoCol, "Cole\u00e7\u00e3o em Destaque", 20f, TextAlignmentOptions.MidlineLeft, new Color(0.76f, 0.73f, 0.66f, 1f));
             _setProgressLabel = CreateTmp("SetProgressLabel", infoCol, "Tiranossauro Rex: 0/4", 28f, TextAlignmentOptions.MidlineLeft, Color.white);
 
             RectTransform barTrack = CreatePanelContainer("ProgressTrack", infoCol, new Color(0.10f, 0.09f, 0.08f, 1f), 22f, false);
@@ -510,11 +565,17 @@ namespace ExplorersOfTomorrow.Presentation.Journal
 
         private void RefreshTabs()
         {
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             foreach (KeyValuePair<JournalFilterTab, Image> pair in _tabBackgrounds)
             {
                 if (pair.Value != null)
                 {
                     pair.Value.color = pair.Key == _state.ActiveTab ? TabActiveColor : TabInactiveColor;
+                }
+
+                if (_tabLabels.TryGetValue(pair.Key, out TextMeshProUGUI label) && label != null)
+                {
+                    label.text = JournalViewState.GetTabLabel(pair.Key, loc);
                 }
             }
         }
@@ -526,6 +587,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
                 return;
             }
 
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             IReadOnlyList<JournalSetProgress> sets = _journalService != null
                 ? _journalService.GetAllSetProgress()
                 : Array.Empty<JournalSetProgress>();
@@ -542,7 +604,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
 
             if (_setProgressLabel != null)
             {
-                _setProgressLabel.text = JournalViewState.FormatSetProgress(primary, displayName);
+                _setProgressLabel.text = JournalViewState.FormatSetProgress(primary, displayName, loc);
             }
 
             float ratio = primary.TotalCount > 0
@@ -635,17 +697,18 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             Sprite sprite = ResolveArtifactSprite(entry.Definition);
             ApplyArtwork(iconImage, placeholder, sprite, entry.IsDiscovered);
 
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             TextMeshProUGUI titleLabel = CreateTmp(
                 "Title",
                 cardGo.transform,
-                JournalViewState.FormatEntryTitle(entry),
+                JournalViewState.FormatEntryTitle(entry, loc),
                 22f,
                 TextAlignmentOptions.Center,
                 Color.white);
             LayoutElement titleLayout = titleLabel.gameObject.AddComponent<LayoutElement>();
             titleLayout.preferredHeight = 32f;
 
-            string badgeText = entry.IsDiscovered ? $"x{entry.DiscoveryCount}" : "Bloqueado";
+            string badgeText = entry.IsDiscovered ? $"x{entry.DiscoveryCount}" : loc.Get(LocalizationKeys.JournalLockedBadge);
             Color badgeColor = entry.IsDiscovered
                 ? new Color(0.62f, 0.86f, 0.68f, 1f)
                 : new Color(0.65f, 0.62f, 0.58f, 1f);
@@ -657,13 +720,14 @@ namespace ExplorersOfTomorrow.Presentation.Journal
 
         private void RefreshDetailPanel()
         {
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             JournalCatalogEntry entry = _state.GetSelectedEntry(_journalService);
             if (entry == null)
             {
                 ApplyArtwork(_detailImage, _detailPlaceholder, null, false);
                 if (_detailTitle != null)
                 {
-                    _detailTitle.text = "Nenhum item selecionado";
+                    _detailTitle.text = loc.Get(LocalizationKeys.JournalNoItemSelected);
                 }
 
                 if (_detailStatus != null)
@@ -689,12 +753,12 @@ namespace ExplorersOfTomorrow.Presentation.Journal
 
             if (_detailTitle != null)
             {
-                _detailTitle.text = JournalViewState.FormatEntryTitle(entry);
+                _detailTitle.text = JournalViewState.FormatEntryTitle(entry, loc);
             }
 
             if (_detailStatus != null)
             {
-                _detailStatus.text = JournalViewState.FormatDiscoveryCount(entry);
+                _detailStatus.text = JournalViewState.FormatDiscoveryCount(entry, loc);
             }
 
             if (_detailSetLabel != null)
@@ -703,13 +767,13 @@ namespace ExplorersOfTomorrow.Presentation.Journal
                 _detailSetLabel.gameObject.SetActive(hasSet);
                 if (hasSet)
                 {
-                    _detailSetLabel.text = "Cole\u00e7\u00e3o: " + ResolveSetDisplayName(entry.Definition.SetId);
+                    _detailSetLabel.text = loc.Format(LocalizationKeys.JournalCollectionFormat, ResolveSetDisplayName(entry.Definition.SetId));
                 }
             }
 
             if (_detailDescription != null)
             {
-                _detailDescription.text = JournalViewState.FormatEntryDescription(entry);
+                _detailDescription.text = JournalViewState.FormatEntryDescription(entry, loc);
             }
         }
 

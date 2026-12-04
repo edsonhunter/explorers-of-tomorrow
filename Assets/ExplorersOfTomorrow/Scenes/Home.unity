@@ -981,6 +981,9 @@ MonoBehaviour:
   logo: {fileID: 2005757142}
   fade: {fileID: 1196949409}
   button: {fileID: 318717330}
+  _artifactCatalog: {fileID: 11400000, guid: a101f3a0000040008000000000000010, type: 2}
+  _campaignMaps: {fileID: 11400000, guid: b202e4b0000040008000000000000010, type: 2}
+  _audioBank: {fileID: 11400000, guid: c303f5c0000040008000000000000010, type: 2}
 --- !u!1 &1913837324
 GameObject:
   m_ObjectHideFlags: 0

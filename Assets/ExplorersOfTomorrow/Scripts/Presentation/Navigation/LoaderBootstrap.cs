@@ -1,4 +1,5 @@
 using ExplorersOfTomorrow.Application.Ports;
+using ExplorersOfTomorrow.Infrastructure.Audio;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
 using ExplorersOfTomorrow.Infrastructure.Persistence;
@@ -14,10 +15,11 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         [SerializeField] private SceneId _initialScene = SceneId.Home;
         [SerializeField] private ArtifactCatalogSO _artifactCatalog = null;
         [SerializeField] private CampaignMapCatalogSO _campaignMaps = null;
+        [SerializeField] private AudioBankSO _audioBank = null;
 
         private void Awake()
         {
-            GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps);
+            GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps, _audioBank);
         }
 
         private void Start()

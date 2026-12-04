@@ -1,4 +1,5 @@
 using System;
+using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Application.MapEditor;
 using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Application.Rewards;
@@ -20,6 +21,7 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
 
         private readonly ArtifactCatalogSO _configuredArtifactCatalogAsset;
         private readonly CampaignMapCatalogSO _configuredMapCatalogAsset;
+        private readonly AudioBankSO _configuredAudioBankAsset;
 
         public IMapRepository MapRepository { get; }
         public IArtifactCatalog ArtifactCatalog { get; }
@@ -29,6 +31,8 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
         public JournalService Journal { get; }
         public MapSelectionService MapSelection { get; }
         public CampShopService CampShop { get; }
+        public UserSettingsService Settings { get; }
+        public ILocalizationService Localization { get; }
         public ArtifactRewardDispatcher RewardDispatcher { get; }
         public BoardSessionService BoardSession { get; }
         public MapEditorSession MapEditor { get; }
@@ -47,8 +51,10 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
             ISceneLoader sceneLoader,
             IAudioService audioService,
             IRandomProvider random,
+            ILocalizationService localization = null,
             ArtifactCatalogSO configuredArtifactCatalogAsset = null,
-            CampaignMapCatalogSO configuredMapCatalogAsset = null)
+            CampaignMapCatalogSO configuredMapCatalogAsset = null,
+            AudioBankSO configuredAudioBankAsset = null)
         {
             MapRepository = mapRepository ?? throw new ArgumentNullException(nameof(mapRepository));
             ArtifactCatalog = artifactCatalog ?? throw new ArgumentNullException(nameof(artifactCatalog));
@@ -57,15 +63,20 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
             SceneLoader = sceneLoader ?? throw new ArgumentNullException(nameof(sceneLoader));
             Audio = audioService ?? throw new ArgumentNullException(nameof(audioService));
             Random = random ?? throw new ArgumentNullException(nameof(random));
+            Localization = localization ?? new InMemoryLocalizationService();
             _configuredArtifactCatalogAsset = configuredArtifactCatalogAsset;
             _configuredMapCatalogAsset = configuredMapCatalogAsset;
+            _configuredAudioBankAsset = configuredAudioBankAsset;
 
             PlayerProfile = new PlayerProfileService(ProgressRepository);
             PlayerProfile.Load();
 
+            Settings = new UserSettingsService(PlayerProfile, Localization, Audio);
+            Settings.ApplyLoadedSettings();
+
             Journal = new JournalService(ArtifactCatalog, PlayerProfile);
             MapSelection = new MapSelectionService(MapRepository, PlayerProfile);
-            CampShop = new CampShopService(PlayerProfile);
+            CampShop = new CampShopService(PlayerProfile, localization: Localization);
             RewardDispatcher = ArtifactRewardDispatcher.CreateDefault(Random);
             BoardSession = new BoardSessionService(ArtifactCatalog, RewardDispatcher, PlayerProfile, Random);
             MapEditor = new MapEditorSession();
@@ -81,28 +92,32 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
 
         public static GameCompositionRoot Initialize(
             ArtifactCatalogSO catalogAsset,
-            CampaignMapCatalogSO campaignMaps = null)
+            CampaignMapCatalogSO campaignMaps = null,
+            AudioBankSO audioBank = null)
         {
-            return EnsureInitialized(catalogAsset, campaignMaps);
+            return EnsureInitialized(catalogAsset, campaignMaps, audioBank);
         }
 
         public static GameCompositionRoot EnsureInitialized(
             ArtifactCatalogSO catalogAsset = null,
-            CampaignMapCatalogSO campaignMaps = null)
+            CampaignMapCatalogSO campaignMaps = null,
+            AudioBankSO audioBank = null)
         {
             if (_instance != null)
             {
                 bool needsArtifactUpgrade = _instance._configuredArtifactCatalogAsset == null && catalogAsset != null;
                 bool needsMapUpgrade = _instance._configuredMapCatalogAsset == null && campaignMaps != null;
+                bool needsAudioUpgrade = _instance._configuredAudioBankAsset == null && audioBank != null;
 
-                if (needsArtifactUpgrade || needsMapUpgrade)
+                if (needsArtifactUpgrade || needsMapUpgrade || needsAudioUpgrade)
                 {
                     ArtifactCatalogSO targetArtifact = catalogAsset ?? _instance._configuredArtifactCatalogAsset;
                     CampaignMapCatalogSO targetMaps = campaignMaps ?? _instance._configuredMapCatalogAsset;
+                    AudioBankSO targetAudio = audioBank ?? _instance._configuredAudioBankAsset;
                     string previousSelectedMap = _instance.SelectedMapId;
                     bool previousEditFlag = _instance.LoadSelectedMapInEditorOnOpen;
 
-                    _instance = CreateDefaultWithAssets(targetArtifact, targetMaps);
+                    _instance = CreateDefaultWithAssets(targetArtifact, targetMaps, targetAudio);
                     _instance.LoadSelectedMapInEditorOnOpen = previousEditFlag;
                     _instance.SelectedMapId = _instance.MapSelection.ResolveInitialSelectedMapId(previousSelectedMap);
                 }
@@ -110,7 +125,7 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
                 return _instance;
             }
 
-            _instance = CreateDefaultWithAssets(catalogAsset, campaignMaps);
+            _instance = CreateDefaultWithAssets(catalogAsset, campaignMaps, audioBank);
             string resolvedInitialMap = _instance.MapSelection.ResolveInitialSelectedMapId(_instance.SelectedMapId);
             if (!string.IsNullOrEmpty(resolvedInitialMap))
             {
@@ -127,7 +142,8 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
             IPlayerProgressRepository progressRepository,
             ISceneLoader sceneLoader,
             IAudioService audioService,
-            IRandomProvider random)
+            IRandomProvider random,
+            ILocalizationService localization = null)
         {
             return new GameCompositionRoot(
                 mapRepository,
@@ -136,7 +152,8 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
                 progressRepository,
                 sceneLoader,
                 audioService,
-                random);
+                random,
+                localization);
         }
 
         public static void ResetForTests()
@@ -146,7 +163,8 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
 
         private static GameCompositionRoot CreateDefaultWithAssets(
             ArtifactCatalogSO artifactCatalogAsset,
-            CampaignMapCatalogSO campaignMapsAsset)
+            CampaignMapCatalogSO campaignMapsAsset,
+            AudioBankSO audioBankAsset)
         {
             IArtifactCatalog catalog;
             IArtifactVisualCatalog visuals;
@@ -170,10 +188,12 @@ namespace ExplorersOfTomorrow.Infrastructure.Bootstrap
                 visuals,
                 JsonPlayerProgressRepository.CreateDefault(),
                 new UnitySceneLoader(),
-                new NullAudioService(),
+                new UnityAudioService(audioBankAsset),
                 new SystemRandomProvider(),
+                new InMemoryLocalizationService(),
                 artifactCatalogAsset,
-                campaignMapsAsset);
+                campaignMapsAsset,
+                audioBankAsset);
         }
     }
 }

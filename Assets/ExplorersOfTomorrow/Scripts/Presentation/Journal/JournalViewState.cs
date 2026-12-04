@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
+using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Application.Services;
 using ExplorersOfTomorrow.Domain.Artifacts;
 
 namespace ExplorersOfTomorrow.Presentation.Journal
 {
     /// <summary>
-    /// Pure C# presentation model managing Field Journal tab selection, artifact selection, and display formatting.
+    /// Pure C# presentation model managing Field Journal tab selection, artifact selection, and localized formatting.
     /// </summary>
     public sealed class JournalViewState
     {
@@ -104,81 +105,90 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             return visible[0];
         }
 
-        public static string GetTabLabel(JournalFilterTab tab)
+        public static string GetTabLabel(JournalFilterTab tab, ILocalizationService localization = null)
         {
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             switch (tab)
             {
                 case JournalFilterTab.Bones:
-                    return "F\u00f3sseis";
+                    return loc.Get(LocalizationKeys.JournalTabBones);
                 case JournalFilterTab.Pottery:
-                    return "Cer\u00e2micas";
+                    return loc.Get(LocalizationKeys.JournalTabPottery);
                 case JournalFilterTab.Relics:
-                    return "Rel\u00edquias";
+                    return loc.Get(LocalizationKeys.JournalTabRelics);
                 default:
-                    return "Todos";
+                    return loc.Get(LocalizationKeys.JournalTabAll);
             }
         }
 
-        public static string FormatTriggerLabel(JournalSummary summary)
+        public static string FormatTriggerLabel(JournalSummary summary, ILocalizationService localization = null)
         {
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             return summary == null
-                ? "Di\u00e1rio"
-                : $"Di\u00e1rio ({summary.DiscoveredCount}/{summary.TotalCount})";
+                ? loc.Get(LocalizationKeys.JournalTriggerDefault)
+                : loc.Format(LocalizationKeys.JournalTriggerFormat, summary.DiscoveredCount, summary.TotalCount);
         }
 
-        public static string FormatOverallProgress(JournalSummary summary)
+        public static string FormatOverallProgress(JournalSummary summary, ILocalizationService localization = null)
         {
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             return summary == null
-                ? "Descobertos: 0/0 (0%)"
-                : $"Descobertos: {summary.DiscoveredCount}/{summary.TotalCount} ({summary.CompletionPercent}%)";
+                ? loc.Format(LocalizationKeys.JournalOverallProgressFormat, 0, 0, 0)
+                : loc.Format(LocalizationKeys.JournalOverallProgressFormat, summary.DiscoveredCount, summary.TotalCount, summary.CompletionPercent);
         }
 
-        public static string FormatEntryTitle(JournalCatalogEntry entry)
+        public static string FormatEntryTitle(JournalCatalogEntry entry, ILocalizationService localization = null)
         {
             if (entry == null)
             {
                 return string.Empty;
             }
 
-            return entry.IsDiscovered ? entry.Definition.Name : "???";
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            return entry.IsDiscovered ? entry.Definition.Name : loc.Get(LocalizationKeys.JournalUnknownTitle);
         }
 
-        public static string FormatEntryDescription(JournalCatalogEntry entry)
+        public static string FormatEntryDescription(JournalCatalogEntry entry, ILocalizationService localization = null)
         {
             if (entry == null)
             {
                 return string.Empty;
             }
 
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             return entry.IsDiscovered
                 ? entry.Definition.Description
-                : "Escave locais de explora\u00e7\u00e3o para descobrir este artefato.";
+                : loc.Get(LocalizationKeys.JournalUnknownDescription);
         }
 
-        public static string FormatDiscoveryCount(JournalCatalogEntry entry)
+        public static string FormatDiscoveryCount(JournalCatalogEntry entry, ILocalizationService localization = null)
         {
             if (entry == null)
             {
                 return string.Empty;
             }
 
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             return entry.IsDiscovered
-                ? $"Encontrados: {entry.DiscoveryCount}"
-                : "Ainda n\u00e3o descoberto";
+                ? loc.Format(LocalizationKeys.JournalDiscoveredCountFormat, entry.DiscoveryCount)
+                : loc.Get(LocalizationKeys.JournalUnknownStatus);
         }
 
-        public static string FormatSetProgress(JournalSetProgress progress, string displayName)
+        public static string FormatSetProgress(
+            JournalSetProgress progress,
+            string displayName,
+            ILocalizationService localization = null)
         {
             if (progress == null)
             {
                 return string.Empty;
             }
 
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             string resolvedName = string.IsNullOrWhiteSpace(displayName) ? progress.SetId : displayName.Trim();
             return progress.IsComplete
-                ? $"{resolvedName}: {progress.DiscoveredCount}/{progress.TotalCount} (Completo!)"
-                : $"{resolvedName}: {progress.DiscoveredCount}/{progress.TotalCount}";
+                ? loc.Format(LocalizationKeys.JournalSetProgressCompleteFormat, resolvedName, progress.DiscoveredCount, progress.TotalCount)
+                : loc.Format(LocalizationKeys.JournalSetProgressFormat, resolvedName, progress.DiscoveredCount, progress.TotalCount);
         }
     }
 }
-

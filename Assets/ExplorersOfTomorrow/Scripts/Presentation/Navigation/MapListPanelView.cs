@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using ExplorersOfTomorrow.Application.Localization;
+using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Application.Services;
 using TMPro;
 using UnityEngine;
@@ -23,11 +25,15 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
 
         private readonly MapSelectionViewState _state = new MapSelectionViewState();
         private readonly Dictionary<MapListFilter, Image> _tabBackgrounds = new Dictionary<MapListFilter, Image>();
+        private readonly Dictionary<MapListFilter, TextMeshProUGUI> _tabLabels = new Dictionary<MapListFilter, TextMeshProUGUI>();
 
         private MapSelectionService _service;
+        private ILocalizationService _localization;
+        private IAudioService _audio;
         private bool _isBuilt;
         private GameObject _canvasRoot;
         private CanvasGroup _canvasGroup;
+        private TextMeshProUGUI _titleLabel;
         private TextMeshProUGUI _campaignProgressLabel;
         private RectTransform _listContent;
         private TextMeshProUGUI _emptyLabel;
@@ -41,22 +47,45 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
 
         private void OnDestroy()
         {
+            if (_localization != null)
+            {
+                _localization.LanguageChanged -= HandleLanguageChanged;
+            }
+
             if (_canvasRoot != null)
             {
                 Destroy(_canvasRoot);
             }
         }
 
-        public void Initialize(MapSelectionService service, string initialSelectedMapId)
+        public void Initialize(
+            MapSelectionService service,
+            string initialSelectedMapId,
+            ILocalizationService localization = null,
+            IAudioService audio = null)
         {
+            if (_localization != null)
+            {
+                _localization.LanguageChanged -= HandleLanguageChanged;
+            }
+
             _service = service;
+            _localization = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            _audio = audio;
             _state.SelectMap(initialSelectedMapId);
+
+            _localization.LanguageChanged += HandleLanguageChanged;
 
             if (!_isBuilt)
             {
                 BuildUi();
             }
 
+            Refresh();
+        }
+
+        private void HandleLanguageChanged(LanguageCode _)
+        {
             Refresh();
         }
 
@@ -76,6 +105,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 return;
             }
 
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             IReadOnlyList<MapCatalogEntry> allMaps = _service != null
                 ? _service.GetAvailableMaps()
                 : Array.Empty<MapCatalogEntry>();
@@ -83,9 +113,19 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             string previousSelection = _state.SelectedMapId;
             MapCatalogEntry selected = _state.ReconcileSelection(allMaps, _service);
 
+            if (_titleLabel != null)
+            {
+                _titleLabel.text = loc.Get(LocalizationKeys.MapPanelTitle);
+            }
+
+            if (_emptyLabel != null)
+            {
+                _emptyLabel.text = loc.Get(LocalizationKeys.MapEmptyList);
+            }
+
             if (_campaignProgressLabel != null)
             {
-                _campaignProgressLabel.text = MapSelectionViewState.FormatCampaignProgress(allMaps);
+                _campaignProgressLabel.text = MapSelectionViewState.FormatCampaignProgress(allMaps, loc);
             }
 
             RefreshTabs();
@@ -93,7 +133,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
 
             if (_selectedFooterLabel != null)
             {
-                _selectedFooterLabel.text = MapSelectionViewState.FormatSelectedFooter(selected);
+                _selectedFooterLabel.text = MapSelectionViewState.FormatSelectedFooter(selected, loc);
             }
 
             if (!string.Equals(previousSelection, _state.SelectedMapId, StringComparison.OrdinalIgnoreCase))
@@ -104,12 +144,14 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
 
         private void SelectFilter(MapListFilter filter)
         {
+            _audio?.PlaySfx(AudioCueIds.UiClick);
             _state.SelectFilter(filter);
             Refresh();
         }
 
         private void SelectMap(string mapId)
         {
+            _audio?.PlaySfx(AudioCueIds.UiClick);
             string previous = _state.SelectedMapId;
             _state.SelectMap(mapId);
             Refresh();
@@ -174,8 +216,8 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = true;
 
-            TextMeshProUGUI title = CreateTmp("Title", row, "Locais de Escava\u00e7\u00e3o", 36f, TextAlignmentOptions.MidlineLeft, Color.white);
-            LayoutElement titleLayout = title.gameObject.AddComponent<LayoutElement>();
+            _titleLabel = CreateTmp("Title", row, "Locais de Escava\u00e7\u00e3o", 36f, TextAlignmentOptions.MidlineLeft, Color.white);
+            LayoutElement titleLayout = _titleLabel.gameObject.AddComponent<LayoutElement>();
             titleLayout.flexibleWidth = 1f;
 
             _campaignProgressLabel = CreateTmp(
@@ -209,13 +251,14 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             Button button = CreateActionButton(
                 parent,
                 filter + "TabButton",
-                MapSelectionViewState.GetFilterLabel(filter),
+                MapSelectionViewState.GetFilterLabel(filter, _localization),
                 TabInactiveColor,
                 0f,
                 24f,
                 () => SelectFilter(filter));
 
             _tabBackgrounds[filter] = button.GetComponent<Image>();
+            _tabLabels[filter] = button.GetComponentInChildren<TextMeshProUGUI>();
         }
 
         private void BuildScrollList(Transform parent)
@@ -283,11 +326,17 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
 
         private void RefreshTabs()
         {
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             foreach (KeyValuePair<MapListFilter, Image> pair in _tabBackgrounds)
             {
                 if (pair.Value != null)
                 {
                     pair.Value.color = pair.Key == _state.ActiveFilter ? TabActiveColor : TabInactiveColor;
+                }
+
+                if (_tabLabels.TryGetValue(pair.Key, out TextMeshProUGUI label) && label != null)
+                {
+                    label.text = MapSelectionViewState.GetFilterLabel(pair.Key, loc);
                 }
             }
         }
@@ -369,13 +418,14 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             LayoutElement nameLayout = nameLabel.gameObject.AddComponent<LayoutElement>();
             nameLayout.preferredHeight = 36f;
 
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             Color badgeColor = entry.IsCompleted
                 ? new Color(0.62f, 0.88f, 0.66f, 1f)
                 : new Color(0.94f, 0.84f, 0.54f, 1f);
             TextMeshProUGUI badgeLabel = CreateTmp(
                 "MapBadge",
                 infoCol,
-                MapSelectionViewState.FormatMapBadge(entry),
+                MapSelectionViewState.FormatMapBadge(entry, loc),
                 20f,
                 TextAlignmentOptions.MidlineLeft,
                 badgeColor);
@@ -385,7 +435,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             TextMeshProUGUI metaLabel = CreateTmp(
                 "MapMeta",
                 infoCol,
-                MapSelectionViewState.FormatMapMeta(entry),
+                MapSelectionViewState.FormatMapMeta(entry, loc),
                 20f,
                 TextAlignmentOptions.MidlineLeft,
                 new Color(0.80f, 0.77f, 0.72f, 1f));
@@ -394,8 +444,8 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
 
             if (!entry.IsBuiltIn)
             {
-                CreateActionButton(rowGo.transform, "EditButton", "Editar", EditButtonColor, 110f, 22f, () => EditMapRequested?.Invoke(mapId));
-                CreateActionButton(rowGo.transform, "DeleteButton", "Excluir", DeleteButtonColor, 110f, 22f, () => DeleteMapRequested?.Invoke(mapId));
+                CreateActionButton(rowGo.transform, "EditButton", loc.Get(LocalizationKeys.MapEditButton), EditButtonColor, 110f, 22f, () => EditMapRequested?.Invoke(mapId));
+                CreateActionButton(rowGo.transform, "DeleteButton", loc.Get(LocalizationKeys.MapDeleteButton), DeleteButtonColor, 110f, 22f, () => DeleteMapRequested?.Invoke(mapId));
             }
         }
 

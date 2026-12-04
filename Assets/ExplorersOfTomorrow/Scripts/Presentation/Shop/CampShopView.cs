@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using ExplorersOfTomorrow.Application.Localization;
+using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Application.Services;
 using ExplorersOfTomorrow.Domain.Player;
 using TMPro;
@@ -27,12 +29,15 @@ namespace ExplorersOfTomorrow.Presentation.Shop
 
         private CampShopService _shopService;
         private PlayerProfileService _profileService;
+        private ILocalizationService _localization;
+        private IAudioService _audio;
         private Func<bool> _canOpenCheck;
         private bool _isBuilt;
 
         private GameObject _canvasRoot;
         private TextMeshProUGUI _triggerLabel;
         private GameObject _modalRoot;
+        private TextMeshProUGUI _titleLabel;
         private TextMeshProUGUI _balanceLabel;
         private RectTransform _itemsContainer;
         private TextMeshProUGUI _statusLabel;
@@ -65,6 +70,11 @@ namespace ExplorersOfTomorrow.Presentation.Shop
 
         private void OnDestroy()
         {
+            if (_localization != null)
+            {
+                _localization.LanguageChanged -= HandleLanguageChanged;
+            }
+
             if (_canvasRoot != null)
             {
                 Destroy(_canvasRoot);
@@ -74,17 +84,34 @@ namespace ExplorersOfTomorrow.Presentation.Shop
         public void Initialize(
             CampShopService shopService,
             PlayerProfileService profileService,
-            Func<bool> canOpenCheck = null)
+            Func<bool> canOpenCheck = null,
+            ILocalizationService localization = null,
+            IAudioService audio = null)
         {
+            if (_localization != null)
+            {
+                _localization.LanguageChanged -= HandleLanguageChanged;
+            }
+
             _shopService = shopService;
             _profileService = profileService;
             _canOpenCheck = canOpenCheck;
+            _localization = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            _audio = audio;
+
+            _localization.LanguageChanged += HandleLanguageChanged;
 
             if (!_isBuilt)
             {
                 BuildUi();
             }
 
+            Refresh();
+        }
+
+        private void HandleLanguageChanged(LanguageCode _)
+        {
+            _state.ClearStatus();
             Refresh();
         }
 
@@ -131,13 +158,14 @@ namespace ExplorersOfTomorrow.Presentation.Shop
                 return;
             }
 
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             int balance = _profileService != null && _profileService.Player != null
                 ? _profileService.Player.Inventory.GemsBalance
                 : 0;
 
             if (_triggerLabel != null)
             {
-                _triggerLabel.text = CampShopViewState.FormatTriggerLabel(balance);
+                _triggerLabel.text = CampShopViewState.FormatTriggerLabel(balance, loc);
             }
 
             if (_modalRoot != null)
@@ -150,9 +178,14 @@ namespace ExplorersOfTomorrow.Presentation.Shop
                 return;
             }
 
+            if (_titleLabel != null)
+            {
+                _titleLabel.text = loc.Get(LocalizationKeys.ShopTitle);
+            }
+
             if (_balanceLabel != null)
             {
-                _balanceLabel.text = CampShopViewState.FormatBalanceLabel(balance);
+                _balanceLabel.text = CampShopViewState.FormatBalanceLabel(balance, loc);
             }
 
             if (_statusLabel != null)
@@ -173,15 +206,20 @@ namespace ExplorersOfTomorrow.Presentation.Shop
                 return;
             }
 
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             PurchaseUpgradeOutcome outcome = _shopService.TryPurchase(type);
             if (outcome.Succeeded)
             {
-                _state.SetStatus($"Melhoria adquirida! N\u00edvel {outcome.NewLevel} (-{outcome.GemsSpent} gemas).", isError: false);
+                _audio?.PlaySfx(AudioCueIds.UpgradePurchase);
+                _state.SetStatus(
+                    loc.Format(LocalizationKeys.ShopPurchaseSuccessFormat, outcome.NewLevel, outcome.GemsSpent),
+                    isError: false);
                 Refresh();
                 UpgradePurchased?.Invoke(outcome);
             }
             else
             {
+                _audio?.PlaySfx(AudioCueIds.Error);
                 _state.SetStatus(outcome.FailureReason, isError: true);
                 Refresh();
             }
@@ -225,7 +263,11 @@ namespace ExplorersOfTomorrow.Presentation.Shop
 
             Button button = go.AddComponent<Button>();
             button.targetGraphic = bg;
-            button.onClick.AddListener(Toggle);
+            button.onClick.AddListener(() =>
+            {
+                _audio?.PlaySfx(AudioCueIds.UiClick);
+                Toggle();
+            });
 
             _triggerLabel = CreateTmp("Label", go.transform, "Loja (0)", 26f, TextAlignmentOptions.Center, Color.white);
             StretchFull(_triggerLabel.rectTransform, 10f, 6f);
@@ -293,8 +335,8 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = true;
 
-            TextMeshProUGUI title = CreateTmp("Title", row, "Loja do Acampamento", 34f, TextAlignmentOptions.MidlineLeft, Color.white);
-            LayoutElement titleLayout = title.gameObject.AddComponent<LayoutElement>();
+            _titleLabel = CreateTmp("Title", row, "Loja do Acampamento", 34f, TextAlignmentOptions.MidlineLeft, Color.white);
+            LayoutElement titleLayout = _titleLabel.gameObject.AddComponent<LayoutElement>();
             titleLayout.flexibleWidth = 1f;
 
             _balanceLabel = CreateTmp(
@@ -307,7 +349,11 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             LayoutElement balLayout = _balanceLabel.gameObject.AddComponent<LayoutElement>();
             balLayout.preferredWidth = 190f;
 
-            CreateActionButton(row, "CloseButton", "X", DangerColor, 64f, 28f, Close);
+            CreateActionButton(row, "CloseButton", "X", DangerColor, 64f, 28f, () =>
+            {
+                _audio?.PlaySfx(AudioCueIds.UiClick);
+                Close();
+            });
         }
 
         private void RefreshItems()
@@ -376,13 +422,14 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             topLayout.childForceExpandWidth = false;
             topLayout.childForceExpandHeight = true;
 
+            ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             TextMeshProUGUI nameTmp = CreateTmp("Name", topLine, item.Definition.Name, 28f, TextAlignmentOptions.MidlineLeft, Color.white);
             nameTmp.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
             TextMeshProUGUI levelTmp = CreateTmp(
                 "Level",
                 topLine,
-                CampShopViewState.FormatLevelLabel(item),
+                CampShopViewState.FormatLevelLabel(item, loc),
                 22f,
                 TextAlignmentOptions.MidlineRight,
                 new Color(0.94f, 0.84f, 0.54f, 1f));
@@ -413,7 +460,7 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             Button buyButton = CreateActionButton(
                 rowGo.transform,
                 "BuyButton",
-                CampShopViewState.FormatBuyButtonLabel(item),
+                CampShopViewState.FormatBuyButtonLabel(item, loc),
                 buyColor,
                 190f,
                 22f,

@@ -3101,3 +3101,411 @@ Memory consumption went from 137.1 MB to 133.6 MB.
 Total: 9.905900 ms (FindLiveObjects: 0.666700 ms CreateObjectMapping: 0.880500 ms MarkObjects: 5.867500 ms  DeleteObjects: 2.489900 ms)
 
 Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Prepare
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+- Loaded All Assemblies, in  0.961 seconds
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Refreshing native plugins compatible for Editor in 1.84 ms, found 3 plugins.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.112 seconds
+Domain Reload Profiling: 2075ms
+	BeginReloadAssembly (289ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (25ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (66ms)
+	RebuildCommonClasses (72ms)
+	RebuildNativeTypeToScriptingClass (21ms)
+	initialDomainReloadingComplete (34ms)
+	LoadAllAssembliesAndSetupDomain (545ms)
+		LoadAssemblies (427ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (244ms)
+			TypeCache.Refresh (14ms)
+				TypeCache.ScanAssembly (2ms)
+			BuildScriptInfoCaches (215ms)
+			ResolveRequiredComponents (11ms)
+	FinalizeReload (1112ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (899ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (16ms)
+			SetLoadedEditorAssemblies (6ms)
+			BeforeProcessingInitializeOnLoad (284ms)
+			ProcessInitializeOnLoadAttributes (460ms)
+			ProcessInitializeOnLoadMethodAttributes (128ms)
+			AfterProcessingInitializeOnLoad (4ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (24ms)
+Refreshing native plugins compatible for Editor in 1.16 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 16 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5005 unused Assets / (3.8 MB). Loaded Objects now: 5959.
+Memory consumption went from 137.1 MB to 133.3 MB.
+Total: 10.632500 ms (FindLiveObjects: 0.744200 ms CreateObjectMapping: 1.065700 ms MarkObjects: 6.574800 ms  DeleteObjects: 2.246900 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time since last request: 176289.135665 seconds.
+  path: Assets/ExplorersOfTomorrow/Scenes/Loader.unity
+  artifactKey: Guid(ebb596e962ee56846ad80088cc240aeb) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Scenes/Loader.unity using Guid(ebb596e962ee56846ad80088cc240aeb) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '75eec730caddcc1b0de97bf44a8a01fa') in 0.4123458 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Prepare
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+- Loaded All Assemblies, in  1.034 seconds
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Refreshing native plugins compatible for Editor in 0.80 ms, found 3 plugins.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.031 seconds
+Domain Reload Profiling: 2067ms
+	BeginReloadAssembly (282ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (23ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (73ms)
+	RebuildCommonClasses (45ms)
+	RebuildNativeTypeToScriptingClass (20ms)
+	initialDomainReloadingComplete (33ms)
+	LoadAllAssembliesAndSetupDomain (656ms)
+		LoadAssemblies (444ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (330ms)
+			TypeCache.Refresh (12ms)
+				TypeCache.ScanAssembly (0ms)
+			BuildScriptInfoCaches (296ms)
+			ResolveRequiredComponents (17ms)
+	FinalizeReload (1032ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (835ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (15ms)
+			SetLoadedEditorAssemblies (6ms)
+			BeforeProcessingInitializeOnLoad (250ms)
+			ProcessInitializeOnLoadAttributes (456ms)
+			ProcessInitializeOnLoadMethodAttributes (105ms)
+			AfterProcessingInitializeOnLoad (4ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (22ms)
+Refreshing native plugins compatible for Editor in 1.21 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 16 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5005 unused Assets / (3.6 MB). Loaded Objects now: 5962.
+Memory consumption went from 137.2 MB to 133.6 MB.
+Total: 17.146700 ms (FindLiveObjects: 0.756800 ms CreateObjectMapping: 1.069000 ms MarkObjects: 13.042600 ms  DeleteObjects: 2.277200 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Prepare
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+- Loaded All Assemblies, in  1.542 seconds
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Refreshing native plugins compatible for Editor in 1.16 ms, found 3 plugins.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Scripts/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Presentation' already exists (Assets/ExplorersOfTomorrow/Code/Presentation/ExplorersOfTomorrow.Presentation.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Code/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Infrastructure' already exists (Assets/ExplorersOfTomorrow/Scripts/Infrastructure/ExplorersOfTomorrow.Infrastructure.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Scripts/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Application' already exists (Assets/ExplorersOfTomorrow/Code/Application/ExplorersOfTomorrow.Application.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Scripts/Domain/ExplorersOfTomorrow.Domain.asmdef)
+Assembly with name 'ExplorersOfTomorrow.Domain' already exists (Assets/ExplorersOfTomorrow/Code/Domain/ExplorersOfTomorrow.Domain.asmdef)
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.427 seconds
+Domain Reload Profiling: 2977ms
+	BeginReloadAssembly (544ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (73ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (1ms)
+		CreateAndSetChildDomain (186ms)
+	RebuildCommonClasses (50ms)
+	RebuildNativeTypeToScriptingClass (18ms)
+	initialDomainReloadingComplete (35ms)
+	LoadAllAssembliesAndSetupDomain (903ms)
+		LoadAssemblies (789ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (270ms)
+			TypeCache.Refresh (11ms)
+				TypeCache.ScanAssembly (0ms)
+			BuildScriptInfoCaches (234ms)
+			ResolveRequiredComponents (18ms)
+	FinalizeReload (1427ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1173ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (18ms)
+			SetLoadedEditorAssemblies (9ms)
+			BeforeProcessingInitializeOnLoad (314ms)
+			ProcessInitializeOnLoadAttributes (523ms)
+			ProcessInitializeOnLoadMethodAttributes (287ms)
+			AfterProcessingInitializeOnLoad (21ms)
+			EditorAssembliesLoaded (1ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (45ms)
+Refreshing native plugins compatible for Editor in 1.05 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 17 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5006 unused Assets / (7.8 MB). Loaded Objects now: 5965.
+Memory consumption went from 137.7 MB to 129.9 MB.
+Total: 20.208400 ms (FindLiveObjects: 0.716900 ms CreateObjectMapping: 1.581100 ms MarkObjects: 6.945600 ms  DeleteObjects: 10.963300 ms)
+
+Prepare: number of updated asset objects reloaded= 14
+========================================================================
+Received Import Request.
+  Time since last request: 13760.554444 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/Arrow.png
+  artifactKey: Guid(d8b90396730f674499b029b0d82a893e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/Arrow.png using Guid(d8b90396730f674499b029b0d82a893e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '5868a706e0b0f3276879d9be5346584b') in 0.1670573 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.939976 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/botaofechar.png
+  artifactKey: Guid(a6d1145a120b365428a39a8082ddc5fc) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/botaofechar.png using Guid(a6d1145a120b365428a39a8082ddc5fc) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '8b0a4587c5f177e134ec4bfd56843612') in 0.0297141 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/MovementControllerBackground.png
+  artifactKey: Guid(763c9bf6ea2c20646b0bf1dc21962c90) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/MovementControllerBackground.png using Guid(763c9bf6ea2c20646b0bf1dc21962c90) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '87ef2576ec18c2d3d33a147f4a73a34f') in 0.0258976 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/button_1.png
+  artifactKey: Guid(c453ee5645164194e8e516dc8e865e19) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/button_1.png using Guid(c453ee5645164194e8e516dc8e865e19) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '5da812bf1e27361a35408c9050d37c04') in 0.0454676 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/fundo_joy.png
+  artifactKey: Guid(87a5a30a27c59434cbf4b55070bf6b1f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/fundo_joy.png using Guid(87a5a30a27c59434cbf4b55070bf6b1f) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'c7f63e6697a1409e3e645100b8a4df59') in 0.0339962 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/MovementHandleButton.png
+  artifactKey: Guid(3f0a628b3f643fd47b65e7b0d661662f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/MovementHandleButton.png using Guid(3f0a628b3f643fd47b65e7b0d661662f) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'b9bb9c65f275fceb9d24956b4269fa8b') in 0.0162893 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/joy.png
+  artifactKey: Guid(6a1a227947a70654683d58a7778f3174) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/joy.png using Guid(6a1a227947a70654683d58a7778f3174) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'd7f415def4d4bce6b9b990f1baa0b695') in 0.043359 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/destaque_mapa.png
+  artifactKey: Guid(da0f125c2066e2045a288189d7c9c171) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/destaque_mapa.png using Guid(da0f125c2066e2045a288189d7c9c171) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '11b53db6f9c011a50b4d63a995d2fc95') in 0.0162538 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/modal.png
+  artifactKey: Guid(15c01b2e26801584da2271bf2ec744ca) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/modal.png using Guid(15c01b2e26801584da2271bf2ec744ca) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '34a10b3d7857fecd51792a61e5d27c83') in 0.0275615 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/HandButton.png
+  artifactKey: Guid(852ec5fdac589a047b941a7d7462549e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/HandButton.png using Guid(852ec5fdac589a047b941a7d7462549e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '64a7c132d37b26c6f9c143a3f6d80b31') in 0.0243475 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/button.png
+  artifactKey: Guid(930ae6306a62f2643a861abdf444a243) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/button.png using Guid(930ae6306a62f2643a861abdf444a243) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'cd282331f3801ac10651e2a87d458796') in 0.0201596 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/5_Hud/logo.png
+  artifactKey: Guid(364f25b345eedfd4194c379b90a15d2a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/5_Hud/logo.png using Guid(364f25b345eedfd4194c379b90a15d2a) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'c5c70a4a621eefb2c8cfe5264f74c1db') in 0.0271909 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 5.826259 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/6_Home/arbusto_0.png
+  artifactKey: Guid(dd1205cad13425146b9ede572b0503e3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/6_Home/arbusto_0.png using Guid(dd1205cad13425146b9ede572b0503e3) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '42c33ebe00cc644063640889151f7897') in 0.0341201 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/6_Home/montanha.png
+  artifactKey: Guid(058c6098f0a8cd44f8fdfd0de4ef0dcb) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/6_Home/montanha.png using Guid(058c6098f0a8cd44f8fdfd0de4ef0dcb) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '89b853a846b08fb706c1c265931581ba') in 0.0495564 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/6_Home/nuvens.png
+  artifactKey: Guid(cb479a2a21719a4429e1a550b4ba22b7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/6_Home/nuvens.png using Guid(cb479a2a21719a4429e1a550b4ba22b7) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '3f89dfaf461fc9dbb6e77af39f755d00') in 0.0260435 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.806516 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/9_Refs/tiles_packed.png
+  artifactKey: Guid(e307998afd2f8d746b9a5732c95d88a1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/9_Refs/tiles_packed.png using Guid(e307998afd2f8d746b9a5732c95d88a1) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'c01bf45dfab93115bafce3660de4007b') in 0.5535702 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 176
+
+========================================================================
+Received Import Request.
+  Time since last request: 208.458374 seconds.
+  path: Assets/ExplorersOfTomorrow/Sprites/Circle.png
+  artifactKey: Guid(ce9a0869d00f2b3479bd095d54893880) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/ExplorersOfTomorrow/Sprites/Circle.png using Guid(ce9a0869d00f2b3479bd095d54893880) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '2f57b3c8fee5182bc7d335ddbae779f8') in 0.0191005 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+

@@ -1,9 +1,11 @@
 using DG.Tweening;
 using ExplorersOfTomorrow.Application.Ports;
+using ExplorersOfTomorrow.Infrastructure.Audio;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
 using ExplorersOfTomorrow.Infrastructure.Persistence;
 using ExplorersOfTomorrow.Presentation.Journal;
+using ExplorersOfTomorrow.Presentation.Settings;
 using ExplorersOfTomorrow.Presentation.Shop;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,7 +13,7 @@ using UnityEngine.UI;
 namespace ExplorersOfTomorrow.Presentation.Navigation
 {
     /// <summary>
-    /// Controls the Map Selection screen intro sequence, multi-map list UI, and transitions to gameplay or the map editor.
+    /// Controls the Map Selection screen intro sequence, multi-map list UI, journal, shop, settings, and scene transitions.
     /// </summary>
     public class MapSelectionView : MonoBehaviour
     {
@@ -21,16 +23,19 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         [SerializeField] private Button _createMapButton = null;
         [SerializeField] private ArtifactCatalogSO _artifactCatalog = null;
         [SerializeField] private CampaignMapCatalogSO _campaignMaps = null;
+        [SerializeField] private AudioBankSO _audioBank = null;
 
         private bool _isTransitioning;
         private GameCompositionRoot _root;
         private FieldJournalView _journalView;
         private MapListPanelView _mapListView;
         private CampShopView _campShopView;
+        private SettingsModalView _settingsView;
 
         private void Start()
         {
-            _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps);
+            _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps, _audioBank);
+            _root.Audio.PlayMusic(AudioCueIds.MusicMenu);
 
             _journalView = GetComponent<FieldJournalView>();
             if (_journalView == null)
@@ -44,17 +49,33 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 _campShopView = gameObject.AddComponent<CampShopView>();
             }
 
+            _settingsView = GetComponent<SettingsModalView>();
+            if (_settingsView == null)
+            {
+                _settingsView = gameObject.AddComponent<SettingsModalView>();
+            }
+
             _journalView.Initialize(
                 _root.Journal,
                 _root.ArtifactVisuals,
                 null,
                 FieldJournalView.JournalTriggerPlacement.TopRight,
-                () => !_isTransitioning && (_campShopView == null || !_campShopView.IsOpen));
+                () => !_isTransitioning && !IsOtherModalOpen(_journalView),
+                _root.Localization,
+                _root.Audio);
 
             _campShopView.Initialize(
                 _root.CampShop,
                 _root.PlayerProfile,
-                () => !_isTransitioning && (_journalView == null || !_journalView.IsOpen));
+                () => !_isTransitioning && !IsOtherModalOpen(_campShopView),
+                _root.Localization,
+                _root.Audio);
+
+            _settingsView.Initialize(
+                _root.Settings,
+                _root.Localization,
+                _root.Audio,
+                () => !_isTransitioning && !IsOtherModalOpen(_settingsView));
 
             _mapListView = GetComponent<MapListPanelView>();
             if (_mapListView == null)
@@ -65,7 +86,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             _mapListView.SelectedMapChanged += HandleSelectedMapChanged;
             _mapListView.EditMapRequested += HandleEditMapRequested;
             _mapListView.DeleteMapRequested += HandleDeleteMapRequested;
-            _mapListView.Initialize(_root.MapSelection, _root.SelectedMapId);
+            _mapListView.Initialize(_root.MapSelection, _root.SelectedMapId, _root.Localization, _root.Audio);
             _root.SelectedMapId = _mapListView.SelectedMapId;
 
             if (button != null)
@@ -137,6 +158,14 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             }
         }
 
+        private bool IsOtherModalOpen(MonoBehaviour caller)
+        {
+            bool journalOpen = _journalView != null && _journalView != caller && _journalView.IsOpen;
+            bool shopOpen = _campShopView != null && _campShopView != caller && _campShopView.IsOpen;
+            bool settingsOpen = _settingsView != null && _settingsView != caller && _settingsView.IsOpen;
+            return journalOpen || shopOpen || settingsOpen;
+        }
+
         private void HandleSelectedMapChanged(string mapId)
         {
             if (_root != null)
@@ -154,6 +183,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 return;
             }
 
+            _root.Audio.PlaySfx(AudioCueIds.UiClick);
             _root.SelectedMapId = mapId;
             _root.LoadSelectedMapInEditorOnOpen = true;
             TransitionToScene(SceneId.CreateMap);
@@ -166,6 +196,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 return;
             }
 
+            _root.Audio.PlaySfx(AudioCueIds.UiClick);
             if (_root.MapSelection.DeleteCustomMap(mapId) && _mapListView != null)
             {
                 _mapListView.Refresh();
@@ -186,6 +217,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 return;
             }
 
+            _root.Audio.PlaySfx(AudioCueIds.UiClick);
             TransitionToScene(SceneId.GamePlay);
         }
 
@@ -193,6 +225,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         {
             if (_root != null)
             {
+                _root.Audio.PlaySfx(AudioCueIds.UiClick);
                 _root.LoadSelectedMapInEditorOnOpen = false;
             }
 
@@ -226,6 +259,11 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             if (_campShopView != null)
             {
                 _campShopView.Close();
+            }
+
+            if (_settingsView != null)
+            {
+                _settingsView.Close();
             }
 
             if (_mapListView != null)

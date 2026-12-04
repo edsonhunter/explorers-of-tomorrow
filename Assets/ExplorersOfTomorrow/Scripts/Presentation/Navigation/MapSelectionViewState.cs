@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Application.Services;
 
 namespace ExplorersOfTomorrow.Presentation.Navigation
 {
     /// <summary>
-    /// Pure C# presentation model managing map list filtering, selection reconciliation, and label formatting.
+    /// Pure C# presentation model managing map list filtering, selection reconciliation, and localized formatting.
     /// </summary>
     public sealed class MapSelectionViewState
     {
@@ -90,21 +91,25 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             return visible[0];
         }
 
-        public static string GetFilterLabel(MapListFilter filter)
+        public static string GetFilterLabel(MapListFilter filter, ILocalizationService localization = null)
         {
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             switch (filter)
             {
                 case MapListFilter.Campaign:
-                    return "Campanha";
+                    return loc.Get(LocalizationKeys.MapFilterCampaign);
                 case MapListFilter.Custom:
-                    return "Meus Mapas";
+                    return loc.Get(LocalizationKeys.MapFilterCustom);
                 default:
-                    return "Todos";
+                    return loc.Get(LocalizationKeys.MapFilterAll);
             }
         }
 
-        public static string FormatCampaignProgress(IReadOnlyList<MapCatalogEntry> allMaps)
+        public static string FormatCampaignProgress(
+            IReadOnlyList<MapCatalogEntry> allMaps,
+            ILocalizationService localization = null)
         {
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             int total = 0;
             int completed = 0;
             if (allMaps != null)
@@ -125,37 +130,45 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 }
             }
 
-            return $"Campanha: {completed}/{total}";
+            return loc.Format(LocalizationKeys.MapCampaignProgressFormat, completed, total);
         }
 
-        public static string FormatMapMeta(MapCatalogEntry entry)
+        public static string FormatMapMeta(MapCatalogEntry entry, ILocalizationService localization = null)
         {
             if (entry == null)
             {
                 return string.Empty;
             }
 
-            string prizeNoun = entry.PrizeCount == 1 ? "tesouro" : "tesouros";
-            return $"{entry.Width}x{entry.Height} \u2022 {entry.PrizeCount} {prizeNoun}";
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            string prizeNoun = entry.PrizeCount == 1
+                ? loc.Get(LocalizationKeys.MapPrizeSingular)
+                : loc.Get(LocalizationKeys.MapPrizePlural);
+            return loc.Format(LocalizationKeys.MapMetaFormat, entry.Width, entry.Height, entry.PrizeCount, prizeNoun);
         }
 
-        public static string FormatMapBadge(MapCatalogEntry entry)
+        public static string FormatMapBadge(MapCatalogEntry entry, ILocalizationService localization = null)
         {
             if (entry == null)
             {
                 return string.Empty;
             }
 
-            string kind = entry.IsBuiltIn ? "Campanha" : "Custom";
-            return entry.IsCompleted ? $"{kind} \u2022 Conclu\u00eddo" : kind;
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            string kind = entry.IsBuiltIn
+                ? loc.Get(LocalizationKeys.MapKindCampaign)
+                : loc.Get(LocalizationKeys.MapKindCustom);
+            return entry.IsCompleted
+                ? loc.Format(LocalizationKeys.MapBadgeCompletedFormat, kind)
+                : kind;
         }
 
-        public static string FormatSelectedFooter(MapCatalogEntry selected)
+        public static string FormatSelectedFooter(MapCatalogEntry selected, ILocalizationService localization = null)
         {
+            ILocalizationService loc = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             return selected != null
-                ? $"Selecionado: {selected.DisplayName}"
-                : "Nenhum mapa dispon\u00edvel";
+                ? loc.Format(LocalizationKeys.MapSelectedFooterFormat, selected.DisplayName)
+                : loc.Get(LocalizationKeys.MapNoneAvailableFooter);
         }
     }
 }
-
