@@ -4,6 +4,7 @@ using ExplorersOfTomorrow.Infrastructure.Audio;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
 using ExplorersOfTomorrow.Infrastructure.Persistence;
+using ExplorersOfTomorrow.Presentation.Common;
 using ExplorersOfTomorrow.Presentation.Settings;
 using UnityEngine;
 using UnityEngine.UI;
@@ -25,6 +26,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         [SerializeField] private ArtifactCatalogSO _artifactCatalog = null;
         [SerializeField] private CampaignMapCatalogSO _campaignMaps = null;
         [SerializeField] private AudioBankSO _audioBank = null;
+        [SerializeField] private UiThemeSO _uiTheme = null;
 
         private bool _isTransitioning;
         private GameCompositionRoot _root;
@@ -35,13 +37,15 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps, _audioBank);
             _root.Audio.PlayMusic(AudioCueIds.MusicMenu);
 
+            UiThemeSO theme = UiThemeRegistry.Resolve(_uiTheme);
+
             _settingsView = GetComponent<SettingsModalView>();
             if (_settingsView == null)
             {
                 _settingsView = gameObject.AddComponent<SettingsModalView>();
             }
 
-            _settingsView.Initialize(_root.Settings, _root.Localization, _root.Audio, () => !_isTransitioning);
+            _settingsView.Initialize(_root.Settings, _root.Localization, _root.Audio, () => !_isTransitioning, theme);
 
             if (button != null)
             {

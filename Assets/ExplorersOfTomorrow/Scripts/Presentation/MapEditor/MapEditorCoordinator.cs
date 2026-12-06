@@ -41,6 +41,9 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
         [SerializeField]
         private AudioBankSO _audioBank = null;
 
+        [SerializeField]
+        private UiThemeSO _uiTheme = null;
+
         private readonly Dictionary<GridCoord, MapEditorTileView> _tileViews =
             new Dictionary<GridCoord, MapEditorTileView>();
 
@@ -54,6 +57,7 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps, _audioBank);
             _session = _root.MapEditor;
             _palette = new MapEditorPaletteState();
+            UiThemeSO theme = UiThemeRegistry.Resolve(_uiTheme);
 
             bool shouldLoadSelected = _root.LoadSelectedMapInEditorOnOpen;
             _root.LoadSelectedMapInEditorOnOpen = false;
@@ -81,7 +85,7 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
                 _toolbar = gameObject.AddComponent<MapEditorToolbarView>();
             }
 
-            _toolbar.BuildToolbar(_session.MapId);
+            _toolbar.BuildToolbar(_session.MapId, theme);
             SubscribeToolbar();
 
             RebuildGridViews();

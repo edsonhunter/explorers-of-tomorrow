@@ -2,6 +2,7 @@ using System;
 using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Application.Services;
+using ExplorersOfTomorrow.Presentation.Common;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,6 +28,7 @@ namespace ExplorersOfTomorrow.Presentation.Settings
         private ILocalizationService _localization;
         private IAudioService _audio;
         private Func<bool> _canOpenCheck;
+        private UiThemeSO _theme;
         private bool _isBuilt;
 
         private GameObject _canvasRoot;
@@ -76,7 +78,8 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             UserSettingsService settingsService,
             ILocalizationService localization,
             IAudioService audio = null,
-            Func<bool> canOpenCheck = null)
+            Func<bool> canOpenCheck = null,
+            UiThemeSO uiTheme = null)
         {
             if (_localization != null)
             {
@@ -87,6 +90,7 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             _localization = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             _audio = audio;
             _canOpenCheck = canOpenCheck;
+            _theme = UiThemeRegistry.Resolve(uiTheme);
 
             _localization.LanguageChanged += HandleLanguageChanged;
 
@@ -184,7 +188,19 @@ namespace ExplorersOfTomorrow.Presentation.Settings
 
             if (_muteButtonImage != null)
             {
-                _muteButtonImage.color = isMuted ? DangerColor : ActiveGreenColor;
+                if (_theme != null)
+                {
+                    Color tint = isMuted ? _theme.DangerTint : _theme.PositiveTint;
+                    UiStyleHelper.ApplySpriteOrFallback(
+                        _muteButtonImage,
+                        _theme.ButtonNeutralTintableSprite,
+                        tint,
+                        isMuted ? DangerColor : ActiveGreenColor);
+                }
+                else
+                {
+                    _muteButtonImage.color = isMuted ? DangerColor : ActiveGreenColor;
+                }
             }
 
             if (_sfxTitleLabel != null)
@@ -305,10 +321,15 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             rect.sizeDelta = new Vector2(180f, 58f);
 
             Image bg = go.AddComponent<Image>();
-            bg.color = TriggerBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                bg,
+                _theme != null ? _theme.ButtonSecondarySprite : null,
+                Color.white,
+                TriggerBgColor);
 
             Button button = go.AddComponent<Button>();
             button.targetGraphic = bg;
+            UiStyleHelper.ConfigureButtonTransitions(button);
             button.onClick.AddListener(() =>
             {
                 PlayUiClick();
@@ -327,7 +348,7 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             StretchFull(rootRect, 0f, 0f);
 
             Image backdropImg = _modalRoot.AddComponent<Image>();
-            backdropImg.color = BackdropColor;
+            backdropImg.color = _theme != null ? _theme.BackdropColor : BackdropColor;
             Button backdropBtn = _modalRoot.AddComponent<Button>();
             backdropBtn.targetGraphic = backdropImg;
             backdropBtn.transition = Selectable.Transition.None;
@@ -342,7 +363,11 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             cardRect.offsetMax = Vector2.zero;
 
             Image cardBg = cardGo.AddComponent<Image>();
-            cardBg.color = CardBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                cardBg,
+                _theme != null ? _theme.ModalPanelSprite : null,
+                _theme != null ? _theme.ModalTint : Color.white,
+                CardBgColor);
 
             VerticalLayoutGroup layout = cardGo.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(28, 28, 28, 28);
@@ -353,8 +378,24 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             layout.childForceExpandHeight = false;
 
             BuildHeaderRow(cardGo.transform);
-            BuildSingleActionRow(cardGo.transform, "LanguageRow", ActionColor, ToggleLanguage, out _languageTitleLabel, out _languageButtonLabel);
-            Image muteImg = BuildSingleActionRow(cardGo.transform, "MuteRow", ActiveGreenColor, ToggleMute, out _muteTitleLabel, out _muteButtonLabel);
+            BuildSingleActionRow(
+                cardGo.transform,
+                "LanguageRow",
+                _theme != null ? _theme.ButtonSecondarySprite : null,
+                Color.white,
+                ActionColor,
+                ToggleLanguage,
+                out _languageTitleLabel,
+                out _languageButtonLabel);
+            Image muteImg = BuildSingleActionRow(
+                cardGo.transform,
+                "MuteRow",
+                _theme != null ? _theme.ButtonNeutralTintableSprite : null,
+                _theme != null ? _theme.PositiveTint : Color.white,
+                ActiveGreenColor,
+                ToggleMute,
+                out _muteTitleLabel,
+                out _muteButtonLabel);
             _muteButtonImage = muteImg;
             BuildVolumeRow(cardGo.transform, "SfxRow", () => StepSfxVolume(-10), () => StepSfxVolume(10), out _sfxTitleLabel, out _sfxValueLabel);
             BuildVolumeRow(cardGo.transform, "MusicRow", () => StepMusicVolume(-10), () => StepMusicVolume(10), out _musicTitleLabel, out _musicValueLabel);
@@ -373,34 +414,38 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = true;
 
-            _titleLabel = CreateTmp("Title", row, "Configura\u00e7\u00f5es", 34f, TextAlignmentOptions.MidlineLeft, Color.white);
+            Color titleColor = _theme != null ? _theme.TextOnDark : Color.white;
+            _titleLabel = CreateTmp("Title", row, "Configura\u00e7\u00f5es", 34f, TextAlignmentOptions.MidlineLeft, titleColor);
             _titleLabel.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
-            CreateActionButton(row, "CloseButton", "X", DangerColor, 64f, 28f, () =>
+            UiStyleHelper.CreateCloseButton(row, _theme, DangerColor, 64f, 28f, () =>
             {
                 PlayUiClick();
                 Close();
             });
         }
 
-        private static Image BuildSingleActionRow(
+        private Image BuildSingleActionRow(
             Transform parent,
             string name,
-            Color buttonColor,
+            Sprite buttonSprite,
+            Color spriteTint,
+            Color fallbackColor,
             Action onClick,
             out TextMeshProUGUI titleLabel,
             out TextMeshProUGUI buttonLabel)
         {
             RectTransform row = CreateRowContainer(name, parent);
-            titleLabel = CreateTmp("RowTitle", row, string.Empty, 26f, TextAlignmentOptions.MidlineLeft, Color.white);
+            Color rowTitleColor = _theme != null ? _theme.TextOnLight : Color.white;
+            titleLabel = CreateTmp("RowTitle", row, string.Empty, 26f, TextAlignmentOptions.MidlineLeft, rowTitleColor);
             titleLabel.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
-            Button btn = CreateActionButton(row, "ActionButton", string.Empty, buttonColor, 240f, 24f, onClick);
+            Button btn = CreateActionButton(row, "ActionButton", string.Empty, buttonSprite, spriteTint, fallbackColor, 240f, 24f, onClick);
             buttonLabel = btn.GetComponentInChildren<TextMeshProUGUI>();
             return btn.GetComponent<Image>();
         }
 
-        private static void BuildVolumeRow(
+        private void BuildVolumeRow(
             Transform parent,
             string name,
             Action onDecrease,
@@ -409,20 +454,27 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             out TextMeshProUGUI valueLabel)
         {
             RectTransform row = CreateRowContainer(name, parent);
-            titleLabel = CreateTmp("RowTitle", row, string.Empty, 26f, TextAlignmentOptions.MidlineLeft, Color.white);
+            Color rowTitleColor = _theme != null ? _theme.TextOnLight : Color.white;
+            titleLabel = CreateTmp("RowTitle", row, string.Empty, 26f, TextAlignmentOptions.MidlineLeft, rowTitleColor);
             titleLabel.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
-            CreateActionButton(row, "MinusButton", "-", ActionColor, 64f, 28f, onDecrease);
-            valueLabel = CreateTmp("VolumeValue", row, "100%", 26f, TextAlignmentOptions.Center, new Color(0.95f, 0.85f, 0.45f, 1f));
+            Sprite sqSprite = _theme != null ? _theme.ButtonSquareSecondarySprite : null;
+            CreateActionButton(row, "MinusButton", "-", sqSprite, Color.white, ActionColor, 64f, 28f, onDecrease);
+            Color valColor = _theme != null ? _theme.TextOnLight : new Color(0.95f, 0.85f, 0.45f, 1f);
+            valueLabel = CreateTmp("VolumeValue", row, "100%", 26f, TextAlignmentOptions.Center, valColor);
             valueLabel.gameObject.AddComponent<LayoutElement>().preferredWidth = 100f;
-            CreateActionButton(row, "PlusButton", "+", ActionColor, 64f, 28f, onIncrease);
+            CreateActionButton(row, "PlusButton", "+", sqSprite, Color.white, ActionColor, 64f, 28f, onIncrease);
         }
 
-        private static RectTransform CreateRowContainer(string name, Transform parent)
+        private RectTransform CreateRowContainer(string name, Transform parent)
         {
             RectTransform row = CreateLayoutContainer(name, parent, 84f);
             Image bg = row.gameObject.AddComponent<Image>();
-            bg.color = RowBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                bg,
+                _theme != null ? _theme.CardNormalSprite : null,
+                Color.white,
+                RowBgColor);
 
             HorizontalLayoutGroup layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
             layout.padding = new RectOffset(20, 20, 12, 12);
@@ -446,11 +498,13 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             return rect;
         }
 
-        private static Button CreateActionButton(
+        private Button CreateActionButton(
             Transform parent,
             string name,
             string label,
-            Color bgColor,
+            Sprite sprite,
+            Color spriteTint,
+            Color fallbackColor,
             float preferredWidth,
             float fontSize,
             Action onClick)
@@ -463,10 +517,11 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             layout.minWidth = preferredWidth;
 
             Image bg = go.AddComponent<Image>();
-            bg.color = bgColor;
+            UiStyleHelper.ApplySpriteOrFallback(bg, sprite, spriteTint, fallbackColor);
 
             Button button = go.AddComponent<Button>();
             button.targetGraphic = bg;
+            UiStyleHelper.ConfigureButtonTransitions(button);
             button.onClick.AddListener(() => onClick?.Invoke());
 
             TextMeshProUGUI tmp = CreateTmp("Label", go.transform, label, fontSize, TextAlignmentOptions.Center, Color.white);
@@ -474,7 +529,7 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             return button;
         }
 
-        private static TextMeshProUGUI CreateTmp(
+        private TextMeshProUGUI CreateTmp(
             string name,
             Transform parent,
             string text,
@@ -485,10 +540,7 @@ namespace ExplorersOfTomorrow.Presentation.Settings
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
             TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
-            if (TMP_Settings.defaultFontAsset != null)
-            {
-                tmp.font = TMP_Settings.defaultFontAsset;
-            }
+            UiStyleHelper.ApplyFont(tmp, _theme);
 
             tmp.text = text ?? string.Empty;
             tmp.fontSize = fontSize;

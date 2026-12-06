@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ExplorersOfTomorrow.Domain.Board;
+using ExplorersOfTomorrow.Presentation.Common;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,7 +20,9 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
         private static readonly Color DangerButtonColor = new Color(0.58f, 0.22f, 0.22f, 0.95f);
 
         private readonly Dictionary<TileType, Image> _tileToolBackgrounds = new Dictionary<TileType, Image>();
+        private readonly Dictionary<TileType, TextMeshProUGUI> _tileToolLabels = new Dictionary<TileType, TextMeshProUGUI>();
         private Image _spawnToolBackground;
+        private TextMeshProUGUI _spawnToolLabel;
         private Button _artifactButton;
         private TextMeshProUGUI _artifactButtonLabel;
         private Button _undoButton;
@@ -27,6 +30,7 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
         private TMP_InputField _mapNameInput;
         private TextMeshProUGUI _statusLabel;
         private GameObject _canvasRoot;
+        private UiThemeSO _theme;
         private bool _isBuilt;
 
         public bool IsTypingMapName => _mapNameInput != null && _mapNameInput.isFocused;
@@ -56,8 +60,10 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             }
         }
 
-        public void BuildToolbar(string initialMapName)
+        public void BuildToolbar(string initialMapName, UiThemeSO uiTheme = null)
         {
+            _theme = UiThemeRegistry.Resolve(uiTheme);
+
             if (_isBuilt)
             {
                 SetMapName(initialMapName);
@@ -100,8 +106,8 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
 
             _statusLabel.text = message ?? string.Empty;
             _statusLabel.color = isError
-                ? new Color(1f, 0.48f, 0.48f, 1f)
-                : new Color(0.85f, 0.96f, 0.86f, 1f);
+                ? new Color(1f, 0.60f, 0.56f, 1f)
+                : new Color(0.68f, 0.96f, 0.72f, 1f);
         }
 
         public void RefreshState(MapEditorPaletteState palette, bool canUndo, bool canRedo)
@@ -111,13 +117,13 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
                 foreach (KeyValuePair<TileType, Image> pair in _tileToolBackgrounds)
                 {
                     bool selected = !palette.IsSpawnToolSelected && pair.Key == palette.SelectedTileType;
-                    pair.Value.color = selected ? ActiveButtonColor : InactiveButtonColor;
+                    ApplyToolButtonStyle(
+                        pair.Value,
+                        _tileToolLabels.TryGetValue(pair.Key, out TextMeshProUGUI label) ? label : null,
+                        selected);
                 }
 
-                if (_spawnToolBackground != null)
-                {
-                    _spawnToolBackground.color = palette.IsSpawnToolSelected ? ActiveButtonColor : InactiveButtonColor;
-                }
+                ApplyToolButtonStyle(_spawnToolBackground, _spawnToolLabel, palette.IsSpawnToolSelected);
 
                 if (_artifactButtonLabel != null)
                 {
@@ -141,9 +147,40 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             }
         }
 
+        private void ApplyToolButtonStyle(Image bg, TextMeshProUGUI label, bool selected)
+        {
+            if (bg != null)
+            {
+                if (_theme != null)
+                {
+                    UiStyleHelper.ApplySpriteOrFallback(
+                        bg,
+                        selected ? _theme.ButtonHighlightSprite : _theme.ButtonPrimarySprite,
+                        selected ? Color.white : _theme.TabInactiveTint,
+                        selected ? ActiveButtonColor : InactiveButtonColor);
+                }
+                else
+                {
+                    bg.color = selected ? ActiveButtonColor : InactiveButtonColor;
+                }
+            }
+
+            if (label != null)
+            {
+                label.color = _theme != null
+                    ? (selected ? _theme.TextOnLight : _theme.MutedTextOnDark)
+                    : Color.white;
+            }
+        }
+
         private void BuildTopBar(Transform parent, string initialMapName)
         {
-            RectTransform bar = CreatePanel("TopBar", parent, new Color(0.08f, 0.10f, 0.13f, 0.88f));
+            RectTransform bar = CreatePanel(
+                "TopBar",
+                parent,
+                _theme != null ? _theme.HudPillSprite : null,
+                _theme != null ? _theme.HudPillTint : Color.white,
+                new Color(0.08f, 0.10f, 0.13f, 0.88f));
             bar.anchorMin = new Vector2(0f, 1f);
             bar.anchorMax = new Vector2(1f, 1f);
             bar.pivot = new Vector2(0.5f, 1f);
@@ -159,24 +196,34 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = true;
 
-            CreateButton(bar, "Back", DangerButtonColor, 120f, () => BackRequested?.Invoke());
+            Sprite neutralBtn = _theme != null ? _theme.ButtonNeutralTintableSprite : null;
+            Sprite secondaryBtn = _theme != null ? _theme.ButtonSecondarySprite : null;
+            Color dangerTint = _theme != null ? _theme.DangerTint : DangerButtonColor;
+            Color positiveTint = _theme != null ? _theme.PositiveTint : PrimaryButtonColor;
+
+            CreateButton(bar, "Back", neutralBtn, dangerTint, DangerButtonColor, 120f, () => BackRequested?.Invoke());
 
             _mapNameInput = CreateInputField(bar, "Map ID...", initialMapName, 260f);
             _mapNameInput.onValueChanged.AddListener(HandleMapNameChanged);
 
             _statusLabel = CreateLabel(bar, "Ready", 480f, TextAlignmentOptions.Left);
 
-            _undoButton = CreateButton(bar, "Undo", ActionButtonColor, 110f, () => UndoRequested?.Invoke());
-            _redoButton = CreateButton(bar, "Redo", ActionButtonColor, 110f, () => RedoRequested?.Invoke());
-            CreateButton(bar, "Clear", DangerButtonColor, 110f, () => ClearRequested?.Invoke());
-            CreateButton(bar, "Load", ActionButtonColor, 110f, () => LoadRequested?.Invoke());
-            CreateButton(bar, "Save", PrimaryButtonColor, 120f, () => SaveRequested?.Invoke());
-            CreateButton(bar, "Play Test", PrimaryButtonColor, 150f, () => PlayTestRequested?.Invoke());
+            _undoButton = CreateButton(bar, "Undo", secondaryBtn, Color.white, ActionButtonColor, 110f, () => UndoRequested?.Invoke());
+            _redoButton = CreateButton(bar, "Redo", secondaryBtn, Color.white, ActionButtonColor, 110f, () => RedoRequested?.Invoke());
+            CreateButton(bar, "Clear", neutralBtn, dangerTint, DangerButtonColor, 110f, () => ClearRequested?.Invoke());
+            CreateButton(bar, "Load", secondaryBtn, Color.white, ActionButtonColor, 110f, () => LoadRequested?.Invoke());
+            CreateButton(bar, "Save", neutralBtn, positiveTint, PrimaryButtonColor, 120f, () => SaveRequested?.Invoke());
+            CreateButton(bar, "Play Test", neutralBtn, positiveTint, PrimaryButtonColor, 150f, () => PlayTestRequested?.Invoke());
         }
 
         private void BuildBottomBar(Transform parent)
         {
-            RectTransform bar = CreatePanel("BottomBar", parent, new Color(0.08f, 0.10f, 0.13f, 0.88f));
+            RectTransform bar = CreatePanel(
+                "BottomBar",
+                parent,
+                _theme != null ? _theme.HudPillSprite : null,
+                _theme != null ? _theme.HudPillTint : Color.white,
+                new Color(0.08f, 0.10f, 0.13f, 0.88f));
             bar.anchorMin = new Vector2(0f, 0f);
             bar.anchorMax = new Vector2(1f, 0f);
             bar.pivot = new Vector2(0.5f, 0f);
@@ -197,17 +244,40 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             CreateTileToolButton(bar, "Dig", TileType.Dig);
             CreateTileToolButton(bar, "Prize", TileType.Prize);
 
-            Button spawnBtn = CreateButton(bar, "Spawn", InactiveButtonColor, 150f, () => SpawnToolSelected?.Invoke());
+            Button spawnBtn = CreateButton(
+                bar,
+                "Spawn",
+                _theme != null ? _theme.ButtonPrimarySprite : null,
+                _theme != null ? _theme.TabInactiveTint : Color.white,
+                InactiveButtonColor,
+                150f,
+                () => SpawnToolSelected?.Invoke());
             _spawnToolBackground = spawnBtn.GetComponent<Image>();
+            _spawnToolLabel = spawnBtn.GetComponentInChildren<TextMeshProUGUI>();
 
-            _artifactButton = CreateButton(bar, "Artifact: Random", ActionButtonColor, 260f, () => CycleArtifactRequested?.Invoke());
+            _artifactButton = CreateButton(
+                bar,
+                "Artifact: Random",
+                _theme != null ? _theme.ButtonSecondarySprite : null,
+                Color.white,
+                ActionButtonColor,
+                260f,
+                () => CycleArtifactRequested?.Invoke());
             _artifactButtonLabel = _artifactButton.GetComponentInChildren<TextMeshProUGUI>();
         }
 
         private void CreateTileToolButton(Transform parent, string label, TileType tileType)
         {
-            Button button = CreateButton(parent, label, InactiveButtonColor, 150f, () => TileToolSelected?.Invoke(tileType));
+            Button button = CreateButton(
+                parent,
+                label,
+                _theme != null ? _theme.ButtonPrimarySprite : null,
+                _theme != null ? _theme.TabInactiveTint : Color.white,
+                InactiveButtonColor,
+                150f,
+                () => TileToolSelected?.Invoke(tileType));
             _tileToolBackgrounds[tileType] = button.GetComponent<Image>();
+            _tileToolLabels[tileType] = button.GetComponentInChildren<TextMeshProUGUI>();
         }
 
         private void HandleMapNameChanged(string value)
@@ -215,16 +285,23 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             MapNameChanged?.Invoke(value);
         }
 
-        private static RectTransform CreatePanel(string name, Transform parent, Color color)
+        private static RectTransform CreatePanel(string name, Transform parent, Sprite sprite, Color spriteTint, Color fallbackColor)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
             Image image = go.AddComponent<Image>();
-            image.color = color;
+            UiStyleHelper.ApplySpriteOrFallback(image, sprite, spriteTint, fallbackColor);
             return go.GetComponent<RectTransform>();
         }
 
-        private static Button CreateButton(Transform parent, string text, Color color, float width, Action onClick)
+        private Button CreateButton(
+            Transform parent,
+            string text,
+            Sprite sprite,
+            Color spriteTint,
+            Color fallbackColor,
+            float width,
+            Action onClick)
         {
             var go = new GameObject(text + "Button");
             go.transform.SetParent(parent, false);
@@ -234,10 +311,11 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             layout.minWidth = width;
 
             Image image = go.AddComponent<Image>();
-            image.color = color;
+            UiStyleHelper.ApplySpriteOrFallback(image, sprite, spriteTint, fallbackColor);
 
             Button button = go.AddComponent<Button>();
             button.targetGraphic = image;
+            UiStyleHelper.ConfigureButtonTransitions(button);
             button.onClick.AddListener(() => onClick?.Invoke());
 
             var textGo = new GameObject("Label");
@@ -249,11 +327,11 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             textRect.offsetMax = new Vector2(-8f, -4f);
 
             TextMeshProUGUI tmp = textGo.AddComponent<TextMeshProUGUI>();
-            ConfigureTmp(tmp, text, 22f, TextAlignmentOptions.Center, Color.white);
+            ConfigureTmp(tmp, text, 22f, TextAlignmentOptions.Center, _theme != null ? _theme.TextOnDark : Color.white);
             return button;
         }
 
-        private static TextMeshProUGUI CreateLabel(Transform parent, string text, float width, TextAlignmentOptions alignment)
+        private TextMeshProUGUI CreateLabel(Transform parent, string text, float width, TextAlignmentOptions alignment)
         {
             var go = new GameObject("StatusLabel");
             go.transform.SetParent(parent, false);
@@ -263,11 +341,11 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             layout.flexibleWidth = 1f;
 
             TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
-            ConfigureTmp(tmp, text, 20f, alignment, Color.white);
+            ConfigureTmp(tmp, text, 20f, alignment, _theme != null ? _theme.TextOnDark : Color.white);
             return tmp;
         }
 
-        private static TMP_InputField CreateInputField(Transform parent, string placeholder, string initialValue, float width)
+        private TMP_InputField CreateInputField(Transform parent, string placeholder, string initialValue, float width)
         {
             var go = new GameObject("MapNameInput");
             go.transform.SetParent(parent, false);
@@ -277,7 +355,11 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             layout.minWidth = width;
 
             Image bg = go.AddComponent<Image>();
-            bg.color = new Color(0.14f, 0.16f, 0.20f, 1f);
+            UiStyleHelper.ApplySpriteOrFallback(
+                bg,
+                _theme != null ? _theme.InsetPanelSprite : null,
+                _theme != null ? _theme.InsetTint : Color.white,
+                new Color(0.14f, 0.16f, 0.20f, 1f));
 
             var textArea = new GameObject("TextArea");
             textArea.transform.SetParent(go.transform, false);
@@ -296,7 +378,8 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             phRect.offsetMin = Vector2.zero;
             phRect.offsetMax = Vector2.zero;
             TextMeshProUGUI phText = placeholderGo.AddComponent<TextMeshProUGUI>();
-            ConfigureTmp(phText, placeholder, 22f, TextAlignmentOptions.MidlineLeft, new Color(0.6f, 0.65f, 0.7f, 0.8f));
+            Color phColor = _theme != null ? _theme.MutedTextOnDark : new Color(0.6f, 0.65f, 0.7f, 0.8f);
+            ConfigureTmp(phText, placeholder, 22f, TextAlignmentOptions.MidlineLeft, phColor);
 
             var textGo = new GameObject("Text");
             textGo.transform.SetParent(textArea.transform, false);
@@ -306,7 +389,7 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             txtRect.offsetMin = Vector2.zero;
             txtRect.offsetMax = Vector2.zero;
             TextMeshProUGUI txt = textGo.AddComponent<TextMeshProUGUI>();
-            ConfigureTmp(txt, string.Empty, 22f, TextAlignmentOptions.MidlineLeft, Color.white);
+            ConfigureTmp(txt, string.Empty, 22f, TextAlignmentOptions.MidlineLeft, _theme != null ? _theme.TextOnDark : Color.white);
 
             TMP_InputField input = go.AddComponent<TMP_InputField>();
             input.textViewport = areaRect;
@@ -316,17 +399,14 @@ namespace ExplorersOfTomorrow.Presentation.MapEditor
             return input;
         }
 
-        private static void ConfigureTmp(
+        private void ConfigureTmp(
             TextMeshProUGUI tmp,
             string text,
             float fontSize,
             TextAlignmentOptions alignment,
             Color color)
         {
-            if (TMP_Settings.defaultFontAsset != null)
-            {
-                tmp.font = TMP_Settings.defaultFontAsset;
-            }
+            UiStyleHelper.ApplyFont(tmp, _theme);
 
             tmp.text = text;
             tmp.fontSize = fontSize;

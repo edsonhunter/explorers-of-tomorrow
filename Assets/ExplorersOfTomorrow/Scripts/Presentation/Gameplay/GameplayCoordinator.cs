@@ -55,6 +55,9 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
         [SerializeField]
         private AudioBankSO _audioBank = null;
 
+        [SerializeField]
+        private UiThemeSO _uiTheme = null;
+
         private readonly BoardView _boardView = new BoardView();
         private GameCompositionRoot _root;
         private BoardSessionService _session;
@@ -67,6 +70,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps, _audioBank);
             _root.Audio.PlayMusic(AudioCueIds.MusicGameplay);
             _session = _root.BoardSession;
+            UiThemeSO theme = UiThemeRegistry.Resolve(_uiTheme);
 
             UnityGameInputAdapter adapter = GetComponent<UnityGameInputAdapter>();
             if (adapter == null)
@@ -98,7 +102,8 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 FieldJournalView.JournalTriggerPlacement.TopCenter,
                 () => _rewardModalController == null || !_rewardModalController.IsOpen,
                 _root.Localization,
-                _root.Audio);
+                _root.Audio,
+                theme);
 
             if (_gemsBalanceController != null)
             {
@@ -138,7 +143,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
                 _proximityView = gameObject.AddComponent<ProximityDetectorView>();
             }
 
-            _proximityView.Initialize(_root.Localization);
+            _proximityView.Initialize(_root.Localization, theme);
             RefreshProximityHud();
 
             ConfigureCamera();

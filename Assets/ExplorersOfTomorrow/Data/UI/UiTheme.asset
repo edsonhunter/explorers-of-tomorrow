@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d404a6d0000040008000000000000001, type: 3}
+  m_Name: UiTheme
+  m_EditorClassIdentifier: 
+  _font: {fileID: 11400000, guid: fb0dec61f7465b9449b92c000de52af0, type: 2}
+  _modalPanelSprite: {fileID: 21300000, guid: f1efb0e8404b277af4a62aadd1681c94, type: 3}
+  _sectionPanelSprite: {fileID: 21300000, guid: a9202cb7cb822e277ae5dd60fa888070, type: 3}
+  _insetPanelSprite: {fileID: 21300000, guid: b145bbe58c4565d61e91703e4e582efb, type: 3}
+  _cardNormalSprite: {fileID: 21300000, guid: 7a07d8fa81997d99a7cbe5121dd071d7, type: 3}
+  _cardSelectedSprite: {fileID: 21300000, guid: a9202cb7cb822e277ae5dd60fa888070, type: 3}
+  _hudPillSprite: {fileID: 21300000, guid: f1efb0e8404b277af4a62aadd1681c94, type: 3}
+  _buttonPrimarySprite: {fileID: 21300000, guid: cdaa01e785b5f80c80b40f5af802e00c, type: 3}
+  _buttonSecondarySprite: {fileID: 21300000, guid: 07e66252cba84b2d69ba5943e41d5a26, type: 3}
+  _buttonHighlightSprite: {fileID: 21300000, guid: 06604077f9db593d45aa9686cd3a693d, type: 3}
+  _buttonNeutralTintableSprite: {fileID: 21300000, guid: 3cc9ca69086f801b63a14f8bd56d1f56, type: 3}
+  _buttonSquareTintableSprite: {fileID: 21300000, guid: 75e9639b076c2011c3298e86a720b61d, type: 3}
+  _buttonSquareSecondarySprite: {fileID: 21300000, guid: 669bdef0a0526801c69743e02bcf77c4, type: 3}
+  _closeIconSprite: {fileID: 21300000, guid: d58dcba682b7602abd4efbd76a403c2f, type: 3}
+  _progressTrackSprite: {fileID: 21300000, guid: 86253f87e894cd067e90c4fd5bc75e3d, type: 3}
+  _progressFillSprite: {fileID: 21300000, guid: c3d547a7b6f5b0c66fa9886cd63c94f8, type: 3}
+  _pipEmptySprite: {fileID: 21300000, guid: 7ce4eaad775e9298f0a84c8a57ad04db, type: 3}
+  _pipFilledSprite: {fileID: 21300000, guid: 7182dfd2098a97adfdf283b2fb0e77fa, type: 3}
+  _radarBeaconSprite: {fileID: 21300000, guid: ebd32b7714258bffc4df1323b6e5c5d2, type: 3}
+  _backdropColor: {r: 0.04, g: 0.05, b: 0.07, a: 0.76}
+  _modalTint: {r: 1, g: 1, b: 1, a: 1}
+  _hudPillTint: {r: 0.92, g: 0.88, b: 0.84, a: 0.96}
+  _insetTint: {r: 0.76, g: 0.68, b: 0.6, a: 1}
+  _cardSelectedTint: {r: 1, g: 0.9, b: 0.62, a: 1}
+  _tabInactiveTint: {r: 0.82, g: 0.78, b: 0.74, a: 1}
+  _positiveTint: {r: 0.24, g: 0.6, b: 0.36, a: 1}
+  _dangerTint: {r: 0.78, g: 0.26, b: 0.23, a: 1}
+  _disabledTint: {r: 0.56, g: 0.53, b: 0.49, a: 1}
+  _textOnDark: {r: 1, g: 0.97, b: 0.92, a: 1}
+  _mutedTextOnDark: {r: 0.89, g: 0.84, b: 0.75, a: 1}
+  _accentGoldOnDark: {r: 1, g: 0.88, b: 0.49, a: 1}
+  _textOnLight: {r: 0.18, g: 0.11, b: 0.05, a: 1}
+  _mutedTextOnLight: {r: 0.37, g: 0.27, b: 0.19, a: 1}
+  _accentGreenOnLight: {r: 0.12, g: 0.42, b: 0.23, a: 1}
+  _accentAmberOnLight: {r: 0.6, g: 0.35, b: 0.07, a: 1}
+  _silhouetteOnLightTint: {r: 0.2, g: 0.16, b: 0.12, a: 0.85}
+  _silhouetteOnDarkTint: {r: 0.12, g: 0.1, b: 0.08, a: 0.9}
+

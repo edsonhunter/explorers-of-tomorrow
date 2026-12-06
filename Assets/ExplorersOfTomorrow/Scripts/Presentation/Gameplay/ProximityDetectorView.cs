@@ -1,5 +1,6 @@
 using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Domain.Board;
+using ExplorersOfTomorrow.Presentation.Common;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,6 +31,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
         private ILocalizationService _localization;
         private ProximityReading _lastReading = ProximityReading.NoSignal();
         private int _lastRemainingArtifacts = 1;
+        private UiThemeSO _theme;
 
         private void Update()
         {
@@ -68,7 +70,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             }
         }
 
-        public void Initialize(ILocalizationService localization = null)
+        public void Initialize(ILocalizationService localization = null, UiThemeSO uiTheme = null)
         {
             if (_localization != null)
             {
@@ -76,6 +78,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             }
 
             _localization = localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            _theme = UiThemeRegistry.Resolve(uiTheme);
             _localization.LanguageChanged += HandleLanguageChanged;
 
             if (!_isBuilt)
@@ -111,9 +114,11 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             if (_statusLabel != null)
             {
                 _statusLabel.text = ProximityHudViewState.FormatLabel(reading, remainingArtifacts, _localization);
+                Color activeLabelColor = _theme != null ? _theme.TextOnDark : Color.white;
+                Color inactiveLabelColor = _theme != null ? _theme.MutedTextOnDark : new Color(0.76f, 0.80f, 0.86f, 1f);
                 _statusLabel.color = remainingArtifacts <= 0 || effectiveHeat != ProximityHeat.None
-                    ? Color.white
-                    : new Color(0.76f, 0.80f, 0.86f, 1f);
+                    ? activeLabelColor
+                    : inactiveLabelColor;
             }
 
             float strength = remainingArtifacts <= 0
@@ -127,6 +132,7 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
 
             if (_barFillImage != null)
             {
+                _barFillImage.enabled = strength > 0.001f;
                 _barFillImage.color = color;
             }
 
@@ -162,7 +168,11 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             pillRect.sizeDelta = new Vector2(360f, 76f);
 
             Image pillBg = pillGo.AddComponent<Image>();
-            pillBg.color = PanelBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                pillBg,
+                _theme != null ? _theme.HudPillSprite : null,
+                _theme != null ? _theme.HudPillTint : Color.white,
+                PanelBgColor);
             pillBg.raycastTarget = false;
 
             var topRowGo = new GameObject("TopRow");
@@ -190,7 +200,12 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             beaconLayout.minWidth = 24f;
             beaconLayout.minHeight = 24f;
             _beaconImage = beaconGo.AddComponent<Image>();
-            _beaconImage.color = NoneColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                _beaconImage,
+                _theme != null ? _theme.RadarBeaconSprite : null,
+                NoneColor,
+                NoneColor,
+                preserveAspectWhenSimple: true);
             _beaconImage.raycastTarget = false;
 
             var labelGo = new GameObject("StatusLabel");
@@ -200,15 +215,12 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             labelLayout.preferredHeight = 36f;
 
             _statusLabel = labelGo.AddComponent<TextMeshProUGUI>();
-            if (TMP_Settings.defaultFontAsset != null)
-            {
-                _statusLabel.font = TMP_Settings.defaultFontAsset;
-            }
+            UiStyleHelper.ApplyFont(_statusLabel, _theme);
 
             _statusLabel.text = "Radar: Sem sinal";
             _statusLabel.fontSize = 24f;
             _statusLabel.alignment = TextAlignmentOptions.MidlineLeft;
-            _statusLabel.color = Color.white;
+            _statusLabel.color = _theme != null ? _theme.TextOnDark : Color.white;
             _statusLabel.overflowMode = TextOverflowModes.Ellipsis;
             _statusLabel.raycastTarget = false;
 
@@ -220,7 +232,11 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             trackRect.offsetMin = new Vector2(14f, 8f);
             trackRect.offsetMax = new Vector2(-14f, -2f);
             Image trackBg = trackGo.AddComponent<Image>();
-            trackBg.color = TrackBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                trackBg,
+                _theme != null ? _theme.ProgressTrackSprite : null,
+                Color.white,
+                TrackBgColor);
             trackBg.raycastTarget = false;
 
             var fillGo = new GameObject("StrengthFill");
@@ -231,7 +247,12 @@ namespace ExplorersOfTomorrow.Presentation.Gameplay
             _barFillRect.offsetMin = Vector2.zero;
             _barFillRect.offsetMax = Vector2.zero;
             _barFillImage = fillGo.AddComponent<Image>();
-            _barFillImage.color = NoneColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                _barFillImage,
+                _theme != null ? _theme.ProgressFillSprite : null,
+                NoneColor,
+                NoneColor);
+            _barFillImage.enabled = false;
             _barFillImage.raycastTarget = false;
         }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Application.Services;
+using ExplorersOfTomorrow.Presentation.Common;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,6 +31,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         private MapSelectionService _service;
         private ILocalizationService _localization;
         private IAudioService _audio;
+        private UiThemeSO _theme;
         private bool _isBuilt;
         private GameObject _canvasRoot;
         private CanvasGroup _canvasGroup;
@@ -62,7 +64,8 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             MapSelectionService service,
             string initialSelectedMapId,
             ILocalizationService localization = null,
-            IAudioService audio = null)
+            IAudioService audio = null,
+            UiThemeSO uiTheme = null)
         {
             if (_localization != null)
             {
@@ -72,6 +75,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             _service = service;
             _localization = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             _audio = audio;
+            _theme = UiThemeRegistry.Resolve(uiTheme);
             _state.SelectMap(initialSelectedMapId);
 
             _localization.LanguageChanged += HandleLanguageChanged;
@@ -189,7 +193,11 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             panelRect.offsetMax = Vector2.zero;
 
             Image panelBg = panelGo.AddComponent<Image>();
-            panelBg.color = CardBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                panelBg,
+                _theme != null ? _theme.ModalPanelSprite : null,
+                _theme != null ? _theme.ModalTint : Color.white,
+                CardBgColor);
 
             VerticalLayoutGroup layout = panelGo.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(26, 26, 24, 24);
@@ -216,7 +224,9 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = true;
 
-            _titleLabel = CreateTmp("Title", row, "Locais de Escava\u00e7\u00e3o", 36f, TextAlignmentOptions.MidlineLeft, Color.white);
+            Color titleColor = _theme != null ? _theme.TextOnDark : Color.white;
+            Color progressColor = _theme != null ? _theme.AccentGoldOnDark : new Color(0.94f, 0.85f, 0.56f, 1f);
+            _titleLabel = CreateTmp("Title", row, "Locais de Escava\u00e7\u00e3o", 36f, TextAlignmentOptions.MidlineLeft, titleColor);
             LayoutElement titleLayout = _titleLabel.gameObject.AddComponent<LayoutElement>();
             titleLayout.flexibleWidth = 1f;
 
@@ -226,7 +236,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 "Campanha: 0/0",
                 24f,
                 TextAlignmentOptions.MidlineRight,
-                new Color(0.94f, 0.85f, 0.56f, 1f));
+                progressColor);
             LayoutElement progressLayout = _campaignProgressLabel.gameObject.AddComponent<LayoutElement>();
             progressLayout.preferredWidth = 220f;
         }
@@ -252,6 +262,8 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 parent,
                 filter + "TabButton",
                 MapSelectionViewState.GetFilterLabel(filter, _localization),
+                _theme != null ? _theme.ButtonPrimarySprite : null,
+                Color.white,
                 TabInactiveColor,
                 0f,
                 24f,
@@ -263,7 +275,14 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
 
         private void BuildScrollList(Transform parent)
         {
-            RectTransform listPanel = CreatePanelContainer("MapScrollPanel", parent, ListBgColor, 0f, true);
+            RectTransform listPanel = CreatePanelContainer(
+                "MapScrollPanel",
+                parent,
+                _theme != null ? _theme.InsetPanelSprite : null,
+                _theme != null ? _theme.InsetTint : Color.white,
+                ListBgColor,
+                0f,
+                true);
             ScrollRect scrollRect = listPanel.gameObject.AddComponent<ScrollRect>();
             scrollRect.horizontal = false;
             scrollRect.vertical = true;
@@ -273,7 +292,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             var viewportGo = new GameObject("Viewport");
             viewportGo.transform.SetParent(listPanel, false);
             RectTransform viewportRect = viewportGo.AddComponent<RectTransform>();
-            StretchFull(viewportRect, 12f, 12f);
+            StretchFull(viewportRect, 14f, 14f);
             viewportGo.AddComponent<RectMask2D>();
 
             var contentGo = new GameObject("ListContent");
@@ -300,27 +319,36 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             scrollRect.viewport = viewportRect;
             scrollRect.content = _listContent;
 
+            Color emptyColor = _theme != null ? _theme.MutedTextOnDark : new Color(0.75f, 0.72f, 0.66f, 1f);
             _emptyLabel = CreateTmp(
                 "EmptyLabel",
                 listPanel,
                 "Nenhum mapa encontrado nesta aba.",
                 24f,
                 TextAlignmentOptions.Center,
-                new Color(0.75f, 0.72f, 0.66f, 1f));
+                emptyColor);
             StretchFull(_emptyLabel.rectTransform, 24f, 24f);
             _emptyLabel.gameObject.SetActive(false);
         }
 
         private void BuildFooter(Transform parent)
         {
-            RectTransform footer = CreatePanelContainer("SelectedFooter", parent, new Color(0.19f, 0.16f, 0.13f, 0.96f), 54f, false);
+            RectTransform footer = CreatePanelContainer(
+                "SelectedFooter",
+                parent,
+                _theme != null ? _theme.SectionPanelSprite : null,
+                Color.white,
+                new Color(0.19f, 0.16f, 0.13f, 0.96f),
+                54f,
+                false);
+            Color footerTextColor = _theme != null ? _theme.TextOnLight : new Color(0.95f, 0.89f, 0.72f, 1f);
             _selectedFooterLabel = CreateTmp(
                 "SelectedFooterLabel",
                 footer,
                 "Nenhum mapa dispon\u00edvel",
                 24f,
                 TextAlignmentOptions.Center,
-                new Color(0.95f, 0.89f, 0.72f, 1f));
+                footerTextColor);
             StretchFull(_selectedFooterLabel.rectTransform, 14f, 6f);
         }
 
@@ -329,14 +357,29 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             foreach (KeyValuePair<MapListFilter, Image> pair in _tabBackgrounds)
             {
+                bool active = pair.Key == _state.ActiveFilter;
                 if (pair.Value != null)
                 {
-                    pair.Value.color = pair.Key == _state.ActiveFilter ? TabActiveColor : TabInactiveColor;
+                    if (_theme != null)
+                    {
+                        UiStyleHelper.ApplySpriteOrFallback(
+                            pair.Value,
+                            active ? _theme.ButtonHighlightSprite : _theme.ButtonPrimarySprite,
+                            active ? Color.white : _theme.TabInactiveTint,
+                            active ? TabActiveColor : TabInactiveColor);
+                    }
+                    else
+                    {
+                        pair.Value.color = active ? TabActiveColor : TabInactiveColor;
+                    }
                 }
 
                 if (_tabLabels.TryGetValue(pair.Key, out TextMeshProUGUI label) && label != null)
                 {
                     label.text = MapSelectionViewState.GetFilterLabel(pair.Key, loc);
+                    label.color = _theme != null
+                        ? (active ? _theme.TextOnLight : _theme.MutedTextOnDark)
+                        : Color.white;
                 }
             }
         }
@@ -380,10 +423,17 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             rowLayout.minHeight = 122f;
 
             Image rowBg = rowGo.AddComponent<Image>();
-            rowBg.color = isSelected ? RowSelectedColor : RowNormalColor;
+            Sprite rowSprite = _theme != null
+                ? (isSelected ? _theme.CardSelectedSprite : _theme.CardNormalSprite)
+                : null;
+            Color rowTint = _theme != null
+                ? (isSelected ? _theme.CardSelectedTint : Color.white)
+                : Color.white;
+            UiStyleHelper.ApplySpriteOrFallback(rowBg, rowSprite, rowTint, isSelected ? RowSelectedColor : RowNormalColor);
 
             Button rowButton = rowGo.AddComponent<Button>();
             rowButton.targetGraphic = rowBg;
+            UiStyleHelper.ConfigureButtonTransitions(rowButton);
             string mapId = entry.MapId;
             rowButton.onClick.AddListener(() => SelectMap(mapId));
 
@@ -408,20 +458,21 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             vLayout.childForceExpandWidth = true;
             vLayout.childForceExpandHeight = false;
 
+            Color rowTitleColor = _theme != null ? _theme.TextOnLight : Color.white;
             TextMeshProUGUI nameLabel = CreateTmp(
                 "MapName",
                 infoCol,
                 entry.DisplayName,
                 28f,
                 TextAlignmentOptions.MidlineLeft,
-                Color.white);
+                rowTitleColor);
             LayoutElement nameLayout = nameLabel.gameObject.AddComponent<LayoutElement>();
             nameLayout.preferredHeight = 36f;
 
             ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
-            Color badgeColor = entry.IsCompleted
-                ? new Color(0.62f, 0.88f, 0.66f, 1f)
-                : new Color(0.94f, 0.84f, 0.54f, 1f);
+            Color badgeColor = _theme != null
+                ? (entry.IsCompleted ? _theme.AccentGreenOnLight : _theme.AccentAmberOnLight)
+                : (entry.IsCompleted ? new Color(0.62f, 0.88f, 0.66f, 1f) : new Color(0.94f, 0.84f, 0.54f, 1f));
             TextMeshProUGUI badgeLabel = CreateTmp(
                 "MapBadge",
                 infoCol,
@@ -432,20 +483,39 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             LayoutElement badgeLayout = badgeLabel.gameObject.AddComponent<LayoutElement>();
             badgeLayout.preferredHeight = 26f;
 
+            Color metaColor = _theme != null ? _theme.MutedTextOnLight : new Color(0.80f, 0.77f, 0.72f, 1f);
             TextMeshProUGUI metaLabel = CreateTmp(
                 "MapMeta",
                 infoCol,
                 MapSelectionViewState.FormatMapMeta(entry, loc),
                 20f,
                 TextAlignmentOptions.MidlineLeft,
-                new Color(0.80f, 0.77f, 0.72f, 1f));
+                metaColor);
             LayoutElement metaLayout = metaLabel.gameObject.AddComponent<LayoutElement>();
             metaLayout.preferredHeight = 26f;
 
             if (!entry.IsBuiltIn)
             {
-                CreateActionButton(rowGo.transform, "EditButton", loc.Get(LocalizationKeys.MapEditButton), EditButtonColor, 110f, 22f, () => EditMapRequested?.Invoke(mapId));
-                CreateActionButton(rowGo.transform, "DeleteButton", loc.Get(LocalizationKeys.MapDeleteButton), DeleteButtonColor, 110f, 22f, () => DeleteMapRequested?.Invoke(mapId));
+                CreateActionButton(
+                    rowGo.transform,
+                    "EditButton",
+                    loc.Get(LocalizationKeys.MapEditButton),
+                    _theme != null ? _theme.ButtonSecondarySprite : null,
+                    Color.white,
+                    EditButtonColor,
+                    110f,
+                    22f,
+                    () => EditMapRequested?.Invoke(mapId));
+                CreateActionButton(
+                    rowGo.transform,
+                    "DeleteButton",
+                    loc.Get(LocalizationKeys.MapDeleteButton),
+                    _theme != null ? _theme.ButtonNeutralTintableSprite : null,
+                    _theme != null ? _theme.DangerTint : Color.white,
+                    DeleteButtonColor,
+                    110f,
+                    22f,
+                    () => DeleteMapRequested?.Invoke(mapId));
             }
         }
 
@@ -470,19 +540,28 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             return rect;
         }
 
-        private static RectTransform CreatePanelContainer(string name, Transform parent, Color bgColor, float preferredHeight, bool flexibleHeight)
+        private static RectTransform CreatePanelContainer(
+            string name,
+            Transform parent,
+            Sprite sprite,
+            Color spriteTint,
+            Color fallbackColor,
+            float preferredHeight,
+            bool flexibleHeight)
         {
             RectTransform rect = CreateLayoutContainer(name, parent, preferredHeight, flexibleHeight);
             Image image = rect.gameObject.AddComponent<Image>();
-            image.color = bgColor;
+            UiStyleHelper.ApplySpriteOrFallback(image, sprite, spriteTint, fallbackColor);
             return rect;
         }
 
-        private static Button CreateActionButton(
+        private Button CreateActionButton(
             Transform parent,
             string name,
             string label,
-            Color bgColor,
+            Sprite sprite,
+            Color spriteTint,
+            Color fallbackColor,
             float preferredWidth,
             float fontSize,
             Action onClick)
@@ -499,10 +578,11 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             }
 
             Image bg = go.AddComponent<Image>();
-            bg.color = bgColor;
+            UiStyleHelper.ApplySpriteOrFallback(bg, sprite, spriteTint, fallbackColor);
 
             Button button = go.AddComponent<Button>();
             button.targetGraphic = bg;
+            UiStyleHelper.ConfigureButtonTransitions(button);
             button.onClick.AddListener(() => onClick?.Invoke());
 
             TextMeshProUGUI tmp = CreateTmp("Label", go.transform, label, fontSize, TextAlignmentOptions.Center, Color.white);
@@ -510,7 +590,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             return button;
         }
 
-        private static TextMeshProUGUI CreateTmp(
+        private TextMeshProUGUI CreateTmp(
             string name,
             Transform parent,
             string text,
@@ -521,10 +601,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
             TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
-            if (TMP_Settings.defaultFontAsset != null)
-            {
-                tmp.font = TMP_Settings.defaultFontAsset;
-            }
+            UiStyleHelper.ApplyFont(tmp, _theme);
 
             tmp.text = text ?? string.Empty;
             tmp.fontSize = fontSize;

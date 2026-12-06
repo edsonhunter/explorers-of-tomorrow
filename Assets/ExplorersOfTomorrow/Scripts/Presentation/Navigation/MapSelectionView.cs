@@ -4,6 +4,7 @@ using ExplorersOfTomorrow.Infrastructure.Audio;
 using ExplorersOfTomorrow.Infrastructure.Bootstrap;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
 using ExplorersOfTomorrow.Infrastructure.Persistence;
+using ExplorersOfTomorrow.Presentation.Common;
 using ExplorersOfTomorrow.Presentation.Journal;
 using ExplorersOfTomorrow.Presentation.Settings;
 using ExplorersOfTomorrow.Presentation.Shop;
@@ -24,6 +25,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         [SerializeField] private ArtifactCatalogSO _artifactCatalog = null;
         [SerializeField] private CampaignMapCatalogSO _campaignMaps = null;
         [SerializeField] private AudioBankSO _audioBank = null;
+        [SerializeField] private UiThemeSO _uiTheme = null;
 
         private bool _isTransitioning;
         private GameCompositionRoot _root;
@@ -36,6 +38,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
         {
             _root = GameCompositionRoot.Initialize(_artifactCatalog, _campaignMaps, _audioBank);
             _root.Audio.PlayMusic(AudioCueIds.MusicMenu);
+            UiThemeSO theme = UiThemeRegistry.Resolve(_uiTheme);
 
             _journalView = GetComponent<FieldJournalView>();
             if (_journalView == null)
@@ -62,20 +65,23 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
                 FieldJournalView.JournalTriggerPlacement.TopRight,
                 () => !_isTransitioning && !IsOtherModalOpen(_journalView),
                 _root.Localization,
-                _root.Audio);
+                _root.Audio,
+                theme);
 
             _campShopView.Initialize(
                 _root.CampShop,
                 _root.PlayerProfile,
                 () => !_isTransitioning && !IsOtherModalOpen(_campShopView),
                 _root.Localization,
-                _root.Audio);
+                _root.Audio,
+                theme);
 
             _settingsView.Initialize(
                 _root.Settings,
                 _root.Localization,
                 _root.Audio,
-                () => !_isTransitioning && !IsOtherModalOpen(_settingsView));
+                () => !_isTransitioning && !IsOtherModalOpen(_settingsView),
+                theme);
 
             _mapListView = GetComponent<MapListPanelView>();
             if (_mapListView == null)
@@ -86,7 +92,7 @@ namespace ExplorersOfTomorrow.Presentation.Navigation
             _mapListView.SelectedMapChanged += HandleSelectedMapChanged;
             _mapListView.EditMapRequested += HandleEditMapRequested;
             _mapListView.DeleteMapRequested += HandleDeleteMapRequested;
-            _mapListView.Initialize(_root.MapSelection, _root.SelectedMapId, _root.Localization, _root.Audio);
+            _mapListView.Initialize(_root.MapSelection, _root.SelectedMapId, _root.Localization, _root.Audio, theme);
             _root.SelectedMapId = _mapListView.SelectedMapId;
 
             if (button != null)

@@ -4,6 +4,7 @@ using ExplorersOfTomorrow.Application.Localization;
 using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Application.Services;
 using ExplorersOfTomorrow.Domain.Player;
+using ExplorersOfTomorrow.Presentation.Common;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,6 +33,7 @@ namespace ExplorersOfTomorrow.Presentation.Shop
         private ILocalizationService _localization;
         private IAudioService _audio;
         private Func<bool> _canOpenCheck;
+        private UiThemeSO _theme;
         private bool _isBuilt;
 
         private GameObject _canvasRoot;
@@ -86,7 +88,8 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             PlayerProfileService profileService,
             Func<bool> canOpenCheck = null,
             ILocalizationService localization = null,
-            IAudioService audio = null)
+            IAudioService audio = null,
+            UiThemeSO uiTheme = null)
         {
             if (_localization != null)
             {
@@ -98,6 +101,7 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             _canOpenCheck = canOpenCheck;
             _localization = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             _audio = audio;
+            _theme = UiThemeRegistry.Resolve(uiTheme);
 
             _localization.LanguageChanged += HandleLanguageChanged;
 
@@ -192,8 +196,8 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             {
                 _statusLabel.text = _state.StatusMessage;
                 _statusLabel.color = _state.IsStatusError
-                    ? new Color(1f, 0.50f, 0.50f, 1f)
-                    : new Color(0.65f, 0.90f, 0.68f, 1f);
+                    ? new Color(1f, 0.60f, 0.56f, 1f)
+                    : new Color(0.68f, 0.96f, 0.72f, 1f);
             }
 
             RefreshItems();
@@ -259,10 +263,15 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             rect.sizeDelta = new Vector2(220f, 64f);
 
             Image bg = go.AddComponent<Image>();
-            bg.color = TriggerBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                bg,
+                _theme != null ? _theme.ButtonNeutralTintableSprite : null,
+                _theme != null ? _theme.PositiveTint : Color.white,
+                TriggerBgColor);
 
             Button button = go.AddComponent<Button>();
             button.targetGraphic = bg;
+            UiStyleHelper.ConfigureButtonTransitions(button);
             button.onClick.AddListener(() =>
             {
                 _audio?.PlaySfx(AudioCueIds.UiClick);
@@ -281,7 +290,7 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             StretchFull(modalRect, 0f, 0f);
 
             Image backdropImg = _modalRoot.AddComponent<Image>();
-            backdropImg.color = BackdropColor;
+            backdropImg.color = _theme != null ? _theme.BackdropColor : BackdropColor;
             Button backdropBtn = _modalRoot.AddComponent<Button>();
             backdropBtn.targetGraphic = backdropImg;
             backdropBtn.transition = Selectable.Transition.None;
@@ -296,7 +305,11 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             cardRect.offsetMax = Vector2.zero;
 
             Image cardBg = cardGo.AddComponent<Image>();
-            cardBg.color = CardBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                cardBg,
+                _theme != null ? _theme.ModalPanelSprite : null,
+                _theme != null ? _theme.ModalTint : Color.white,
+                CardBgColor);
 
             VerticalLayoutGroup layout = cardGo.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(28, 28, 28, 28);
@@ -335,7 +348,9 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = true;
 
-            _titleLabel = CreateTmp("Title", row, "Loja do Acampamento", 34f, TextAlignmentOptions.MidlineLeft, Color.white);
+            Color titleColor = _theme != null ? _theme.TextOnDark : Color.white;
+            Color balColor = _theme != null ? _theme.AccentGoldOnDark : new Color(0.95f, 0.85f, 0.45f, 1f);
+            _titleLabel = CreateTmp("Title", row, "Loja do Acampamento", 34f, TextAlignmentOptions.MidlineLeft, titleColor);
             LayoutElement titleLayout = _titleLabel.gameObject.AddComponent<LayoutElement>();
             titleLayout.flexibleWidth = 1f;
 
@@ -345,11 +360,11 @@ namespace ExplorersOfTomorrow.Presentation.Shop
                 "Gemas: 0",
                 26f,
                 TextAlignmentOptions.MidlineRight,
-                new Color(0.95f, 0.85f, 0.45f, 1f));
+                balColor);
             LayoutElement balLayout = _balanceLabel.gameObject.AddComponent<LayoutElement>();
             balLayout.preferredWidth = 190f;
 
-            CreateActionButton(row, "CloseButton", "X", DangerColor, 64f, 28f, () =>
+            UiStyleHelper.CreateCloseButton(row, _theme, DangerColor, 64f, 28f, () =>
             {
                 _audio?.PlaySfx(AudioCueIds.UiClick);
                 Close();
@@ -391,7 +406,11 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             rowLayout.minHeight = 176f;
 
             Image rowBg = rowGo.AddComponent<Image>();
-            rowBg.color = RowBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                rowBg,
+                _theme != null ? _theme.CardNormalSprite : null,
+                Color.white,
+                RowBgColor);
 
             HorizontalLayoutGroup hLayout = rowGo.AddComponent<HorizontalLayoutGroup>();
             hLayout.padding = new RectOffset(20, 20, 16, 16);
@@ -423,7 +442,12 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             topLayout.childForceExpandHeight = true;
 
             ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
-            TextMeshProUGUI nameTmp = CreateTmp("Name", topLine, item.Definition.Name, 28f, TextAlignmentOptions.MidlineLeft, Color.white);
+            Color nameColor = _theme != null ? _theme.TextOnLight : Color.white;
+            Color levelColor = _theme != null ? _theme.AccentAmberOnLight : new Color(0.94f, 0.84f, 0.54f, 1f);
+            Color descColor = _theme != null ? _theme.MutedTextOnLight : new Color(0.80f, 0.77f, 0.72f, 1f);
+            Color effectColor = _theme != null ? _theme.AccentGreenOnLight : new Color(0.62f, 0.88f, 0.66f, 1f);
+
+            TextMeshProUGUI nameTmp = CreateTmp("Name", topLine, item.Definition.Name, 28f, TextAlignmentOptions.MidlineLeft, nameColor);
             nameTmp.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
             TextMeshProUGUI levelTmp = CreateTmp(
@@ -432,7 +456,7 @@ namespace ExplorersOfTomorrow.Presentation.Shop
                 CampShopViewState.FormatLevelLabel(item, loc),
                 22f,
                 TextAlignmentOptions.MidlineRight,
-                new Color(0.94f, 0.84f, 0.54f, 1f));
+                levelColor);
             levelTmp.gameObject.AddComponent<LayoutElement>().preferredWidth = 110f;
 
             TextMeshProUGUI descTmp = CreateTmp(
@@ -441,7 +465,7 @@ namespace ExplorersOfTomorrow.Presentation.Shop
                 item.Definition.Description,
                 20f,
                 TextAlignmentOptions.MidlineLeft,
-                new Color(0.80f, 0.77f, 0.72f, 1f));
+                descColor);
             descTmp.gameObject.AddComponent<LayoutElement>().preferredHeight = 28f;
 
             TextMeshProUGUI effectTmp = CreateTmp(
@@ -450,25 +474,28 @@ namespace ExplorersOfTomorrow.Presentation.Shop
                 CampShopViewState.FormatEffectTransition(item),
                 22f,
                 TextAlignmentOptions.MidlineLeft,
-                new Color(0.62f, 0.88f, 0.66f, 1f));
+                effectColor);
             effectTmp.gameObject.AddComponent<LayoutElement>().preferredHeight = 30f;
 
             BuildLevelPips(infoCol, item.CurrentLevel, item.MaxLevel);
 
             UpgradeType upgradeType = item.Definition.Type;
-            Color buyColor = item.CanAfford ? BuyEnabledColor : BuyDisabledColor;
+            Color buyFallback = item.CanAfford ? BuyEnabledColor : BuyDisabledColor;
+            Color buyTint = _theme != null ? (item.CanAfford ? _theme.PositiveTint : _theme.DisabledTint) : buyFallback;
             Button buyButton = CreateActionButton(
                 rowGo.transform,
                 "BuyButton",
                 CampShopViewState.FormatBuyButtonLabel(item, loc),
-                buyColor,
+                _theme != null ? _theme.ButtonNeutralTintableSprite : null,
+                buyTint,
+                buyFallback,
                 190f,
                 22f,
                 () => HandlePurchaseClick(upgradeType));
             buyButton.interactable = item.CanAfford;
         }
 
-        private static void BuildLevelPips(Transform parent, int currentLevel, int maxLevel)
+        private void BuildLevelPips(Transform parent, int currentLevel, int maxLevel)
         {
             RectTransform pipsRow = CreateLayoutContainer("LevelPips", parent, 18f, false);
             HorizontalLayoutGroup layout = pipsRow.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -480,11 +507,17 @@ namespace ExplorersOfTomorrow.Presentation.Shop
 
             for (int i = 0; i < maxLevel; i++)
             {
+                bool filled = i < currentLevel;
                 var pipGo = new GameObject("Pip_" + i);
                 pipGo.transform.SetParent(pipsRow, false);
                 pipGo.AddComponent<RectTransform>();
                 Image pipImg = pipGo.AddComponent<Image>();
-                pipImg.color = i < currentLevel ? PipFilledColor : PipEmptyColor;
+                Sprite pipSprite = _theme != null
+                    ? (filled ? _theme.PipFilledSprite : _theme.PipEmptySprite)
+                    : null;
+                Color pipTint = filled ? PipFilledColor : Color.white;
+                Color pipFallback = filled ? PipFilledColor : PipEmptyColor;
+                UiStyleHelper.ApplySpriteOrFallback(pipImg, pipSprite, pipTint, pipFallback);
             }
         }
 
@@ -509,11 +542,13 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             return rect;
         }
 
-        private static Button CreateActionButton(
+        private Button CreateActionButton(
             Transform parent,
             string name,
             string label,
-            Color bgColor,
+            Sprite sprite,
+            Color spriteTint,
+            Color fallbackColor,
             float preferredWidth,
             float fontSize,
             Action onClick)
@@ -530,10 +565,11 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             }
 
             Image bg = go.AddComponent<Image>();
-            bg.color = bgColor;
+            UiStyleHelper.ApplySpriteOrFallback(bg, sprite, spriteTint, fallbackColor);
 
             Button button = go.AddComponent<Button>();
             button.targetGraphic = bg;
+            UiStyleHelper.ConfigureButtonTransitions(button);
             button.onClick.AddListener(() => onClick?.Invoke());
 
             TextMeshProUGUI tmp = CreateTmp("Label", go.transform, label, fontSize, TextAlignmentOptions.Center, Color.white);
@@ -541,7 +577,7 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             return button;
         }
 
-        private static TextMeshProUGUI CreateTmp(
+        private TextMeshProUGUI CreateTmp(
             string name,
             Transform parent,
             string text,
@@ -552,10 +588,7 @@ namespace ExplorersOfTomorrow.Presentation.Shop
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
             TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
-            if (TMP_Settings.defaultFontAsset != null)
-            {
-                tmp.font = TMP_Settings.defaultFontAsset;
-            }
+            UiStyleHelper.ApplyFont(tmp, _theme);
 
             tmp.text = text ?? string.Empty;
             tmp.fontSize = fontSize;

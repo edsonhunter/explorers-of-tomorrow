@@ -5,6 +5,7 @@ using ExplorersOfTomorrow.Application.Ports;
 using ExplorersOfTomorrow.Application.Services;
 using ExplorersOfTomorrow.Domain.Artifacts;
 using ExplorersOfTomorrow.Infrastructure.Catalog;
+using ExplorersOfTomorrow.Presentation.Common;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -45,6 +46,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
         private ILocalizationService _localization;
         private IAudioService _audio;
         private Func<bool> _canOpenCheck;
+        private UiThemeSO _theme;
         private bool _isBuilt;
 
         private GameObject _canvasRoot;
@@ -116,7 +118,8 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             JournalTriggerPlacement placement = JournalTriggerPlacement.TopRight,
             Func<bool> canOpenCheck = null,
             ILocalizationService localization = null,
-            IAudioService audio = null)
+            IAudioService audio = null,
+            UiThemeSO uiTheme = null)
         {
             if (_localization != null)
             {
@@ -129,6 +132,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             _canOpenCheck = canOpenCheck;
             _localization = localization ?? InMemoryLocalizationService.DefaultPortuguese;
             _audio = audio;
+            _theme = UiThemeRegistry.Resolve(uiTheme);
 
             _localization.LanguageChanged += HandleLanguageChanged;
 
@@ -289,17 +293,23 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             rect.sizeDelta = new Vector2(230f, 64f);
 
             Image bg = go.AddComponent<Image>();
-            bg.color = TriggerBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                bg,
+                _theme != null ? _theme.ButtonPrimarySprite : null,
+                Color.white,
+                TriggerBgColor);
 
             Button button = go.AddComponent<Button>();
             button.targetGraphic = bg;
+            UiStyleHelper.ConfigureButtonTransitions(button);
             button.onClick.AddListener(() =>
             {
                 _audio?.PlaySfx(AudioCueIds.UiClick);
                 Toggle();
             });
 
-            _triggerLabel = CreateTextChild(go.transform, "Label", "Di\u00e1rio", 26f, TextAlignmentOptions.Center, Color.white);
+            Color triggerTextColor = _theme != null ? _theme.TextOnDark : Color.white;
+            _triggerLabel = CreateTextChild(go.transform, "Label", "Di\u00e1rio", 26f, TextAlignmentOptions.Center, triggerTextColor);
             StretchFull(_triggerLabel.rectTransform, 10f, 6f);
         }
 
@@ -311,7 +321,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             StretchFull(modalRootRect, 0f, 0f);
 
             Image backdropImage = _modalRoot.AddComponent<Image>();
-            backdropImage.color = BackdropColor;
+            backdropImage.color = _theme != null ? _theme.BackdropColor : BackdropColor;
             Button backdropButton = _modalRoot.AddComponent<Button>();
             backdropButton.targetGraphic = backdropImage;
             backdropButton.transition = Selectable.Transition.None;
@@ -326,7 +336,11 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             cardRect.offsetMax = Vector2.zero;
 
             Image cardBg = cardGo.AddComponent<Image>();
-            cardBg.color = CardBgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                cardBg,
+                _theme != null ? _theme.ModalPanelSprite : null,
+                _theme != null ? _theme.ModalTint : Color.white,
+                CardBgColor);
 
             VerticalLayoutGroup cardLayout = cardGo.AddComponent<VerticalLayoutGroup>();
             cardLayout.padding = new RectOffset(28, 28, 28, 28);
@@ -356,7 +370,9 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = true;
 
-            _titleLabel = CreateTmp("TitleLabel", row, "Di\u00e1rio de Campo", 38f, TextAlignmentOptions.MidlineLeft, Color.white);
+            Color titleColor = _theme != null ? _theme.TextOnDark : Color.white;
+            Color overallColor = _theme != null ? _theme.AccentGoldOnDark : new Color(0.94f, 0.85f, 0.56f, 1f);
+            _titleLabel = CreateTmp("TitleLabel", row, "Di\u00e1rio de Campo", 38f, TextAlignmentOptions.MidlineLeft, titleColor);
             LayoutElement titleLayout = _titleLabel.gameObject.AddComponent<LayoutElement>();
             titleLayout.flexibleWidth = 1f;
 
@@ -366,11 +382,11 @@ namespace ExplorersOfTomorrow.Presentation.Journal
                 "Descobertos: 0/0 (0%)",
                 24f,
                 TextAlignmentOptions.MidlineRight,
-                new Color(0.94f, 0.85f, 0.56f, 1f));
+                overallColor);
             LayoutElement progressLayout = _overallProgressLabel.gameObject.AddComponent<LayoutElement>();
             progressLayout.preferredWidth = 280f;
 
-            CreateActionButton(row, "CloseButton", "X", DangerColor, 64f, 28f, () =>
+            UiStyleHelper.CreateCloseButton(row, _theme, DangerColor, 64f, 28f, () =>
             {
                 _audio?.PlaySfx(AudioCueIds.UiClick);
                 Close();
@@ -410,7 +426,14 @@ namespace ExplorersOfTomorrow.Presentation.Journal
 
         private void BuildSetBanner(Transform parent)
         {
-            RectTransform banner = CreatePanelContainer("SetBanner", parent, PanelBgColor, 150f, false);
+            RectTransform banner = CreatePanelContainer(
+                "SetBanner",
+                parent,
+                _theme != null ? _theme.SectionPanelSprite : null,
+                Color.white,
+                PanelBgColor,
+                150f,
+                false);
             _setBannerRoot = banner.gameObject;
 
             HorizontalLayoutGroup layout = banner.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -422,7 +445,14 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = false;
 
-            RectTransform artFrame = CreatePanelContainer("SetArtworkFrame", banner, new Color(0.11f, 0.10f, 0.09f, 1f), 120f, false);
+            RectTransform artFrame = CreatePanelContainer(
+                "SetArtworkFrame",
+                banner,
+                _theme != null ? _theme.InsetPanelSprite : null,
+                _theme != null ? _theme.InsetTint : Color.white,
+                new Color(0.11f, 0.10f, 0.09f, 1f),
+                120f,
+                false);
             LayoutElement artLayout = artFrame.gameObject.GetComponent<LayoutElement>();
             artLayout.preferredWidth = 120f;
             artLayout.minWidth = 120f;
@@ -434,7 +464,8 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             _setShowcaseImage = artImgGo.AddComponent<Image>();
             _setShowcaseImage.preserveAspect = true;
 
-            _setShowcasePlaceholder = CreateTextChild(artFrame, "SetPlaceholder", "?", 40f, TextAlignmentOptions.Center, new Color(0.75f, 0.72f, 0.65f, 1f));
+            Color setPhColor = _theme != null ? _theme.MutedTextOnDark : new Color(0.75f, 0.72f, 0.65f, 1f);
+            _setShowcasePlaceholder = CreateTextChild(artFrame, "SetPlaceholder", "?", 40f, TextAlignmentOptions.Center, setPhColor);
             StretchFull(_setShowcasePlaceholder.rectTransform, 4f, 4f);
 
             RectTransform infoCol = CreateLayoutContainer("SetInfoColumn", banner, 120f, true);
@@ -449,10 +480,19 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             infoVBox.childForceExpandWidth = true;
             infoVBox.childForceExpandHeight = false;
 
-            _setHeadingLabel = CreateTmp("SetHeading", infoCol, "Cole\u00e7\u00e3o em Destaque", 20f, TextAlignmentOptions.MidlineLeft, new Color(0.76f, 0.73f, 0.66f, 1f));
-            _setProgressLabel = CreateTmp("SetProgressLabel", infoCol, "Tiranossauro Rex: 0/4", 28f, TextAlignmentOptions.MidlineLeft, Color.white);
+            Color headingColor = _theme != null ? _theme.MutedTextOnLight : new Color(0.76f, 0.73f, 0.66f, 1f);
+            Color progressTextColor = _theme != null ? _theme.TextOnLight : Color.white;
+            _setHeadingLabel = CreateTmp("SetHeading", infoCol, "Cole\u00e7\u00e3o em Destaque", 20f, TextAlignmentOptions.MidlineLeft, headingColor);
+            _setProgressLabel = CreateTmp("SetProgressLabel", infoCol, "Tiranossauro Rex: 0/4", 28f, TextAlignmentOptions.MidlineLeft, progressTextColor);
 
-            RectTransform barTrack = CreatePanelContainer("ProgressTrack", infoCol, new Color(0.10f, 0.09f, 0.08f, 1f), 22f, false);
+            RectTransform barTrack = CreatePanelContainer(
+                "ProgressTrack",
+                infoCol,
+                _theme != null ? _theme.ProgressTrackSprite : null,
+                Color.white,
+                new Color(0.10f, 0.09f, 0.08f, 1f),
+                22f,
+                false);
             var fillGo = new GameObject("ProgressFill");
             fillGo.transform.SetParent(barTrack, false);
             _setProgressFillRect = fillGo.AddComponent<RectTransform>();
@@ -461,12 +501,24 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             _setProgressFillRect.offsetMin = Vector2.zero;
             _setProgressFillRect.offsetMax = Vector2.zero;
             _setProgressFillImage = fillGo.AddComponent<Image>();
-            _setProgressFillImage.color = ProgressBarColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                _setProgressFillImage,
+                _theme != null ? _theme.ProgressFillSprite : null,
+                ProgressBarColor,
+                ProgressBarColor);
+            _setProgressFillImage.enabled = false;
         }
 
         private void BuildScrollGrid(Transform parent)
         {
-            RectTransform scrollPanel = CreatePanelContainer("ArtifactScrollPanel", parent, new Color(0.11f, 0.10f, 0.09f, 0.96f), 0f, true);
+            RectTransform scrollPanel = CreatePanelContainer(
+                "ArtifactScrollPanel",
+                parent,
+                _theme != null ? _theme.InsetPanelSprite : null,
+                _theme != null ? _theme.InsetTint : Color.white,
+                new Color(0.11f, 0.10f, 0.09f, 0.96f),
+                0f,
+                true);
             ScrollRect scrollRect = scrollPanel.gameObject.AddComponent<ScrollRect>();
             scrollRect.horizontal = false;
             scrollRect.vertical = true;
@@ -476,7 +528,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             var viewportGo = new GameObject("Viewport");
             viewportGo.transform.SetParent(scrollPanel, false);
             RectTransform viewportRect = viewportGo.AddComponent<RectTransform>();
-            StretchFull(viewportRect, 12f, 12f);
+            StretchFull(viewportRect, 14f, 14f);
             viewportGo.AddComponent<RectMask2D>();
 
             var contentGo = new GameObject("GridContent");
@@ -503,20 +555,28 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             scrollRect.viewport = viewportRect;
             scrollRect.content = _gridContent;
 
+            Color emptyColor = _theme != null ? _theme.MutedTextOnDark : new Color(0.75f, 0.72f, 0.66f, 1f);
             _emptyCategoryLabel = CreateTextChild(
                 scrollPanel,
                 "EmptyCategoryLabel",
                 "Nenhum artefato nesta categoria ainda.",
                 26f,
                 TextAlignmentOptions.Center,
-                new Color(0.75f, 0.72f, 0.66f, 1f));
+                emptyColor);
             StretchFull(_emptyCategoryLabel.rectTransform, 24f, 24f);
             _emptyCategoryLabel.gameObject.SetActive(false);
         }
 
         private void BuildDetailPanel(Transform parent)
         {
-            RectTransform panel = CreatePanelContainer("DetailPanel", parent, PanelBgColor, 260f, false);
+            RectTransform panel = CreatePanelContainer(
+                "DetailPanel",
+                parent,
+                _theme != null ? _theme.SectionPanelSprite : null,
+                Color.white,
+                PanelBgColor,
+                260f,
+                false);
             HorizontalLayoutGroup layout = panel.gameObject.AddComponent<HorizontalLayoutGroup>();
             layout.padding = new RectOffset(18, 18, 18, 18);
             layout.spacing = 20f;
@@ -526,7 +586,14 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = true;
 
-            RectTransform previewFrame = CreatePanelContainer("DetailPreviewFrame", panel, new Color(0.11f, 0.10f, 0.09f, 1f), 200f, false);
+            RectTransform previewFrame = CreatePanelContainer(
+                "DetailPreviewFrame",
+                panel,
+                _theme != null ? _theme.InsetPanelSprite : null,
+                _theme != null ? _theme.InsetTint : Color.white,
+                new Color(0.11f, 0.10f, 0.09f, 1f),
+                200f,
+                false);
             LayoutElement previewLayout = previewFrame.GetComponent<LayoutElement>();
             previewLayout.preferredWidth = 200f;
             previewLayout.minWidth = 200f;
@@ -538,7 +605,8 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             _detailImage = previewGo.AddComponent<Image>();
             _detailImage.preserveAspect = true;
 
-            _detailPlaceholder = CreateTextChild(previewFrame, "DetailPlaceholder", "?", 64f, TextAlignmentOptions.Center, new Color(0.75f, 0.72f, 0.65f, 1f));
+            Color detailPhColor = _theme != null ? _theme.MutedTextOnDark : new Color(0.75f, 0.72f, 0.65f, 1f);
+            _detailPlaceholder = CreateTextChild(previewFrame, "DetailPlaceholder", "?", 64f, TextAlignmentOptions.Center, detailPhColor);
             StretchFull(_detailPlaceholder.rectTransform, 8f, 8f);
 
             RectTransform textCol = CreateLayoutContainer("DetailTextColumn", panel, 0f, true);
@@ -553,10 +621,15 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             textVBox.childForceExpandWidth = true;
             textVBox.childForceExpandHeight = false;
 
-            _detailTitle = CreateTmp("DetailTitle", textCol, "???", 32f, TextAlignmentOptions.TopLeft, Color.white);
-            _detailStatus = CreateTmp("DetailStatus", textCol, string.Empty, 22f, TextAlignmentOptions.TopLeft, new Color(0.94f, 0.85f, 0.56f, 1f));
-            _detailSetLabel = CreateTmp("DetailSet", textCol, string.Empty, 20f, TextAlignmentOptions.TopLeft, new Color(0.62f, 0.86f, 0.68f, 1f));
-            _detailDescription = CreateTmp("DetailDescription", textCol, string.Empty, 24f, TextAlignmentOptions.TopLeft, new Color(0.92f, 0.90f, 0.86f, 1f));
+            Color dTitleColor = _theme != null ? _theme.TextOnLight : Color.white;
+            Color dStatusColor = _theme != null ? _theme.AccentAmberOnLight : new Color(0.94f, 0.85f, 0.56f, 1f);
+            Color dSetColor = _theme != null ? _theme.AccentGreenOnLight : new Color(0.62f, 0.86f, 0.68f, 1f);
+            Color dDescColor = _theme != null ? _theme.TextOnLight : new Color(0.92f, 0.90f, 0.86f, 1f);
+
+            _detailTitle = CreateTmp("DetailTitle", textCol, "???", 32f, TextAlignmentOptions.TopLeft, dTitleColor);
+            _detailStatus = CreateTmp("DetailStatus", textCol, string.Empty, 22f, TextAlignmentOptions.TopLeft, dStatusColor);
+            _detailSetLabel = CreateTmp("DetailSet", textCol, string.Empty, 20f, TextAlignmentOptions.TopLeft, dSetColor);
+            _detailDescription = CreateTmp("DetailDescription", textCol, string.Empty, 24f, TextAlignmentOptions.TopLeft, dDescColor);
             _detailDescription.textWrappingMode = TextWrappingModes.Normal;
             _detailDescription.overflowMode = TextOverflowModes.Overflow;
             LayoutElement descLayout = _detailDescription.gameObject.AddComponent<LayoutElement>();
@@ -568,14 +641,29 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
             foreach (KeyValuePair<JournalFilterTab, Image> pair in _tabBackgrounds)
             {
+                bool active = pair.Key == _state.ActiveTab;
                 if (pair.Value != null)
                 {
-                    pair.Value.color = pair.Key == _state.ActiveTab ? TabActiveColor : TabInactiveColor;
+                    if (_theme != null)
+                    {
+                        UiStyleHelper.ApplySpriteOrFallback(
+                            pair.Value,
+                            active ? _theme.ButtonHighlightSprite : _theme.ButtonPrimarySprite,
+                            active ? Color.white : _theme.TabInactiveTint,
+                            active ? TabActiveColor : TabInactiveColor);
+                    }
+                    else
+                    {
+                        pair.Value.color = active ? TabActiveColor : TabInactiveColor;
+                    }
                 }
 
                 if (_tabLabels.TryGetValue(pair.Key, out TextMeshProUGUI label) && label != null)
                 {
                     label.text = JournalViewState.GetTabLabel(pair.Key, loc);
+                    label.color = _theme != null
+                        ? (active ? _theme.TextOnLight : _theme.MutedTextOnDark)
+                        : Color.white;
                 }
             }
         }
@@ -618,11 +706,13 @@ namespace ExplorersOfTomorrow.Presentation.Journal
 
             if (_setProgressFillImage != null)
             {
+                _setProgressFillImage.enabled = ratio > 0.001f;
                 _setProgressFillImage.color = primary.IsComplete ? CompleteBarColor : ProgressBarColor;
             }
 
             Sprite setSprite = ResolveSetCompletedSprite(primary.SetId);
-            ApplyArtwork(_setShowcaseImage, _setShowcasePlaceholder, setSprite, primary.IsComplete);
+            Color silTint = _theme != null ? _theme.SilhouetteOnDarkTint : SilhouetteTint;
+            ApplyArtwork(_setShowcaseImage, _setShowcasePlaceholder, setSprite, primary.IsComplete, silTint);
         }
 
         private void RefreshGrid()
@@ -661,10 +751,17 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             cardGo.transform.SetParent(_gridContent, false);
 
             Image cardBg = cardGo.AddComponent<Image>();
-            cardBg.color = isSelected ? CardSelectedColor : CardNormalColor;
+            Sprite cardSprite = _theme != null
+                ? (isSelected ? _theme.CardSelectedSprite : _theme.CardNormalSprite)
+                : null;
+            Color cardTint = _theme != null
+                ? (isSelected ? _theme.CardSelectedTint : Color.white)
+                : Color.white;
+            UiStyleHelper.ApplySpriteOrFallback(cardBg, cardSprite, cardTint, isSelected ? CardSelectedColor : CardNormalColor);
 
             Button button = cardGo.AddComponent<Button>();
             button.targetGraphic = cardBg;
+            UiStyleHelper.ConfigureButtonTransitions(button);
             string artifactId = entry.Definition.Id;
             button.onClick.AddListener(() => SelectArtifact(artifactId));
 
@@ -691,27 +788,30 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             Image iconImage = imgGo.AddComponent<Image>();
             iconImage.preserveAspect = true;
 
-            TextMeshProUGUI placeholder = CreateTextChild(iconContainer.transform, "Placeholder", "?", 48f, TextAlignmentOptions.Center, Color.white);
+            Color cardPhColor = _theme != null ? _theme.MutedTextOnLight : Color.white;
+            TextMeshProUGUI placeholder = CreateTextChild(iconContainer.transform, "Placeholder", "?", 48f, TextAlignmentOptions.Center, cardPhColor);
             StretchFull(placeholder.rectTransform, 0f, 0f);
 
             Sprite sprite = ResolveArtifactSprite(entry.Definition);
-            ApplyArtwork(iconImage, placeholder, sprite, entry.IsDiscovered);
+            Color silTint = _theme != null ? _theme.SilhouetteOnLightTint : SilhouetteTint;
+            ApplyArtwork(iconImage, placeholder, sprite, entry.IsDiscovered, silTint);
 
             ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            Color cardTitleColor = _theme != null ? _theme.TextOnLight : Color.white;
             TextMeshProUGUI titleLabel = CreateTmp(
                 "Title",
                 cardGo.transform,
                 JournalViewState.FormatEntryTitle(entry, loc),
                 22f,
                 TextAlignmentOptions.Center,
-                Color.white);
+                cardTitleColor);
             LayoutElement titleLayout = titleLabel.gameObject.AddComponent<LayoutElement>();
             titleLayout.preferredHeight = 32f;
 
             string badgeText = entry.IsDiscovered ? $"x{entry.DiscoveryCount}" : loc.Get(LocalizationKeys.JournalLockedBadge);
-            Color badgeColor = entry.IsDiscovered
-                ? new Color(0.62f, 0.86f, 0.68f, 1f)
-                : new Color(0.65f, 0.62f, 0.58f, 1f);
+            Color badgeColor = _theme != null
+                ? (entry.IsDiscovered ? _theme.AccentGreenOnLight : _theme.MutedTextOnLight)
+                : (entry.IsDiscovered ? new Color(0.62f, 0.86f, 0.68f, 1f) : new Color(0.65f, 0.62f, 0.58f, 1f));
 
             TextMeshProUGUI badgeLabel = CreateTmp("CountBadge", cardGo.transform, badgeText, 18f, TextAlignmentOptions.Center, badgeColor);
             LayoutElement badgeLayout = badgeLabel.gameObject.AddComponent<LayoutElement>();
@@ -721,10 +821,11 @@ namespace ExplorersOfTomorrow.Presentation.Journal
         private void RefreshDetailPanel()
         {
             ILocalizationService loc = _localization ?? InMemoryLocalizationService.DefaultPortuguese;
+            Color detailSilTint = _theme != null ? _theme.SilhouetteOnDarkTint : SilhouetteTint;
             JournalCatalogEntry entry = _state.GetSelectedEntry(_journalService);
             if (entry == null)
             {
-                ApplyArtwork(_detailImage, _detailPlaceholder, null, false);
+                ApplyArtwork(_detailImage, _detailPlaceholder, null, false, detailSilTint);
                 if (_detailTitle != null)
                 {
                     _detailTitle.text = loc.Get(LocalizationKeys.JournalNoItemSelected);
@@ -749,7 +850,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             }
 
             Sprite sprite = ResolveArtifactSprite(entry.Definition);
-            ApplyArtwork(_detailImage, _detailPlaceholder, sprite, entry.IsDiscovered);
+            ApplyArtwork(_detailImage, _detailPlaceholder, sprite, entry.IsDiscovered, detailSilTint);
 
             if (_detailTitle != null)
             {
@@ -849,14 +950,14 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             return setId.Trim();
         }
 
-        private static void ApplyArtwork(Image image, TextMeshProUGUI placeholder, Sprite sprite, bool isUnlocked)
+        private static void ApplyArtwork(Image image, TextMeshProUGUI placeholder, Sprite sprite, bool isUnlocked, Color silhouetteTint)
         {
             if (image != null)
             {
                 bool hasSprite = sprite != null;
                 image.enabled = hasSprite;
                 image.sprite = sprite;
-                image.color = isUnlocked ? Color.white : SilhouetteTint;
+                image.color = isUnlocked ? Color.white : silhouetteTint;
             }
 
             if (placeholder != null)
@@ -886,15 +987,22 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             return rect;
         }
 
-        private static RectTransform CreatePanelContainer(string name, Transform parent, Color bgColor, float preferredHeight, bool flexibleHeight)
+        private static RectTransform CreatePanelContainer(
+            string name,
+            Transform parent,
+            Sprite sprite,
+            Color spriteTint,
+            Color fallbackColor,
+            float preferredHeight,
+            bool flexibleHeight)
         {
             RectTransform rect = CreateLayoutContainer(name, parent, preferredHeight, flexibleHeight);
             Image image = rect.gameObject.AddComponent<Image>();
-            image.color = bgColor;
+            UiStyleHelper.ApplySpriteOrFallback(image, sprite, spriteTint, fallbackColor);
             return rect;
         }
 
-        private static Button CreateActionButton(
+        private Button CreateActionButton(
             Transform parent,
             string name,
             string label,
@@ -914,10 +1022,15 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             }
 
             Image bg = go.AddComponent<Image>();
-            bg.color = bgColor;
+            UiStyleHelper.ApplySpriteOrFallback(
+                bg,
+                _theme != null ? _theme.ButtonPrimarySprite : null,
+                Color.white,
+                bgColor);
 
             Button button = go.AddComponent<Button>();
             button.targetGraphic = bg;
+            UiStyleHelper.ConfigureButtonTransitions(button);
             button.onClick.AddListener(() => onClick?.Invoke());
 
             TextMeshProUGUI tmp = CreateTextChild(go.transform, "Label", label, fontSize, TextAlignmentOptions.Center, Color.white);
@@ -925,7 +1038,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             return button;
         }
 
-        private static TextMeshProUGUI CreateTextChild(
+        private TextMeshProUGUI CreateTextChild(
             Transform parent,
             string name,
             string text,
@@ -936,7 +1049,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             return CreateTmp(name, parent, text, fontSize, alignment, color);
         }
 
-        private static TextMeshProUGUI CreateTmp(
+        private TextMeshProUGUI CreateTmp(
             string name,
             Transform parent,
             string text,
@@ -947,10 +1060,7 @@ namespace ExplorersOfTomorrow.Presentation.Journal
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
             TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
-            if (TMP_Settings.defaultFontAsset != null)
-            {
-                tmp.font = TMP_Settings.defaultFontAsset;
-            }
+            UiStyleHelper.ApplyFont(tmp, _theme);
 
             tmp.text = text ?? string.Empty;
             tmp.fontSize = fontSize;
