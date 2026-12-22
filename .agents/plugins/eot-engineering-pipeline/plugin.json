@@ -1,0 +1,13 @@
+{
+  "name": "eot-engineering-pipeline",
+  "displayName": "Explorers of Tomorrow — Engineering Pipeline",
+  "version": "1.0.0",
+  "author": "Explorers of Tomorrow Team",
+  "description": "4-stage Clean Architecture & Unity 6 engineering pipeline (Architect, Senior C#/Unity Developer, Code Reviewer, QA Engineer) enforcing SOLID principles and one-step-at-a-time owner cadence.",
+  "suggestedPrompts": [
+    "Run the Explorers of Tomorrow pipeline to plan and implement the next architectural improvement one step at a time",
+    "Audit a feature idea with eot-architect and break it into atomic SOLID-compliant steps",
+    "Run eot-code-reviewer and eot-qa-engineer checks on our current workspace changes"
+  ]
+}
+
